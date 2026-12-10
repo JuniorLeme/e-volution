@@ -32,13 +32,16 @@ import br.com.juniorleme.evolutionx.ui.theme.EvolutionTheme
 @Composable
 fun TodayScreen(
     onOpenSettings: () -> Unit,
+    onCreateProgram: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: TodayViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     TodayContent(
         uiState = uiState,
-        onEvent = viewModel::onEvent,
+        onEvent = { event ->
+            if (event == TodayUiEvent.CreateProgramClicked) onCreateProgram() else viewModel.onEvent(event)
+        },
         onOpenSettings = onOpenSettings,
         modifier = modifier,
     )

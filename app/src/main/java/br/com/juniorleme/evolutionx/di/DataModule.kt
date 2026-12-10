@@ -8,6 +8,7 @@ import androidx.datastore.preferences.preferencesDataStoreFile
 import androidx.room.Room
 import br.com.juniorleme.evolutionx.data.local.EvolutionDatabase
 import br.com.juniorleme.evolutionx.data.local.ExerciseDao
+import br.com.juniorleme.evolutionx.data.local.ProgramDao
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -30,6 +31,9 @@ object DataModule {
 
     @Provides
     fun provideExerciseDao(db: EvolutionDatabase): ExerciseDao = db.exerciseDao()
+
+    @Provides
+    fun provideProgramDao(db: EvolutionDatabase): ProgramDao = db.programDao()
 
     @Provides
     @Singleton

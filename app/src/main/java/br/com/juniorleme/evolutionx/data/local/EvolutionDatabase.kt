@@ -4,10 +4,16 @@ import androidx.room.Database
 import androidx.room.RoomDatabase
 
 @Database(
-    entities = [ExerciseEntity::class],
-    version = 3,
+    entities = [
+        ExerciseEntity::class,
+        ProgramEntity::class,
+        RoutineEntity::class,
+        RoutineExerciseEntity::class,
+    ],
+    version = 4,
     exportSchema = true,
 )
 abstract class EvolutionDatabase : RoomDatabase() {
     abstract fun exerciseDao(): ExerciseDao
+    abstract fun programDao(): ProgramDao
 }

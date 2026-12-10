@@ -2,6 +2,7 @@ package br.com.juniorleme.evolutionx.data.repository
 
 import br.com.juniorleme.evolutionx.data.catalog.CatalogSeeder
 import br.com.juniorleme.evolutionx.data.local.ExerciseDao
+import br.com.juniorleme.evolutionx.data.local.ProgramDao
 import br.com.juniorleme.evolutionx.data.local.toDomain
 import br.com.juniorleme.evolutionx.data.local.toEntity
 import br.com.juniorleme.evolutionx.domain.model.Exercise
@@ -13,6 +14,7 @@ import kotlinx.coroutines.flow.map
 class RoomExerciseRepository @Inject constructor(
     private val dao: ExerciseDao,
     private val catalog: CatalogSeeder,
+    private val programDao: ProgramDao,
 ) : ExerciseRepository {
 
     override fun observeAll(): Flow<List<Exercise>> =
@@ -39,7 +41,7 @@ class RoomExerciseRepository @Inject constructor(
     override suspend fun hasHistory(id: String): Boolean = false
 
     override suspend fun deleteIfUnused(id: String): Boolean {
-        if (hasHistory(id)) return false
+        if (hasHistory(id) || programDao.countUsages(id) > 0) return false
         dao.delete(id)
         return true
     }

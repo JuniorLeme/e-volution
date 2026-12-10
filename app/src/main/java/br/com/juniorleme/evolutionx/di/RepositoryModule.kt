@@ -2,6 +2,8 @@ package br.com.juniorleme.evolutionx.di
 
 import br.com.juniorleme.evolutionx.data.repository.DataStoreSettingsRepository
 import br.com.juniorleme.evolutionx.data.repository.RoomExerciseRepository
+import br.com.juniorleme.evolutionx.data.repository.RoomProgramRepository
+import br.com.juniorleme.evolutionx.domain.repository.ProgramRepository
 import br.com.juniorleme.evolutionx.domain.repository.ExerciseRepository
 import br.com.juniorleme.evolutionx.domain.repository.SettingsRepository
 import dagger.Binds
@@ -18,4 +20,7 @@ abstract class RepositoryModule {
 
     @Binds
     abstract fun bindExerciseRepository(impl: RoomExerciseRepository): ExerciseRepository
+
+    @Binds
+    abstract fun bindProgramRepository(impl: RoomProgramRepository): ProgramRepository
 }

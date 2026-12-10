@@ -35,7 +35,7 @@ class ExerciseRepositoryTest {
     @Before fun setUp() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         db = Room.inMemoryDatabaseBuilder(context, EvolutionDatabase::class.java).build()
-        repo = RoomExerciseRepository(db.exerciseDao(), CatalogSeeder(context, db.exerciseDao()))
+        repo = RoomExerciseRepository(db.exerciseDao(), CatalogSeeder(context, db.exerciseDao()), db.programDao())
     }
 
     @After fun tearDown() = db.close()

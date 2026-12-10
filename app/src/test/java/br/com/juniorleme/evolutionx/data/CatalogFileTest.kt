@@ -66,4 +66,11 @@ class CatalogFileTest {
         assertTrue(byEquipment["DUMBBELL"]!!.all { it.defaultIncrementKg == 2.0 })
         assertTrue(byEquipment["MACHINE"]!!.all { it.defaultIncrementKg == 5.0 })
     }
+
+    @Test fun modelosDeProgramaUsamSomenteIdsDoCatalogo() {
+        val ids = catalog.exercises.map { it.id }.toSet()
+        br.com.juniorleme.evolutionx.domain.program.ProgramTemplate.entries.forEach { t ->
+            t.routines.flatMap { it.catalogIds }.forEach { assertTrue("$it em ${t.name}", it in ids) }
+        }
+    }
 }

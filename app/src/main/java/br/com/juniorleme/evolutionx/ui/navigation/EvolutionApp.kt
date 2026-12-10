@@ -19,6 +19,11 @@ import br.com.juniorleme.evolutionx.ui.goals.GoalsScreen
 import br.com.juniorleme.evolutionx.ui.library.ExerciseDetailScreen
 import br.com.juniorleme.evolutionx.ui.library.ExerciseFormScreen
 import br.com.juniorleme.evolutionx.ui.library.LibraryScreen
+import br.com.juniorleme.evolutionx.ui.program.ExercisePickerScreen
+import br.com.juniorleme.evolutionx.ui.program.NewProgramScreen
+import br.com.juniorleme.evolutionx.ui.program.ProgramEditorScreen
+import br.com.juniorleme.evolutionx.ui.program.ProgramsContent
+import br.com.juniorleme.evolutionx.ui.program.RoutineEditorScreen
 import br.com.juniorleme.evolutionx.ui.progress.ProgressScreen
 import br.com.juniorleme.evolutionx.ui.settings.SettingsScreen
 import br.com.juniorleme.evolutionx.ui.today.TodayScreen
@@ -64,7 +69,10 @@ fun EvolutionApp() {
             modifier = Modifier.padding(innerPadding),
         ) {
             composable(TopLevelDestination.TODAY.route) {
-                TodayScreen(onOpenSettings = { navController.navigate(Routes.SETTINGS) })
+                TodayScreen(
+                    onOpenSettings = { navController.navigate(Routes.SETTINGS) },
+                    onCreateProgram = { navController.navigate(Routes.PROGRAM_NEW) },
+                )
             }
             composable(TopLevelDestination.PROGRESS.route) { ProgressScreen() }
             composable(TopLevelDestination.GOALS.route) { GoalsScreen() }
@@ -72,7 +80,47 @@ fun EvolutionApp() {
                 LibraryScreen(
                     onOpenExercise = { navController.navigate(Routes.exerciseDetail(it)) },
                     onCreateExercise = { navController.navigate(Routes.EXERCISE_NEW) },
+                    programsContent = {
+                        ProgramsContent(
+                            onOpenProgram = { navController.navigate(Routes.program(it)) },
+                            onNewProgram = { navController.navigate(Routes.PROGRAM_NEW) },
+                        )
+                    },
                 )
+            }
+            composable(Routes.PROGRAM_NEW) {
+                NewProgramScreen(
+                    onNavigateBack = { navController.popBackStack() },
+                    onCreated = { id ->
+                        navController.navigate(Routes.program(id)) {
+                            popUpTo(Routes.PROGRAM_NEW) { inclusive = true }
+                        }
+                    },
+                )
+            }
+            composable(
+                route = Routes.PROGRAM,
+                arguments = listOf(navArgument("programId") { type = NavType.LongType }),
+            ) {
+                ProgramEditorScreen(
+                    onNavigateBack = { navController.popBackStack() },
+                    onOpenRoutine = { navController.navigate(Routes.routine(it)) },
+                )
+            }
+            composable(
+                route = Routes.ROUTINE,
+                arguments = listOf(navArgument("routineId") { type = NavType.LongType }),
+            ) {
+                RoutineEditorScreen(
+                    onNavigateBack = { navController.popBackStack() },
+                    onAddExercise = { navController.navigate(Routes.routinePick(it)) },
+                )
+            }
+            composable(
+                route = Routes.ROUTINE_PICK,
+                arguments = listOf(navArgument("routineId") { type = NavType.LongType }),
+            ) {
+                ExercisePickerScreen(onNavigateBack = { navController.popBackStack() })
             }
             composable(Routes.EXERCISE_NEW) {
                 ExerciseFormScreen(onNavigateBack = { navController.popBackStack() })

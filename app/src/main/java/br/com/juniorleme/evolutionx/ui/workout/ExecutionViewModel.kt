@@ -51,9 +51,9 @@ class ExecutionViewModel @Inject constructor(
     @OptIn(ExperimentalCoroutinesApi::class)
     val rest: StateFlow<RestUi?> = restTimer.state.flatMapLatest { state ->
         if (state == null) {
-            flowOf(null)
+            flowOf<RestUi?>(null)
         } else {
-            flow {
+            flow<RestUi?> {
                 while (true) {
                     val remaining = state.timer.remainingMillis(System.currentTimeMillis())
                     emit(RestUi(((remaining + 999) / 1000).toInt(), (state.timer.totalMillis / 1000).toInt(), state.nextLabel))

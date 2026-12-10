@@ -6,9 +6,9 @@
 
 **Status:** ready-for-agent
 
-- [ ] Calendário mensal que diferencia dia com sessão completa, parcial e incompleta, sem depender só de cor
-- [ ] Tocar em um dia abre a sessão ou a lista de sessões daquele dia
-- [ ] Volume semanal por grupo muscular e por família, contando séries de trabalho (aquecimento fora)
-- [ ] Tonelagem como opção apenas em exercícios compatíveis (carga × reps)
-- [ ] Navegar entre meses e semanas; estado vazio com ação útil
-- [ ] Testes das consultas de volume e frequência
+- [x] Calendário mensal que diferencia dia com sessão completa, parcial e incompleta, sem depender só de cor
+- [x] Tocar em um dia abre a sessão ou a lista de sessões daquele dia
+- [x] Volume semanal por grupo muscular e por família, contando séries de trabalho (aquecimento fora)
+- [x] Tonelagem como opção apenas em exercícios compatíveis (carga × reps)
+- [x] Navegar entre meses e semanas; estado vazio com ação útil
+- [x] Testes das consultas de volume e frequência

@@ -6,9 +6,9 @@
 
 **Status:** ready-for-agent
 
-- [ ] Sessões agrupadas por mês com dia, treino, duração, número de séries e status (Concluído, Parcial, Incompleto)
-- [ ] Detalhe: data, programa, bloco, duração e cards expansíveis por exercício com cargas e repetições
-- [ ] Editar carga, repetições e tipo de série; excluir série; excluir sessão, sempre com diálogo de confirmação destrutiva
-- [ ] Indicadores derivados (PRs, 1RM, volume, metas) refletem a edição sem recálculo manual
-- [ ] Retratos de fechamento de bloco já aceitos **não** são alterados em silêncio (verificado quando o ticket 13 existir)
-- [ ] Estado vazio com ação útil
+- [x] Sessões agrupadas por mês com dia, treino, duração, número de séries e status (Concluído, Parcial, Incompleto)
+- [x] Detalhe: data, programa, bloco, duração e cards expansíveis por exercício com cargas e repetições
+- [x] Editar carga, repetições e tipo de série; excluir série; excluir sessão, sempre com diálogo de confirmação destrutiva
+- [x] Indicadores derivados (PRs, 1RM, volume, metas) refletem a edição sem recálculo manual
+- [x] Retratos de fechamento de bloco já aceitos **não** são alterados em silêncio (verificado quando o ticket 13 existir)
+- [x] Estado vazio com ação útil

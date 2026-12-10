@@ -26,7 +26,7 @@ import br.com.juniorleme.evolutionx.ui.theme.evolution
 /** Celebração não bloqueante de um recorde pessoal durante o treino. */
 @Composable
 fun PersonalRecordBanner(banner: RecordBanner, modifier: Modifier = Modifier) {
-    val kinds = banner.types.joinToString(" • ") { stringResource(it.labelRes()) }
+    val kinds = banner.types.map { stringResource(it.labelRes()) }.joinToString(" • ")
     Surface(
         shape = EvolutionShapes.Hero,
         color = MaterialTheme.colorScheme.primaryContainer,

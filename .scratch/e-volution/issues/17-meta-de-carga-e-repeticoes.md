@@ -6,11 +6,11 @@
 
 **Status:** ready-for-agent
 
-- [ ] Aba Metas com abas Ativas / Concluídas / Arquivadas e o destaque "Mais próximas do prazo" (3 prazos mais próximos)
-- [ ] Seleção do tipo de meta (carga e repetições, frequência semanal, peso corporal; UI-36), com os dois últimos ligados pelos tickets 18 e 19
-- [ ] Formulário de carga/reps: nome, exercício, carga e repetições alvo, data limite (UI-37)
-- [ ] Atingida na primeira série de **trabalho** com carga × reps ≥ alvo; a tela explica que combinações diferentes podem atingir o mesmo valor
-- [ ] Estados: em andamento (progresso e valores atuais), atingida (conquista e data), não atingida (prazo vencido, com "Estender prazo" ou "Arquivar", sem linguagem punitiva), arquivada
-- [ ] Reavaliação automática da meta após edições retroativas no histórico
-- [ ] GoalCard reutilizável; testes da detecção
-- [ ] Lembretes de meta ficam **fora** desta entrega (sugestão de UX, não requisito)
+- [x] Aba Metas com abas Ativas / Concluídas / Arquivadas e o destaque "Mais próximas do prazo" (3 prazos mais próximos)
+- [x] Seleção do tipo de meta (carga e repetições, frequência semanal, peso corporal; UI-36), com os dois últimos ligados pelos tickets 18 e 19
+- [x] Formulário de carga/reps: nome, exercício, carga e repetições alvo, data limite (UI-37)
+- [x] Atingida na primeira série de **trabalho** com carga × reps ≥ alvo; a tela explica que combinações diferentes podem atingir o mesmo valor
+- [x] Estados: em andamento (progresso e valores atuais), atingida (conquista e data), não atingida (prazo vencido, com "Estender prazo" ou "Arquivar", sem linguagem punitiva), arquivada
+- [x] Reavaliação automática da meta após edições retroativas no histórico
+- [x] GoalCard reutilizável; testes da detecção
+- [x] Lembretes de meta ficam **fora** desta entrega (sugestão de UX, não requisito)

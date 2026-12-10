@@ -17,6 +17,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import br.com.juniorleme.evolutionx.ui.components.PrimaryActionButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -56,10 +58,22 @@ class BlockDetailViewModel @Inject constructor(
 
 /** Detalhe do bloco: grade de voltas × treinos com Feito, Próximo e Pendente (UI-26). */
 @Composable
-fun BlockDetailScreen(onNavigateBack: () -> Unit, viewModel: BlockDetailViewModel = hiltViewModel()) {
+fun BlockDetailScreen(
+    onNavigateBack: () -> Unit,
+    onCloseBlock: (Long) -> Unit,
+    onOpenHistory: () -> Unit,
+    viewModel: BlockDetailViewModel = hiltViewModel()) {
     val block by viewModel.block.collectAsStateWithLifecycle()
     Column(modifier = Modifier.fillMaxSize()) {
-        EvolutionTopAppBar(title = stringResource(R.string.block_detail_title), onNavigateBack = onNavigateBack)
+        EvolutionTopAppBar(
+            title = stringResource(R.string.block_detail_title),
+            onNavigateBack = onNavigateBack,
+            actions = {
+                TextButton(onClick = onOpenHistory, modifier = Modifier.heightIn(min = 48.dp)) {
+                    Text(stringResource(R.string.block_history_action))
+                }
+            },
+        )
         val b = block
         if (b == null) {
             EmptyState(title = stringResource(R.string.block_none_title), description = stringResource(R.string.block_none_description))
@@ -70,6 +84,13 @@ fun BlockDetailScreen(onNavigateBack: () -> Unit, viewModel: BlockDetailViewMode
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             BlockProgressCard(b)
+            if (b.progress.ready) {
+                PrimaryActionButton(
+                    text = stringResource(R.string.block_close_action),
+                    onClick = { onCloseBlock(b.programId) },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
             (1..b.progress.lapsPerBlock).forEach { lap ->
                 Text(
                     stringResource(R.string.block_lap_header, lap),

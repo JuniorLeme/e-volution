@@ -124,4 +124,15 @@ interface SessionDao {
 
     @Query("SELECT COUNT(*) FROM session_set WHERE exerciseId = :exerciseId")
     suspend fun countSetsForExercise(exerciseId: String): Int
+
+    /** Sessões de programa que contam no bloco: encerradas, com ≥ 1 série de trabalho, não livres. */
+    @Query(
+        """
+        SELECT s.id FROM session s
+        WHERE s.programId = :programId AND s.isFree = 0 AND s.status != 'IN_PROGRESS'
+          AND s.startedAt >= :since AND s.startedAt <= :until
+          AND EXISTS (SELECT 1 FROM session_set t WHERE t.sessionId = s.id AND t.type = 'WORK')
+        """,
+    )
+    suspend fun blockSessionIds(programId: Long, since: Long, until: Long): List<Long>
 }

@@ -26,6 +26,9 @@ import br.com.juniorleme.evolutionx.ui.program.NewProgramScreen
 import br.com.juniorleme.evolutionx.ui.program.ProgramEditorScreen
 import br.com.juniorleme.evolutionx.ui.program.ProgramsContent
 import br.com.juniorleme.evolutionx.ui.program.RoutineEditorScreen
+import br.com.juniorleme.evolutionx.ui.block.BlockCloseScreen
+import br.com.juniorleme.evolutionx.ui.block.BlockHistoryScreen
+import br.com.juniorleme.evolutionx.ui.block.BlockSnapshotScreen
 import br.com.juniorleme.evolutionx.ui.program.BlockDetailScreen
 import br.com.juniorleme.evolutionx.ui.progress.ProgressScreen
 import br.com.juniorleme.evolutionx.ui.progress.RecordsScreen
@@ -80,7 +83,9 @@ fun EvolutionApp() {
                     onOpenSettings = { navController.navigate(Routes.SETTINGS) },
                     onCreateProgram = { navController.navigate(Routes.PROGRAM_NEW) },
                     onOpenSession = { navController.navigate(Routes.execution(it)) },
-                    onOpenBlock = { navController.navigate(Routes.block(it)) },
+                    onOpenBlock = { id, ready ->
+                        navController.navigate(if (ready) Routes.blockClose(id) else Routes.block(id))
+                    },
                 )
             }
             composable(TopLevelDestination.PROGRESS.route) {
@@ -99,7 +104,32 @@ fun EvolutionApp() {
             composable(
                 route = Routes.BLOCK,
                 arguments = listOf(navArgument("programId") { type = NavType.LongType }),
-            ) { BlockDetailScreen(onNavigateBack = { navController.popBackStack() }) }
+            ) { entry ->
+                BlockDetailScreen(
+                    onNavigateBack = { navController.popBackStack() },
+                    onCloseBlock = { navController.navigate(Routes.blockClose(it)) },
+                    onOpenHistory = { navController.navigate(Routes.BLOCK_HISTORY) },
+                )
+            }
+            composable(
+                route = Routes.BLOCK_CLOSE,
+                arguments = listOf(navArgument("programId") { type = NavType.LongType }),
+            ) {
+                BlockCloseScreen(
+                    onNavigateBack = { navController.popBackStack() },
+                    onAccepted = { navController.popBackStack(TopLevelDestination.TODAY.route, inclusive = false) },
+                )
+            }
+            composable(Routes.BLOCK_HISTORY) {
+                BlockHistoryScreen(
+                    onNavigateBack = { navController.popBackStack() },
+                    onOpenSnapshot = { navController.navigate(Routes.blockSnapshot(it)) },
+                )
+            }
+            composable(
+                route = Routes.BLOCK_SNAPSHOT,
+                arguments = listOf(navArgument("snapshotId") { type = NavType.LongType }),
+            ) { BlockSnapshotScreen(onNavigateBack = { navController.popBackStack() }) }
             composable(Routes.RECORDS) { RecordsScreen(onNavigateBack = { navController.popBackStack() }) }
             composable(TopLevelDestination.GOALS.route) { GoalsScreen() }
             composable(TopLevelDestination.LIBRARY.route) {

@@ -41,7 +41,7 @@ fun TodayScreen(
     onOpenSettings: () -> Unit,
     onCreateProgram: () -> Unit,
     onOpenSession: (Long) -> Unit,
-    onOpenBlock: (Long) -> Unit,
+    onOpenBlock: (Long, Boolean) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: TodayViewModel = hiltViewModel(),
 ) {
@@ -70,7 +70,7 @@ internal fun TodayContent(
     modifier: Modifier = Modifier,
     recentRecords: Int = 0,
     block: BlockState? = null,
-    onOpenBlock: (Long) -> Unit = {},
+    onOpenBlock: (Long, Boolean) -> Unit = { _, _ -> },
 ) {
     Column(modifier = modifier.fillMaxSize()) {
         if (recentRecords > 0) {
@@ -130,13 +130,13 @@ private fun ReadyContent(
     state: TodayUiState.Ready,
     onEvent: (TodayUiEvent) -> Unit,
     block: BlockState?,
-    onOpenBlock: (Long) -> Unit,
+    onOpenBlock: (Long, Boolean) -> Unit,
 ) {
     Column(
         modifier = Modifier.fillMaxSize().padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        block?.let { BlockProgressCard(it, onClick = { onOpenBlock(it.programId) }) }
+        block?.let { BlockProgressCard(it, onClick = { onOpenBlock(it.programId, it.progress.ready) }) }
         Surface(shape = EvolutionShapes.Hero, color = MaterialTheme.colorScheme.primaryContainer, modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(

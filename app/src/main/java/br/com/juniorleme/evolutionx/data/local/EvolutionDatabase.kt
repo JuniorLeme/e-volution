@@ -12,12 +12,15 @@ import androidx.room.RoomDatabase
         SessionEntity::class,
         SessionExerciseEntity::class,
         SetEntity::class,
+        BlockSnapshotEntity::class,
+        BlockSnapshotExerciseEntity::class,
     ],
-    version = 6,
+    version = 7,
     exportSchema = true,
 )
 abstract class EvolutionDatabase : RoomDatabase() {
     abstract fun exerciseDao(): ExerciseDao
     abstract fun programDao(): ProgramDao
     abstract fun sessionDao(): SessionDao
+    abstract fun blockSnapshotDao(): BlockSnapshotDao
 }

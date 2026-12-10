@@ -23,6 +23,7 @@ data class ExerciseEntity(
     val notes: String,
     val archived: Boolean,
     val fromCatalog: Boolean,
+    val difficulty: Int = 0,
 )
 
 fun ExerciseEntity.toDomain() = Exercise(
@@ -39,6 +40,7 @@ fun ExerciseEntity.toDomain() = Exercise(
     notes = notes,
     archived = archived,
     fromCatalog = fromCatalog,
+    difficulty = difficulty,
 )
 
 fun Exercise.toEntity() = ExerciseEntity(
@@ -53,5 +55,5 @@ fun Exercise.toEntity() = ExerciseEntity(
     defaultIncrementKg = defaultIncrementKg,
     notes = notes,
     archived = archived,
-    fromCatalog = fromCatalog,
+    fromCatalog = fromCatalog,    difficulty = difficulty,
 )

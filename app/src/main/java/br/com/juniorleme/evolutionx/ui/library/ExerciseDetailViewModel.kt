@@ -28,6 +28,7 @@ sealed interface ExerciseDetailUiEvent {
     data object Archive : ExerciseDetailUiEvent
     data object Restore : ExerciseDetailUiEvent
     data object Delete : ExerciseDetailUiEvent
+    data object RestoreOriginal : ExerciseDetailUiEvent
 }
 
 sealed interface ExerciseDetailEffect {
@@ -57,6 +58,7 @@ class ExerciseDetailViewModel @Inject constructor(
             when (event) {
                 ExerciseDetailUiEvent.Archive -> repository.setArchived(exerciseId, true)
                 ExerciseDetailUiEvent.Restore -> repository.setArchived(exerciseId, false)
+                ExerciseDetailUiEvent.RestoreOriginal -> repository.restoreOriginal(exerciseId)
                 ExerciseDetailUiEvent.Delete ->
                     if (repository.deleteIfUnused(exerciseId)) {
                         effectChannel.send(ExerciseDetailEffect.Deleted)

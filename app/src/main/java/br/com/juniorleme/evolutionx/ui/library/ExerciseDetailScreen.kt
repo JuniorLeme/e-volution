@@ -88,6 +88,7 @@ private fun DetailContent(
 ) {
     var confirmArchive by remember { mutableStateOf(false) }
     var confirmDelete by remember { mutableStateOf(false) }
+    var confirmRestoreOriginal by remember { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
@@ -145,6 +146,11 @@ private fun DetailContent(
             onClick = onEdit,
             modifier = Modifier.fillMaxWidth(),
         )
+        if (exercise.fromCatalog) {
+            TextButton(onClick = { confirmRestoreOriginal = true }) {
+                Text(stringResource(R.string.exercise_action_restore_original))
+            }
+        }
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             if (exercise.archived) {
                 TextButton(onClick = { onEvent(ExerciseDetailUiEvent.Restore) }) {
@@ -174,6 +180,14 @@ private fun DetailContent(
             message = stringResource(R.string.exercise_archive_message),
             onConfirm = { confirmArchive = false; onEvent(ExerciseDetailUiEvent.Archive) },
             onDismiss = { confirmArchive = false },
+        )
+    }
+    if (confirmRestoreOriginal) {
+        ConfirmActionDialog(
+            title = stringResource(R.string.exercise_restore_original_title),
+            message = stringResource(R.string.exercise_restore_original_message),
+            onConfirm = { confirmRestoreOriginal = false; onEvent(ExerciseDetailUiEvent.RestoreOriginal) },
+            onDismiss = { confirmRestoreOriginal = false },
         )
     }
     if (confirmDelete) {

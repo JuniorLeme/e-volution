@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import br.com.juniorleme.evolutionx.data.catalog.CatalogSeeder
 import br.com.juniorleme.evolutionx.data.local.EvolutionDatabase
 import br.com.juniorleme.evolutionx.data.local.toEntity
 import br.com.juniorleme.evolutionx.data.repository.RoomExerciseRepository
@@ -34,7 +35,7 @@ class ExerciseRepositoryTest {
     @Before fun setUp() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         db = Room.inMemoryDatabaseBuilder(context, EvolutionDatabase::class.java).build()
-        repo = RoomExerciseRepository(db.exerciseDao())
+        repo = RoomExerciseRepository(db.exerciseDao(), CatalogSeeder(context, db.exerciseDao()))
     }
 
     @After fun tearDown() = db.close()

@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "exercises": [
   {
    "id": "cat-supino-reto",
@@ -15,15 +15,113 @@
    "defaultIncrementKg": 2.5
   },
   {
+   "id": "cat-supino-inclinado-com-barra",
+   "name": "Supino inclinado com barra",
+   "primaryMuscle": "CHEST",
+   "secondaryMuscles": [
+    "TRICEPS",
+    "SHOULDERS"
+   ],
+   "pattern": "HORIZONTAL_PUSH",
+   "family": "Supinos",
+   "equipment": "BARBELL",
+   "defaultIncrementKg": 2.5
+  },
+  {
+   "id": "cat-supino-declinado-com-barra",
+   "name": "Supino declinado com barra",
+   "primaryMuscle": "CHEST",
+   "secondaryMuscles": [
+    "TRICEPS",
+    "SHOULDERS"
+   ],
+   "pattern": "HORIZONTAL_PUSH",
+   "family": "Supinos",
+   "equipment": "BARBELL",
+   "defaultIncrementKg": 2.5
+  },
+  {
+   "id": "cat-supino-reto-com-halteres",
+   "name": "Supino reto com halteres",
+   "primaryMuscle": "CHEST",
+   "secondaryMuscles": [
+    "TRICEPS",
+    "SHOULDERS"
+   ],
+   "pattern": "HORIZONTAL_PUSH",
+   "family": "Supinos",
+   "equipment": "DUMBBELL",
+   "defaultIncrementKg": 2.0
+  },
+  {
    "id": "cat-supino-inclinado-halteres",
    "name": "Supino inclinado com halteres",
    "primaryMuscle": "CHEST",
    "secondaryMuscles": [
-    "SHOULDERS",
-    "TRICEPS"
+    "TRICEPS",
+    "SHOULDERS"
    ],
    "pattern": "HORIZONTAL_PUSH",
    "family": "Supinos",
+   "equipment": "DUMBBELL",
+   "defaultIncrementKg": 2.0
+  },
+  {
+   "id": "cat-supino-na-maquina",
+   "name": "Supino na máquina",
+   "primaryMuscle": "CHEST",
+   "secondaryMuscles": [
+    "TRICEPS",
+    "SHOULDERS"
+   ],
+   "pattern": "HORIZONTAL_PUSH",
+   "family": "Supinos",
+   "equipment": "MACHINE",
+   "defaultIncrementKg": 5.0
+  },
+  {
+   "id": "cat-supino-inclinado-na-maquina",
+   "name": "Supino inclinado na máquina",
+   "primaryMuscle": "CHEST",
+   "secondaryMuscles": [
+    "TRICEPS",
+    "SHOULDERS"
+   ],
+   "pattern": "HORIZONTAL_PUSH",
+   "family": "Supinos",
+   "equipment": "MACHINE",
+   "defaultIncrementKg": 5.0
+  },
+  {
+   "id": "cat-supino-reto-no-smith",
+   "name": "Supino reto no Smith",
+   "primaryMuscle": "CHEST",
+   "secondaryMuscles": [
+    "TRICEPS",
+    "SHOULDERS"
+   ],
+   "pattern": "HORIZONTAL_PUSH",
+   "family": "Supinos",
+   "equipment": "MACHINE",
+   "defaultIncrementKg": 5.0
+  },
+  {
+   "id": "cat-crucifixo-reto-com-halteres",
+   "name": "Crucifixo reto com halteres",
+   "primaryMuscle": "CHEST",
+   "secondaryMuscles": [],
+   "pattern": "ISOLATION",
+   "family": "Crucifixos",
+   "equipment": "DUMBBELL",
+   "defaultIncrementKg": 2.0
+  },
+  {
+   "id": "cat-crucifixo-inclinado-com-halteres",
+   "name": "Crucifixo inclinado com halteres",
+   "primaryMuscle": "CHEST",
+   "secondaryMuscles": [],
+   "pattern": "ISOLATION",
+   "family": "Crucifixos",
    "equipment": "DUMBBELL",
    "defaultIncrementKg": 2.0
   },
@@ -35,6 +133,154 @@
    "pattern": "ISOLATION",
    "family": "Crucifixos",
    "equipment": "CABLE",
+   "defaultIncrementKg": 2.5
+  },
+  {
+   "id": "cat-crossover-na-polia-alta",
+   "name": "Crossover na polia alta",
+   "primaryMuscle": "CHEST",
+   "secondaryMuscles": [],
+   "pattern": "ISOLATION",
+   "family": "Crucifixos",
+   "equipment": "CABLE",
+   "defaultIncrementKg": 2.5
+  },
+  {
+   "id": "cat-crossover-na-polia-baixa",
+   "name": "Crossover na polia baixa",
+   "primaryMuscle": "CHEST",
+   "secondaryMuscles": [],
+   "pattern": "ISOLATION",
+   "family": "Crucifixos",
+   "equipment": "CABLE",
+   "defaultIncrementKg": 2.5
+  },
+  {
+   "id": "cat-peck-deck",
+   "name": "Peck deck",
+   "primaryMuscle": "CHEST",
+   "secondaryMuscles": [],
+   "pattern": "ISOLATION",
+   "family": "Crucifixos",
+   "equipment": "MACHINE",
+   "defaultIncrementKg": 5.0
+  },
+  {
+   "id": "cat-flexao-de-joelhos",
+   "name": "Flexão de joelhos",
+   "primaryMuscle": "CHEST",
+   "secondaryMuscles": [
+    "TRICEPS",
+    "SHOULDERS"
+   ],
+   "pattern": "HORIZONTAL_PUSH",
+   "family": "Flexões",
+   "equipment": "BODYWEIGHT",
+   "metric": "REPS_ONLY",
+   "difficulty": 1,
+   "defaultIncrementKg": 0.0
+  },
+  {
+   "id": "cat-flexao-inclinada",
+   "name": "Flexão inclinada",
+   "primaryMuscle": "CHEST",
+   "secondaryMuscles": [
+    "TRICEPS",
+    "SHOULDERS"
+   ],
+   "pattern": "HORIZONTAL_PUSH",
+   "family": "Flexões",
+   "equipment": "BODYWEIGHT",
+   "metric": "REPS_ONLY",
+   "difficulty": 2,
+   "defaultIncrementKg": 0.0
+  },
+  {
+   "id": "cat-flexao-de-braco",
+   "name": "Flexão de braço",
+   "primaryMuscle": "CHEST",
+   "secondaryMuscles": [
+    "TRICEPS",
+    "SHOULDERS"
+   ],
+   "pattern": "HORIZONTAL_PUSH",
+   "family": "Flexões",
+   "equipment": "BODYWEIGHT",
+   "metric": "REPS_ONLY",
+   "difficulty": 3,
+   "defaultIncrementKg": 0.0
+  },
+  {
+   "id": "cat-flexao-declinada",
+   "name": "Flexão declinada",
+   "primaryMuscle": "CHEST",
+   "secondaryMuscles": [
+    "TRICEPS",
+    "SHOULDERS"
+   ],
+   "pattern": "HORIZONTAL_PUSH",
+   "family": "Flexões",
+   "equipment": "BODYWEIGHT",
+   "metric": "REPS_ONLY",
+   "difficulty": 4,
+   "defaultIncrementKg": 0.0
+  },
+  {
+   "id": "cat-flexao-diamante",
+   "name": "Flexão diamante",
+   "primaryMuscle": "CHEST",
+   "secondaryMuscles": [
+    "TRICEPS",
+    "SHOULDERS"
+   ],
+   "pattern": "HORIZONTAL_PUSH",
+   "family": "Flexões",
+   "equipment": "BODYWEIGHT",
+   "metric": "REPS_ONLY",
+   "difficulty": 5,
+   "defaultIncrementKg": 0.0
+  },
+  {
+   "id": "cat-flexao-arqueiro",
+   "name": "Flexão arqueiro",
+   "primaryMuscle": "CHEST",
+   "secondaryMuscles": [
+    "TRICEPS",
+    "SHOULDERS"
+   ],
+   "pattern": "HORIZONTAL_PUSH",
+   "family": "Flexões",
+   "equipment": "BODYWEIGHT",
+   "metric": "REPS_ONLY",
+   "difficulty": 6,
+   "defaultIncrementKg": 0.0
+  },
+  {
+   "id": "cat-flexao-com-palmas",
+   "name": "Flexão com palmas",
+   "primaryMuscle": "CHEST",
+   "secondaryMuscles": [
+    "TRICEPS",
+    "SHOULDERS"
+   ],
+   "pattern": "HORIZONTAL_PUSH",
+   "family": "Flexões",
+   "equipment": "BODYWEIGHT",
+   "metric": "REPS_ONLY",
+   "difficulty": 7,
+   "defaultIncrementKg": 0.0
+  },
+  {
+   "id": "cat-supino-fechado-com-barra",
+   "name": "Supino fechado com barra",
+   "primaryMuscle": "TRICEPS",
+   "secondaryMuscles": [
+    "CHEST",
+    "SHOULDERS"
+   ],
+   "pattern": "HORIZONTAL_PUSH",
+   "family": "Supinos fechados",
+   "equipment": "BARBELL",
    "defaultIncrementKg": 2.5
   },
   {
@@ -50,6 +296,54 @@
    "defaultIncrementKg": 2.0
   },
   {
+   "id": "cat-desenvolvimento-arnold",
+   "name": "Desenvolvimento Arnold",
+   "primaryMuscle": "SHOULDERS",
+   "secondaryMuscles": [
+    "TRICEPS"
+   ],
+   "pattern": "VERTICAL_PUSH",
+   "family": "Desenvolvimentos",
+   "equipment": "DUMBBELL",
+   "defaultIncrementKg": 2.0
+  },
+  {
+   "id": "cat-desenvolvimento-com-barra",
+   "name": "Desenvolvimento com barra",
+   "primaryMuscle": "SHOULDERS",
+   "secondaryMuscles": [
+    "TRICEPS"
+   ],
+   "pattern": "VERTICAL_PUSH",
+   "family": "Desenvolvimentos",
+   "equipment": "BARBELL",
+   "defaultIncrementKg": 2.5
+  },
+  {
+   "id": "cat-desenvolvimento-militar-em-pe",
+   "name": "Desenvolvimento militar em pé",
+   "primaryMuscle": "SHOULDERS",
+   "secondaryMuscles": [
+    "TRICEPS"
+   ],
+   "pattern": "VERTICAL_PUSH",
+   "family": "Desenvolvimentos",
+   "equipment": "BARBELL",
+   "defaultIncrementKg": 2.5
+  },
+  {
+   "id": "cat-desenvolvimento-na-maquina",
+   "name": "Desenvolvimento na máquina",
+   "primaryMuscle": "SHOULDERS",
+   "secondaryMuscles": [
+    "TRICEPS"
+   ],
+   "pattern": "VERTICAL_PUSH",
+   "family": "Desenvolvimentos",
+   "equipment": "MACHINE",
+   "defaultIncrementKg": 5.0
+  },
+  {
    "id": "cat-elevacao-lateral",
    "name": "Elevação lateral",
    "primaryMuscle": "SHOULDERS",
@@ -57,7 +351,107 @@
    "pattern": "ISOLATION",
    "family": "Elevações laterais",
    "equipment": "DUMBBELL",
-   "defaultIncrementKg": 1.0
+   "defaultIncrementKg": 2.0
+  },
+  {
+   "id": "cat-elevacao-lateral-na-polia",
+   "name": "Elevação lateral na polia",
+   "primaryMuscle": "SHOULDERS",
+   "secondaryMuscles": [],
+   "pattern": "ISOLATION",
+   "family": "Elevações laterais",
+   "equipment": "CABLE",
+   "defaultIncrementKg": 2.5
+  },
+  {
+   "id": "cat-elevacao-lateral-na-maquina",
+   "name": "Elevação lateral na máquina",
+   "primaryMuscle": "SHOULDERS",
+   "secondaryMuscles": [],
+   "pattern": "ISOLATION",
+   "family": "Elevações laterais",
+   "equipment": "MACHINE",
+   "defaultIncrementKg": 5.0
+  },
+  {
+   "id": "cat-elevacao-frontal-com-halteres",
+   "name": "Elevação frontal com halteres",
+   "primaryMuscle": "SHOULDERS",
+   "secondaryMuscles": [],
+   "pattern": "ISOLATION",
+   "family": "Elevações frontais",
+   "equipment": "DUMBBELL",
+   "defaultIncrementKg": 2.0
+  },
+  {
+   "id": "cat-elevacao-frontal-na-polia",
+   "name": "Elevação frontal na polia",
+   "primaryMuscle": "SHOULDERS",
+   "secondaryMuscles": [],
+   "pattern": "ISOLATION",
+   "family": "Elevações frontais",
+   "equipment": "CABLE",
+   "defaultIncrementKg": 2.5
+  },
+  {
+   "id": "cat-crucifixo-inverso-com-halteres",
+   "name": "Crucifixo inverso com halteres",
+   "primaryMuscle": "SHOULDERS",
+   "secondaryMuscles": [
+    "BACK"
+   ],
+   "pattern": "ISOLATION",
+   "family": "Ombro posterior",
+   "equipment": "DUMBBELL",
+   "defaultIncrementKg": 2.0
+  },
+  {
+   "id": "cat-crucifixo-inverso-na-maquina",
+   "name": "Crucifixo inverso na máquina",
+   "primaryMuscle": "SHOULDERS",
+   "secondaryMuscles": [
+    "BACK"
+   ],
+   "pattern": "ISOLATION",
+   "family": "Ombro posterior",
+   "equipment": "MACHINE",
+   "defaultIncrementKg": 5.0
+  },
+  {
+   "id": "cat-face-pull",
+   "name": "Face pull",
+   "primaryMuscle": "SHOULDERS",
+   "secondaryMuscles": [
+    "BACK"
+   ],
+   "pattern": "ISOLATION",
+   "family": "Ombro posterior",
+   "equipment": "CABLE",
+   "defaultIncrementKg": 2.5
+  },
+  {
+   "id": "cat-encolhimento-com-barra",
+   "name": "Encolhimento com barra",
+   "primaryMuscle": "SHOULDERS",
+   "secondaryMuscles": [
+    "BACK"
+   ],
+   "pattern": "ISOLATION",
+   "family": "Encolhimentos",
+   "equipment": "BARBELL",
+   "defaultIncrementKg": 2.5
+  },
+  {
+   "id": "cat-encolhimento-com-halteres",
+   "name": "Encolhimento com halteres",
+   "primaryMuscle": "SHOULDERS",
+   "secondaryMuscles": [
+    "BACK"
+   ],
+   "pattern": "ISOLATION",
+   "family": "Encolhimentos",
+   "equipment": "DUMBBELL",
+   "defaultIncrementKg": 2.0
   },
   {
    "id": "cat-triceps-polia",
@@ -70,6 +464,121 @@
    "defaultIncrementKg": 2.5
   },
   {
+   "id": "cat-triceps-com-corda",
+   "name": "Tríceps com corda",
+   "primaryMuscle": "TRICEPS",
+   "secondaryMuscles": [],
+   "pattern": "ISOLATION",
+   "family": "Extensões de tríceps",
+   "equipment": "CABLE",
+   "defaultIncrementKg": 2.5
+  },
+  {
+   "id": "cat-triceps-unilateral-na-polia",
+   "name": "Tríceps unilateral na polia",
+   "primaryMuscle": "TRICEPS",
+   "secondaryMuscles": [],
+   "pattern": "ISOLATION",
+   "family": "Extensões de tríceps",
+   "equipment": "CABLE",
+   "defaultIncrementKg": 2.5
+  },
+  {
+   "id": "cat-triceps-testa-com-barra",
+   "name": "Tríceps testa com barra",
+   "primaryMuscle": "TRICEPS",
+   "secondaryMuscles": [],
+   "pattern": "ISOLATION",
+   "family": "Extensões de tríceps",
+   "equipment": "BARBELL",
+   "defaultIncrementKg": 2.5
+  },
+  {
+   "id": "cat-triceps-testa-com-halteres",
+   "name": "Tríceps testa com halteres",
+   "primaryMuscle": "TRICEPS",
+   "secondaryMuscles": [],
+   "pattern": "ISOLATION",
+   "family": "Extensões de tríceps",
+   "equipment": "DUMBBELL",
+   "defaultIncrementKg": 2.0
+  },
+  {
+   "id": "cat-triceps-frances-com-halter",
+   "name": "Tríceps francês com halter",
+   "primaryMuscle": "TRICEPS",
+   "secondaryMuscles": [],
+   "pattern": "ISOLATION",
+   "family": "Extensões de tríceps",
+   "equipment": "DUMBBELL",
+   "defaultIncrementKg": 2.0
+  },
+  {
+   "id": "cat-triceps-coice",
+   "name": "Tríceps coice",
+   "primaryMuscle": "TRICEPS",
+   "secondaryMuscles": [],
+   "pattern": "ISOLATION",
+   "family": "Extensões de tríceps",
+   "equipment": "DUMBBELL",
+   "defaultIncrementKg": 2.0
+  },
+  {
+   "id": "cat-extensao-de-triceps-na-maquina",
+   "name": "Extensão de tríceps na máquina",
+   "primaryMuscle": "TRICEPS",
+   "secondaryMuscles": [],
+   "pattern": "ISOLATION",
+   "family": "Extensões de tríceps",
+   "equipment": "MACHINE",
+   "defaultIncrementKg": 5.0
+  },
+  {
+   "id": "cat-mergulho-no-banco-com-joelhos-flexionados",
+   "name": "Mergulho no banco com joelhos flexionados",
+   "primaryMuscle": "TRICEPS",
+   "secondaryMuscles": [
+    "CHEST",
+    "SHOULDERS"
+   ],
+   "pattern": "VERTICAL_PUSH",
+   "family": "Mergulhos",
+   "equipment": "BODYWEIGHT",
+   "metric": "REPS_ONLY",
+   "difficulty": 1,
+   "defaultIncrementKg": 0.0
+  },
+  {
+   "id": "cat-mergulho-no-banco",
+   "name": "Mergulho no banco",
+   "primaryMuscle": "TRICEPS",
+   "secondaryMuscles": [
+    "CHEST",
+    "SHOULDERS"
+   ],
+   "pattern": "VERTICAL_PUSH",
+   "family": "Mergulhos",
+   "equipment": "BODYWEIGHT",
+   "metric": "REPS_ONLY",
+   "difficulty": 2,
+   "defaultIncrementKg": 0.0
+  },
+  {
+   "id": "cat-mergulho-nas-paralelas",
+   "name": "Mergulho nas paralelas",
+   "primaryMuscle": "TRICEPS",
+   "secondaryMuscles": [
+    "CHEST",
+    "SHOULDERS"
+   ],
+   "pattern": "VERTICAL_PUSH",
+   "family": "Mergulhos",
+   "equipment": "BODYWEIGHT",
+   "metric": "REPS_ONLY",
+   "difficulty": 3,
+   "defaultIncrementKg": 0.0
+  },
+  {
    "id": "cat-puxada-frente",
    "name": "Puxada na frente",
    "primaryMuscle": "BACK",
@@ -79,7 +588,125 @@
    "pattern": "VERTICAL_PULL",
    "family": "Puxadas",
    "equipment": "CABLE",
+   "defaultIncrementKg": 2.5
+  },
+  {
+   "id": "cat-puxada-com-pegada-supinada",
+   "name": "Puxada com pegada supinada",
+   "primaryMuscle": "BACK",
+   "secondaryMuscles": [
+    "BICEPS"
+   ],
+   "pattern": "VERTICAL_PULL",
+   "family": "Puxadas",
+   "equipment": "CABLE",
+   "defaultIncrementKg": 2.5
+  },
+  {
+   "id": "cat-puxada-com-triangulo",
+   "name": "Puxada com triângulo",
+   "primaryMuscle": "BACK",
+   "secondaryMuscles": [
+    "BICEPS"
+   ],
+   "pattern": "VERTICAL_PULL",
+   "family": "Puxadas",
+   "equipment": "CABLE",
+   "defaultIncrementKg": 2.5
+  },
+  {
+   "id": "cat-puxada-unilateral-na-polia",
+   "name": "Puxada unilateral na polia",
+   "primaryMuscle": "BACK",
+   "secondaryMuscles": [
+    "BICEPS"
+   ],
+   "pattern": "VERTICAL_PULL",
+   "family": "Puxadas",
+   "equipment": "CABLE",
+   "defaultIncrementKg": 2.5
+  },
+  {
+   "id": "cat-puxada-na-maquina",
+   "name": "Puxada na máquina",
+   "primaryMuscle": "BACK",
+   "secondaryMuscles": [
+    "BICEPS"
+   ],
+   "pattern": "VERTICAL_PULL",
+   "family": "Puxadas",
+   "equipment": "MACHINE",
    "defaultIncrementKg": 5.0
+  },
+  {
+   "id": "cat-barra-fixa-negativa",
+   "name": "Barra fixa negativa",
+   "primaryMuscle": "BACK",
+   "secondaryMuscles": [
+    "BICEPS"
+   ],
+   "pattern": "VERTICAL_PULL",
+   "family": "Barras fixas",
+   "equipment": "BODYWEIGHT",
+   "metric": "REPS_ONLY",
+   "difficulty": 1,
+   "defaultIncrementKg": 0.0
+  },
+  {
+   "id": "cat-barra-fixa-com-elastico",
+   "name": "Barra fixa com elástico",
+   "primaryMuscle": "BACK",
+   "secondaryMuscles": [
+    "BICEPS"
+   ],
+   "pattern": "VERTICAL_PULL",
+   "family": "Barras fixas",
+   "equipment": "BODYWEIGHT",
+   "metric": "REPS_ONLY",
+   "difficulty": 2,
+   "defaultIncrementKg": 0.0
+  },
+  {
+   "id": "cat-barra-fixa-supinada",
+   "name": "Barra fixa supinada",
+   "primaryMuscle": "BACK",
+   "secondaryMuscles": [
+    "BICEPS"
+   ],
+   "pattern": "VERTICAL_PULL",
+   "family": "Barras fixas",
+   "equipment": "BODYWEIGHT",
+   "metric": "REPS_ONLY",
+   "difficulty": 3,
+   "defaultIncrementKg": 0.0
+  },
+  {
+   "id": "cat-barra-fixa",
+   "name": "Barra fixa",
+   "primaryMuscle": "BACK",
+   "secondaryMuscles": [
+    "BICEPS"
+   ],
+   "pattern": "VERTICAL_PULL",
+   "family": "Barras fixas",
+   "equipment": "BODYWEIGHT",
+   "metric": "REPS_ONLY",
+   "difficulty": 4,
+   "defaultIncrementKg": 0.0
+  },
+  {
+   "id": "cat-barra-fixa-com-pegada-fechada",
+   "name": "Barra fixa com pegada fechada",
+   "primaryMuscle": "BACK",
+   "secondaryMuscles": [
+    "BICEPS"
+   ],
+   "pattern": "VERTICAL_PULL",
+   "family": "Barras fixas",
+   "equipment": "BODYWEIGHT",
+   "metric": "REPS_ONLY",
+   "difficulty": 5,
+   "defaultIncrementKg": 0.0
   },
   {
    "id": "cat-remada-curvada",
@@ -95,6 +722,43 @@
    "defaultIncrementKg": 2.5
   },
   {
+   "id": "cat-remada-pendlay",
+   "name": "Remada Pendlay",
+   "primaryMuscle": "BACK",
+   "secondaryMuscles": [
+    "BICEPS",
+    "LOWER_BACK"
+   ],
+   "pattern": "HORIZONTAL_PULL",
+   "family": "Remadas",
+   "equipment": "BARBELL",
+   "defaultIncrementKg": 2.5
+  },
+  {
+   "id": "cat-remada-unilateral-com-halter",
+   "name": "Remada unilateral com halter",
+   "primaryMuscle": "BACK",
+   "secondaryMuscles": [
+    "BICEPS"
+   ],
+   "pattern": "HORIZONTAL_PULL",
+   "family": "Remadas",
+   "equipment": "DUMBBELL",
+   "defaultIncrementKg": 2.0
+  },
+  {
+   "id": "cat-remada-apoiada-no-banco-inclinado",
+   "name": "Remada apoiada no banco inclinado",
+   "primaryMuscle": "BACK",
+   "secondaryMuscles": [
+    "BICEPS"
+   ],
+   "pattern": "HORIZONTAL_PULL",
+   "family": "Remadas",
+   "equipment": "DUMBBELL",
+   "defaultIncrementKg": 2.0
+  },
+  {
    "id": "cat-remada-baixa",
    "name": "Remada baixa na polia",
    "primaryMuscle": "BACK",
@@ -104,7 +768,109 @@
    "pattern": "HORIZONTAL_PULL",
    "family": "Remadas",
    "equipment": "CABLE",
+   "defaultIncrementKg": 2.5
+  },
+  {
+   "id": "cat-remada-unilateral-na-polia",
+   "name": "Remada unilateral na polia",
+   "primaryMuscle": "BACK",
+   "secondaryMuscles": [
+    "BICEPS"
+   ],
+   "pattern": "HORIZONTAL_PULL",
+   "family": "Remadas",
+   "equipment": "CABLE",
+   "defaultIncrementKg": 2.5
+  },
+  {
+   "id": "cat-remada-na-maquina",
+   "name": "Remada na máquina",
+   "primaryMuscle": "BACK",
+   "secondaryMuscles": [
+    "BICEPS"
+   ],
+   "pattern": "HORIZONTAL_PULL",
+   "family": "Remadas",
+   "equipment": "MACHINE",
    "defaultIncrementKg": 5.0
+  },
+  {
+   "id": "cat-remada-cavalinho",
+   "name": "Remada cavalinho",
+   "primaryMuscle": "BACK",
+   "secondaryMuscles": [
+    "BICEPS"
+   ],
+   "pattern": "HORIZONTAL_PULL",
+   "family": "Remadas",
+   "equipment": "MACHINE",
+   "defaultIncrementKg": 5.0
+  },
+  {
+   "id": "cat-remada-invertida-com-joelhos-flexionados",
+   "name": "Remada invertida com joelhos flexionados",
+   "primaryMuscle": "BACK",
+   "secondaryMuscles": [
+    "BICEPS"
+   ],
+   "pattern": "HORIZONTAL_PULL",
+   "family": "Remadas invertidas",
+   "equipment": "BODYWEIGHT",
+   "metric": "REPS_ONLY",
+   "difficulty": 1,
+   "defaultIncrementKg": 0.0
+  },
+  {
+   "id": "cat-remada-invertida",
+   "name": "Remada invertida",
+   "primaryMuscle": "BACK",
+   "secondaryMuscles": [
+    "BICEPS"
+   ],
+   "pattern": "HORIZONTAL_PULL",
+   "family": "Remadas invertidas",
+   "equipment": "BODYWEIGHT",
+   "metric": "REPS_ONLY",
+   "difficulty": 2,
+   "defaultIncrementKg": 0.0
+  },
+  {
+   "id": "cat-remada-invertida-com-pes-elevados",
+   "name": "Remada invertida com pés elevados",
+   "primaryMuscle": "BACK",
+   "secondaryMuscles": [
+    "BICEPS"
+   ],
+   "pattern": "HORIZONTAL_PULL",
+   "family": "Remadas invertidas",
+   "equipment": "BODYWEIGHT",
+   "metric": "REPS_ONLY",
+   "difficulty": 3,
+   "defaultIncrementKg": 0.0
+  },
+  {
+   "id": "cat-pullover-com-halter",
+   "name": "Pullover com halter",
+   "primaryMuscle": "BACK",
+   "secondaryMuscles": [
+    "CHEST"
+   ],
+   "pattern": "ISOLATION",
+   "family": "Pullovers",
+   "equipment": "DUMBBELL",
+   "defaultIncrementKg": 2.0
+  },
+  {
+   "id": "cat-pullover-na-polia",
+   "name": "Pullover na polia",
+   "primaryMuscle": "BACK",
+   "secondaryMuscles": [
+    "CHEST"
+   ],
+   "pattern": "ISOLATION",
+   "family": "Pullovers",
+   "equipment": "CABLE",
+   "defaultIncrementKg": 2.5
   },
   {
    "id": "cat-rosca-direta",
@@ -116,7 +882,123 @@
    "pattern": "ISOLATION",
    "family": "Roscas",
    "equipment": "BARBELL",
+   "defaultIncrementKg": 2.5
+  },
+  {
+   "id": "cat-rosca-com-barra-w",
+   "name": "Rosca com barra W",
+   "primaryMuscle": "BICEPS",
+   "secondaryMuscles": [
+    "FOREARMS"
+   ],
+   "pattern": "ISOLATION",
+   "family": "Roscas",
+   "equipment": "BARBELL",
+   "defaultIncrementKg": 2.5
+  },
+  {
+   "id": "cat-rosca-scott",
+   "name": "Rosca Scott",
+   "primaryMuscle": "BICEPS",
+   "secondaryMuscles": [
+    "FOREARMS"
+   ],
+   "pattern": "ISOLATION",
+   "family": "Roscas",
+   "equipment": "BARBELL",
+   "defaultIncrementKg": 2.5
+  },
+  {
+   "id": "cat-rosca-alternada-com-halteres",
+   "name": "Rosca alternada com halteres",
+   "primaryMuscle": "BICEPS",
+   "secondaryMuscles": [
+    "FOREARMS"
+   ],
+   "pattern": "ISOLATION",
+   "family": "Roscas",
+   "equipment": "DUMBBELL",
    "defaultIncrementKg": 2.0
+  },
+  {
+   "id": "cat-rosca-martelo",
+   "name": "Rosca martelo",
+   "primaryMuscle": "BICEPS",
+   "secondaryMuscles": [
+    "FOREARMS"
+   ],
+   "pattern": "ISOLATION",
+   "family": "Roscas",
+   "equipment": "DUMBBELL",
+   "defaultIncrementKg": 2.0
+  },
+  {
+   "id": "cat-rosca-concentrada",
+   "name": "Rosca concentrada",
+   "primaryMuscle": "BICEPS",
+   "secondaryMuscles": [
+    "FOREARMS"
+   ],
+   "pattern": "ISOLATION",
+   "family": "Roscas",
+   "equipment": "DUMBBELL",
+   "defaultIncrementKg": 2.0
+  },
+  {
+   "id": "cat-rosca-inclinada-com-halteres",
+   "name": "Rosca inclinada com halteres",
+   "primaryMuscle": "BICEPS",
+   "secondaryMuscles": [
+    "FOREARMS"
+   ],
+   "pattern": "ISOLATION",
+   "family": "Roscas",
+   "equipment": "DUMBBELL",
+   "defaultIncrementKg": 2.0
+  },
+  {
+   "id": "cat-rosca-na-polia-baixa",
+   "name": "Rosca na polia baixa",
+   "primaryMuscle": "BICEPS",
+   "secondaryMuscles": [
+    "FOREARMS"
+   ],
+   "pattern": "ISOLATION",
+   "family": "Roscas",
+   "equipment": "CABLE",
+   "defaultIncrementKg": 2.5
+  },
+  {
+   "id": "cat-rosca-na-polia-alta",
+   "name": "Rosca na polia alta",
+   "primaryMuscle": "BICEPS",
+   "secondaryMuscles": [
+    "FOREARMS"
+   ],
+   "pattern": "ISOLATION",
+   "family": "Roscas",
+   "equipment": "CABLE",
+   "defaultIncrementKg": 2.5
+  },
+  {
+   "id": "cat-rosca-de-punho-com-barra",
+   "name": "Rosca de punho com barra",
+   "primaryMuscle": "FOREARMS",
+   "secondaryMuscles": [],
+   "pattern": "ISOLATION",
+   "family": "Antebraço",
+   "equipment": "BARBELL",
+   "defaultIncrementKg": 2.5
+  },
+  {
+   "id": "cat-rosca-inversa-com-barra",
+   "name": "Rosca inversa com barra",
+   "primaryMuscle": "FOREARMS",
+   "secondaryMuscles": [],
+   "pattern": "ISOLATION",
+   "family": "Antebraço",
+   "equipment": "BARBELL",
+   "defaultIncrementKg": 2.5
   },
   {
    "id": "cat-agachamento-livre",
@@ -132,6 +1014,97 @@
    "defaultIncrementKg": 2.5
   },
   {
+   "id": "cat-agachamento-frontal",
+   "name": "Agachamento frontal",
+   "primaryMuscle": "QUADS",
+   "secondaryMuscles": [
+    "GLUTES",
+    "HAMSTRINGS"
+   ],
+   "pattern": "SQUAT",
+   "family": "Agachamentos",
+   "equipment": "BARBELL",
+   "defaultIncrementKg": 2.5
+  },
+  {
+   "id": "cat-agachamento-no-smith",
+   "name": "Agachamento no Smith",
+   "primaryMuscle": "QUADS",
+   "secondaryMuscles": [
+    "GLUTES",
+    "HAMSTRINGS"
+   ],
+   "pattern": "SQUAT",
+   "family": "Agachamentos",
+   "equipment": "MACHINE",
+   "defaultIncrementKg": 5.0
+  },
+  {
+   "id": "cat-agachamento-hack",
+   "name": "Agachamento hack",
+   "primaryMuscle": "QUADS",
+   "secondaryMuscles": [
+    "GLUTES",
+    "HAMSTRINGS"
+   ],
+   "pattern": "SQUAT",
+   "family": "Agachamentos",
+   "equipment": "MACHINE",
+   "defaultIncrementKg": 5.0
+  },
+  {
+   "id": "cat-agachamento-goblet",
+   "name": "Agachamento goblet",
+   "primaryMuscle": "QUADS",
+   "secondaryMuscles": [
+    "GLUTES",
+    "HAMSTRINGS"
+   ],
+   "pattern": "SQUAT",
+   "family": "Agachamentos",
+   "equipment": "DUMBBELL",
+   "defaultIncrementKg": 2.0
+  },
+  {
+   "id": "cat-agachamento-bulgaro",
+   "name": "Agachamento búlgaro",
+   "primaryMuscle": "QUADS",
+   "secondaryMuscles": [
+    "GLUTES",
+    "HAMSTRINGS"
+   ],
+   "pattern": "SQUAT",
+   "family": "Agachamentos",
+   "equipment": "DUMBBELL",
+   "defaultIncrementKg": 2.0
+  },
+  {
+   "id": "cat-avanco-com-halteres",
+   "name": "Avanço com halteres",
+   "primaryMuscle": "QUADS",
+   "secondaryMuscles": [
+    "GLUTES",
+    "HAMSTRINGS"
+   ],
+   "pattern": "SQUAT",
+   "family": "Agachamentos",
+   "equipment": "DUMBBELL",
+   "defaultIncrementKg": 2.0
+  },
+  {
+   "id": "cat-passada-com-halteres",
+   "name": "Passada com halteres",
+   "primaryMuscle": "QUADS",
+   "secondaryMuscles": [
+    "GLUTES",
+    "HAMSTRINGS"
+   ],
+   "pattern": "SQUAT",
+   "family": "Agachamentos",
+   "equipment": "DUMBBELL",
+   "defaultIncrementKg": 2.0
+  },
+  {
    "id": "cat-leg-press",
    "name": "Leg press 45°",
    "primaryMuscle": "QUADS",
@@ -141,7 +1114,119 @@
    "pattern": "SQUAT",
    "family": "Leg press",
    "equipment": "MACHINE",
-   "defaultIncrementKg": 10.0
+   "defaultIncrementKg": 5.0
+  },
+  {
+   "id": "cat-leg-press-horizontal",
+   "name": "Leg press horizontal",
+   "primaryMuscle": "QUADS",
+   "secondaryMuscles": [
+    "GLUTES"
+   ],
+   "pattern": "SQUAT",
+   "family": "Leg press",
+   "equipment": "MACHINE",
+   "defaultIncrementKg": 5.0
+  },
+  {
+   "id": "cat-cadeira-extensora",
+   "name": "Cadeira extensora",
+   "primaryMuscle": "QUADS",
+   "secondaryMuscles": [],
+   "pattern": "ISOLATION",
+   "family": "Extensoras",
+   "equipment": "MACHINE",
+   "defaultIncrementKg": 5.0
+  },
+  {
+   "id": "cat-agachamento-com-apoio",
+   "name": "Agachamento com apoio",
+   "primaryMuscle": "QUADS",
+   "secondaryMuscles": [
+    "GLUTES",
+    "HAMSTRINGS"
+   ],
+   "pattern": "SQUAT",
+   "family": "Agachamentos com peso corporal",
+   "equipment": "BODYWEIGHT",
+   "metric": "REPS_ONLY",
+   "difficulty": 1,
+   "defaultIncrementKg": 0.0
+  },
+  {
+   "id": "cat-agachamento-com-peso-do-corpo",
+   "name": "Agachamento com peso do corpo",
+   "primaryMuscle": "QUADS",
+   "secondaryMuscles": [
+    "GLUTES",
+    "HAMSTRINGS"
+   ],
+   "pattern": "SQUAT",
+   "family": "Agachamentos com peso corporal",
+   "equipment": "BODYWEIGHT",
+   "metric": "REPS_ONLY",
+   "difficulty": 2,
+   "defaultIncrementKg": 0.0
+  },
+  {
+   "id": "cat-agachamento-com-salto",
+   "name": "Agachamento com salto",
+   "primaryMuscle": "QUADS",
+   "secondaryMuscles": [
+    "GLUTES",
+    "HAMSTRINGS"
+   ],
+   "pattern": "SQUAT",
+   "family": "Agachamentos com peso corporal",
+   "equipment": "BODYWEIGHT",
+   "metric": "REPS_ONLY",
+   "difficulty": 3,
+   "defaultIncrementKg": 0.0
+  },
+  {
+   "id": "cat-agachamento-bulgaro-com-peso-do-corpo",
+   "name": "Agachamento búlgaro com peso do corpo",
+   "primaryMuscle": "QUADS",
+   "secondaryMuscles": [
+    "GLUTES",
+    "HAMSTRINGS"
+   ],
+   "pattern": "SQUAT",
+   "family": "Agachamentos com peso corporal",
+   "equipment": "BODYWEIGHT",
+   "metric": "REPS_ONLY",
+   "difficulty": 4,
+   "defaultIncrementKg": 0.0
+  },
+  {
+   "id": "cat-agachamento-pistol-assistido",
+   "name": "Agachamento pistol assistido",
+   "primaryMuscle": "QUADS",
+   "secondaryMuscles": [
+    "GLUTES",
+    "HAMSTRINGS"
+   ],
+   "pattern": "SQUAT",
+   "family": "Agachamentos com peso corporal",
+   "equipment": "BODYWEIGHT",
+   "metric": "REPS_ONLY",
+   "difficulty": 5,
+   "defaultIncrementKg": 0.0
+  },
+  {
+   "id": "cat-agachamento-pistol",
+   "name": "Agachamento pistol",
+   "primaryMuscle": "QUADS",
+   "secondaryMuscles": [
+    "GLUTES",
+    "HAMSTRINGS"
+   ],
+   "pattern": "SQUAT",
+   "family": "Agachamentos com peso corporal",
+   "equipment": "BODYWEIGHT",
+   "metric": "REPS_ONLY",
+   "difficulty": 6,
+   "defaultIncrementKg": 0.0
   },
   {
    "id": "cat-stiff",
@@ -157,6 +1242,150 @@
    "defaultIncrementKg": 2.5
   },
   {
+   "id": "cat-levantamento-terra",
+   "name": "Levantamento terra",
+   "primaryMuscle": "HAMSTRINGS",
+   "secondaryMuscles": [
+    "GLUTES",
+    "LOWER_BACK"
+   ],
+   "pattern": "HIP_HINGE",
+   "family": "Stiff e terra",
+   "equipment": "BARBELL",
+   "defaultIncrementKg": 2.5
+  },
+  {
+   "id": "cat-levantamento-terra-sumo",
+   "name": "Levantamento terra sumô",
+   "primaryMuscle": "HAMSTRINGS",
+   "secondaryMuscles": [
+    "GLUTES",
+    "LOWER_BACK"
+   ],
+   "pattern": "HIP_HINGE",
+   "family": "Stiff e terra",
+   "equipment": "BARBELL",
+   "defaultIncrementKg": 2.5
+  },
+  {
+   "id": "cat-stiff-com-halteres",
+   "name": "Stiff com halteres",
+   "primaryMuscle": "HAMSTRINGS",
+   "secondaryMuscles": [
+    "GLUTES",
+    "LOWER_BACK"
+   ],
+   "pattern": "HIP_HINGE",
+   "family": "Stiff e terra",
+   "equipment": "DUMBBELL",
+   "defaultIncrementKg": 2.0
+  },
+  {
+   "id": "cat-mesa-flexora",
+   "name": "Mesa flexora",
+   "primaryMuscle": "HAMSTRINGS",
+   "secondaryMuscles": [],
+   "pattern": "ISOLATION",
+   "family": "Flexoras",
+   "equipment": "MACHINE",
+   "defaultIncrementKg": 5.0
+  },
+  {
+   "id": "cat-cadeira-flexora",
+   "name": "Cadeira flexora",
+   "primaryMuscle": "HAMSTRINGS",
+   "secondaryMuscles": [],
+   "pattern": "ISOLATION",
+   "family": "Flexoras",
+   "equipment": "MACHINE",
+   "defaultIncrementKg": 5.0
+  },
+  {
+   "id": "cat-elevacao-pelvica-com-barra",
+   "name": "Elevação pélvica com barra",
+   "primaryMuscle": "GLUTES",
+   "secondaryMuscles": [
+    "HAMSTRINGS"
+   ],
+   "pattern": "HIP_HINGE",
+   "family": "Elevações pélvicas",
+   "equipment": "BARBELL",
+   "defaultIncrementKg": 2.5
+  },
+  {
+   "id": "cat-elevacao-pelvica-na-maquina",
+   "name": "Elevação pélvica na máquina",
+   "primaryMuscle": "GLUTES",
+   "secondaryMuscles": [
+    "HAMSTRINGS"
+   ],
+   "pattern": "HIP_HINGE",
+   "family": "Elevações pélvicas",
+   "equipment": "MACHINE",
+   "defaultIncrementKg": 5.0
+  },
+  {
+   "id": "cat-gluteo-na-polia",
+   "name": "Glúteo na polia",
+   "primaryMuscle": "GLUTES",
+   "secondaryMuscles": [],
+   "pattern": "ISOLATION",
+   "family": "Glúteo isolado",
+   "equipment": "CABLE",
+   "defaultIncrementKg": 2.5
+  },
+  {
+   "id": "cat-abducao-de-quadril-na-maquina",
+   "name": "Abdução de quadril na máquina",
+   "primaryMuscle": "GLUTES",
+   "secondaryMuscles": [],
+   "pattern": "ISOLATION",
+   "family": "Glúteo isolado",
+   "equipment": "MACHINE",
+   "defaultIncrementKg": 5.0
+  },
+  {
+   "id": "cat-ponte-de-gluteos",
+   "name": "Ponte de glúteos",
+   "primaryMuscle": "GLUTES",
+   "secondaryMuscles": [
+    "HAMSTRINGS"
+   ],
+   "pattern": "HIP_HINGE",
+   "family": "Pontes",
+   "equipment": "BODYWEIGHT",
+   "metric": "REPS_ONLY",
+   "difficulty": 1,
+   "defaultIncrementKg": 0.0
+  },
+  {
+   "id": "cat-ponte-unilateral",
+   "name": "Ponte unilateral",
+   "primaryMuscle": "GLUTES",
+   "secondaryMuscles": [
+    "HAMSTRINGS"
+   ],
+   "pattern": "HIP_HINGE",
+   "family": "Pontes",
+   "equipment": "BODYWEIGHT",
+   "metric": "REPS_ONLY",
+   "difficulty": 2,
+   "defaultIncrementKg": 0.0
+  },
+  {
+   "id": "cat-swing-com-kettlebell",
+   "name": "Swing com kettlebell",
+   "primaryMuscle": "GLUTES",
+   "secondaryMuscles": [
+    "HAMSTRINGS",
+    "LOWER_BACK"
+   ],
+   "pattern": "HIP_HINGE",
+   "family": "Swings",
+   "equipment": "KETTLEBELL",
+   "defaultIncrementKg": 4.0
+  },
+  {
    "id": "cat-panturrilha-em-pe",
    "name": "Panturrilha em pé",
    "primaryMuscle": "CALVES",
@@ -167,6 +1396,108 @@
    "defaultIncrementKg": 5.0
   },
   {
+   "id": "cat-panturrilha-sentado",
+   "name": "Panturrilha sentado",
+   "primaryMuscle": "CALVES",
+   "secondaryMuscles": [],
+   "pattern": "ISOLATION",
+   "family": "Panturrilhas",
+   "equipment": "MACHINE",
+   "defaultIncrementKg": 5.0
+  },
+  {
+   "id": "cat-panturrilha-no-leg-press",
+   "name": "Panturrilha no leg press",
+   "primaryMuscle": "CALVES",
+   "secondaryMuscles": [],
+   "pattern": "ISOLATION",
+   "family": "Panturrilhas",
+   "equipment": "MACHINE",
+   "defaultIncrementKg": 5.0
+  },
+  {
+   "id": "cat-panturrilha-em-pe-com-halter",
+   "name": "Panturrilha em pé com halter",
+   "primaryMuscle": "CALVES",
+   "secondaryMuscles": [],
+   "pattern": "ISOLATION",
+   "family": "Panturrilhas",
+   "equipment": "DUMBBELL",
+   "defaultIncrementKg": 2.0
+  },
+  {
+   "id": "cat-abdominal-crunch",
+   "name": "Abdominal crunch",
+   "primaryMuscle": "ABS",
+   "secondaryMuscles": [],
+   "pattern": "CORE",
+   "family": "Abdominais",
+   "equipment": "BODYWEIGHT",
+   "metric": "REPS_ONLY",
+   "difficulty": 1,
+   "defaultIncrementKg": 0.0
+  },
+  {
+   "id": "cat-abdominal-bicicleta",
+   "name": "Abdominal bicicleta",
+   "primaryMuscle": "ABS",
+   "secondaryMuscles": [],
+   "pattern": "CORE",
+   "family": "Abdominais",
+   "equipment": "BODYWEIGHT",
+   "metric": "REPS_ONLY",
+   "difficulty": 2,
+   "defaultIncrementKg": 0.0
+  },
+  {
+   "id": "cat-elevacao-de-pernas-deitado",
+   "name": "Elevação de pernas deitado",
+   "primaryMuscle": "ABS",
+   "secondaryMuscles": [],
+   "pattern": "CORE",
+   "family": "Abdominais",
+   "equipment": "BODYWEIGHT",
+   "metric": "REPS_ONLY",
+   "difficulty": 3,
+   "defaultIncrementKg": 0.0
+  },
+  {
+   "id": "cat-elevacao-de-pernas-na-barra",
+   "name": "Elevação de pernas na barra",
+   "primaryMuscle": "ABS",
+   "secondaryMuscles": [],
+   "pattern": "CORE",
+   "family": "Abdominais",
+   "equipment": "BODYWEIGHT",
+   "metric": "REPS_ONLY",
+   "difficulty": 4,
+   "defaultIncrementKg": 0.0
+  },
+  {
+   "id": "cat-abdominal-com-roda",
+   "name": "Abdominal com roda",
+   "primaryMuscle": "ABS",
+   "secondaryMuscles": [],
+   "pattern": "CORE",
+   "family": "Abdominais",
+   "equipment": "BODYWEIGHT",
+   "metric": "REPS_ONLY",
+   "difficulty": 5,
+   "defaultIncrementKg": 0.0
+  },
+  {
+   "id": "cat-prancha-de-joelhos",
+   "name": "Prancha de joelhos",
+   "primaryMuscle": "ABS",
+   "secondaryMuscles": [],
+   "pattern": "CORE",
+   "family": "Pranchas",
+   "equipment": "BODYWEIGHT",
+   "metric": "REPS_ONLY",
+   "difficulty": 1,
+   "defaultIncrementKg": 0.0
+  },
+  {
    "id": "cat-prancha",
    "name": "Prancha abdominal",
    "primaryMuscle": "ABS",
@@ -174,8 +1505,78 @@
    "pattern": "CORE",
    "family": "Pranchas",
    "equipment": "BODYWEIGHT",
-   "defaultIncrementKg": 0,
-   "metric": "REPS_ONLY"
+   "metric": "REPS_ONLY",
+   "difficulty": 2,
+   "defaultIncrementKg": 0.0
+  },
+  {
+   "id": "cat-prancha-lateral",
+   "name": "Prancha lateral",
+   "primaryMuscle": "ABS",
+   "secondaryMuscles": [],
+   "pattern": "CORE",
+   "family": "Pranchas",
+   "equipment": "BODYWEIGHT",
+   "metric": "REPS_ONLY",
+   "difficulty": 3,
+   "defaultIncrementKg": 0.0
+  },
+  {
+   "id": "cat-prancha-com-elevacao-de-perna",
+   "name": "Prancha com elevação de perna",
+   "primaryMuscle": "ABS",
+   "secondaryMuscles": [],
+   "pattern": "CORE",
+   "family": "Pranchas",
+   "equipment": "BODYWEIGHT",
+   "metric": "REPS_ONLY",
+   "difficulty": 4,
+   "defaultIncrementKg": 0.0
+  },
+  {
+   "id": "cat-abdominal-na-polia",
+   "name": "Abdominal na polia",
+   "primaryMuscle": "ABS",
+   "secondaryMuscles": [],
+   "pattern": "CORE",
+   "family": "Abdominais com carga",
+   "equipment": "CABLE",
+   "defaultIncrementKg": 2.5
+  },
+  {
+   "id": "cat-abdominal-na-maquina",
+   "name": "Abdominal na máquina",
+   "primaryMuscle": "ABS",
+   "secondaryMuscles": [],
+   "pattern": "CORE",
+   "family": "Abdominais com carga",
+   "equipment": "MACHINE",
+   "defaultIncrementKg": 5.0
+  },
+  {
+   "id": "cat-extensao-lombar-na-maquina",
+   "name": "Extensão lombar na máquina",
+   "primaryMuscle": "LOWER_BACK",
+   "secondaryMuscles": [
+    "GLUTES"
+   ],
+   "pattern": "HIP_HINGE",
+   "family": "Extensões lombares",
+   "equipment": "MACHINE",
+   "defaultIncrementKg": 5.0
+  },
+  {
+   "id": "cat-bom-dia-com-barra",
+   "name": "Bom dia com barra",
+   "primaryMuscle": "LOWER_BACK",
+   "secondaryMuscles": [
+    "GLUTES",
+    "HAMSTRINGS"
+   ],
+   "pattern": "HIP_HINGE",
+   "family": "Extensões lombares",
+   "equipment": "BARBELL",
+   "defaultIncrementKg": 2.5
   }
  ]
 }

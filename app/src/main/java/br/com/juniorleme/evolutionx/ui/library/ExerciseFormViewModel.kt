@@ -157,6 +157,7 @@ class ExerciseFormViewModel @Inject constructor(
             notes = state.notes.trim(),
             archived = base?.archived ?: false,
             fromCatalog = base?.fromCatalog ?: false,
+            difficulty = base?.difficulty ?: 0,
         )
         viewModelScope.launch {
             val others = repository.observeAll().first()

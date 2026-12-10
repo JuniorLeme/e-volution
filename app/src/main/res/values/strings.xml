@@ -134,6 +134,9 @@
     <string name="exercise_delete_title">Apagar exercício?</string>
     <string name="exercise_delete_message">Esta ação não pode ser desfeita.</string>
     <string name="exercise_delete_blocked">Este exercício tem séries registradas. Só é possível arquivá-lo.</string>
+    <string name="exercise_action_restore_original">Restaurar original do catálogo</string>
+    <string name="exercise_restore_original_title">Restaurar original?</string>
+    <string name="exercise_restore_original_message">Suas alterações neste exercício serão descartadas. O histórico é mantido.</string>
     <string name="exercise_not_found">Exercício não encontrado.</string>
 
     <!-- Formulário -->

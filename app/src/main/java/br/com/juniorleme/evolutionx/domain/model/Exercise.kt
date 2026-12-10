@@ -29,4 +29,6 @@ data class Exercise(
     val notes: String = "",
     val archived: Boolean = false,
     val fromCatalog: Boolean = false,
+    /** Ordem de dificuldade dentro da família (1 = mais fácil). 0 quando não se aplica. Usada pelo ticket 15. */
+    val difficulty: Int = 0,
 )

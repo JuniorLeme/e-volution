@@ -9,6 +9,9 @@ interface ExerciseRepository {
     suspend fun get(id: String): Exercise?
     suspend fun save(exercise: Exercise)
     suspend fun setArchived(id: String, archived: Boolean)
+    /** Devolve um exercício do catálogo à versão original. Falso se não for do catálogo. */
+    suspend fun restoreOriginal(id: String): Boolean
+
     suspend fun hasHistory(id: String): Boolean
 
     /** Apaga só se não houver nenhuma série registrada. Retorna false se não pôde apagar. */

@@ -21,6 +21,7 @@ data class CatalogExercise(
     val metric: String = "LOAD_REPS",
     val defaultIncrementKg: Double = 2.5,
     val notes: String = "",
+    val difficulty: Int = 0,
 )
 
 @Serializable
@@ -35,9 +36,15 @@ class CatalogSeeder @Inject constructor(
     private val json = Json { ignoreUnknownKeys = true }
 
     suspend fun seed() {
+        dao.insertAllIgnoring(loadAll())
+    }
+
+    /** Versão original (de fábrica) de um exercício do catálogo, ou null se o ID não é do catálogo. */
+    fun original(id: String): ExerciseEntity? = loadAll().firstOrNull { it.id == id }
+
+    private fun loadAll(): List<ExerciseEntity> {
         val text = context.assets.open(ASSET_PATH).bufferedReader().use { it.readText() }
-        val entities = json.decodeFromString<CatalogFile>(text).exercises.map { it.toEntity() }
-        dao.insertAllIgnoring(entities)
+        return json.decodeFromString<CatalogFile>(text).exercises.map { it.toEntity() }
     }
 
     private fun CatalogExercise.toEntity() = ExerciseEntity(
@@ -53,6 +60,7 @@ class CatalogSeeder @Inject constructor(
         notes = notes,
         archived = false,
         fromCatalog = true,
+        difficulty = difficulty,
     )
 
     private companion object {

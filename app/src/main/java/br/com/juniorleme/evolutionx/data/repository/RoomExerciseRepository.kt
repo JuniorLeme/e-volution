@@ -1,5 +1,6 @@
 package br.com.juniorleme.evolutionx.data.repository
 
+import br.com.juniorleme.evolutionx.data.catalog.CatalogSeeder
 import br.com.juniorleme.evolutionx.data.local.ExerciseDao
 import br.com.juniorleme.evolutionx.data.local.toDomain
 import br.com.juniorleme.evolutionx.data.local.toEntity
@@ -11,6 +12,7 @@ import kotlinx.coroutines.flow.map
 
 class RoomExerciseRepository @Inject constructor(
     private val dao: ExerciseDao,
+    private val catalog: CatalogSeeder,
 ) : ExerciseRepository {
 
     override fun observeAll(): Flow<List<Exercise>> =
@@ -25,6 +27,13 @@ class RoomExerciseRepository @Inject constructor(
 
     override suspend fun setArchived(id: String, archived: Boolean) =
         dao.setArchived(id, archived)
+
+    override suspend fun restoreOriginal(id: String): Boolean {
+        val original = catalog.original(id) ?: return false
+        val archived = dao.get(id)?.archived ?: false
+        dao.upsert(original.copy(archived = archived))
+        return true
+    }
 
     // Passa a consultar as séries registradas a partir do ticket 05.
     override suspend fun hasHistory(id: String): Boolean = false

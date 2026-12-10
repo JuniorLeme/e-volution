@@ -2,6 +2,7 @@ package br.com.juniorleme.evolutionx.ui.library
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -41,7 +42,7 @@ import br.com.juniorleme.evolutionx.ui.components.PrimaryActionButton
 import br.com.juniorleme.evolutionx.ui.theme.EvolutionShapes
 
 /** Formulário criar/editar exercício (UI-05). */
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun ExerciseFormScreen(
     onNavigateBack: () -> Unit,

@@ -112,9 +112,10 @@ private fun DetailContent(
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 MetaRow(stringResource(R.string.exercise_field_muscle), stringResource(exercise.primaryMuscle.labelRes()))
                 if (exercise.secondaryMuscles.isNotEmpty()) {
+                    val secondaryLabels = exercise.secondaryMuscles.map { stringResource(it.labelRes()) }
                     MetaRow(
                         stringResource(R.string.exercise_field_secondary),
-                        exercise.secondaryMuscles.joinToString(", ") { stringResource(it.labelRes()) },
+                        secondaryLabels.joinToString(", "),
                     )
                 }
                 MetaRow(stringResource(R.string.exercise_field_pattern), stringResource(exercise.pattern.labelRes()))

@@ -20,6 +20,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -97,6 +98,8 @@ fun BlockSummaryContent(
     editing: Boolean,
     onDecision: (String, BlockDecision) -> Unit,
     modifier: Modifier = Modifier,
+    replacementNames: Map<String, String> = emptyMap(),
+    onReview: ((String) -> Unit)? = null,
 ) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(
@@ -126,7 +129,14 @@ fun BlockSummaryContent(
             Text(stringResource(R.string.block_summary_empty), style = MaterialTheme.typography.bodyMedium)
         }
         summary.results.forEach { r ->
-            ExerciseResultCard(r, decisions[r.current.exerciseId] ?: r.decision, editing) { onDecision(r.current.exerciseId, it) }
+            ExerciseResultCard(
+                r = r,
+                decision = decisions[r.current.exerciseId] ?: r.decision,
+                editing = editing,
+                replacementName = replacementNames[r.current.exerciseId],
+                onReview = onReview?.let { f -> { f(r.current.exerciseId) } },
+                onDecision = { onDecision(r.current.exerciseId, it) },
+            )
         }
     }
 }
@@ -151,6 +161,8 @@ private fun ExerciseResultCard(
     r: ExerciseBlockResult,
     decision: BlockDecision,
     editing: Boolean,
+    replacementName: String?,
+    onReview: (() -> Unit)?,
     onDecision: (BlockDecision) -> Unit,
 ) {
     var expanded by rememberSaveable(r.current.exerciseId) { mutableStateOf(false) }
@@ -170,6 +182,18 @@ private fun ExerciseResultCard(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             if (expanded) ComparisonTable(r)
+            if (c == Classification.STAGNATED && onReview != null) {
+                TextButton(onClick = onReview, modifier = Modifier.heightIn(min = 48.dp)) {
+                    Text(stringResource(R.string.review_see_variations))
+                }
+            }
+            if (decision == BlockDecision.REPLACE && replacementName != null) {
+                Text(
+                    stringResource(R.string.decision_replace_note, replacementName),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
             if (editing) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilterChip(

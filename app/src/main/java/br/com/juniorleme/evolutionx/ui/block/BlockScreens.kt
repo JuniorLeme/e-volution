@@ -49,8 +49,16 @@ fun BlockCloseScreen(
     Column(modifier = Modifier.fillMaxSize()) {
         EvolutionTopAppBar(title = stringResource(R.string.block_close_title), onNavigateBack = onNavigateBack)
         val summary = state.summary
+        val reviewing = state.reviewing
         when {
             state.loading -> Unit
+            reviewing != null -> ReviewExerciseScreen(
+                exercise = reviewing,
+                variations = state.variations,
+                onBack = viewModel::closeReview,
+                onKeep = { viewModel.keepCurrent(reviewing.id) },
+                onApply = { viewModel.applyVariation(reviewing.id, it) },
+            )
             summary == null -> EmptyState(
                 title = stringResource(if (state.error) R.string.block_close_error else R.string.block_none_title),
                 description = stringResource(R.string.block_none_description),
@@ -64,7 +72,11 @@ fun BlockCloseScreen(
                         summary = summary,
                         decisions = state.decisions.mapValues { it.value.decision },
                         editing = state.editing,
-                        onDecision = viewModel::setDecision,
+                        onDecision = { id, d -> viewModel.setDecision(id, d) },
+                        replacementNames = state.decisions.mapNotNull { (id, d) ->
+                            d.replacementExerciseId?.let { r -> state.names[r]?.let { id to it } }
+                        }.toMap(),
+                        onReview = viewModel::review,
                     )
                     if (state.error) {
                         Text(stringResource(R.string.block_close_error), color = MaterialTheme.colorScheme.error)

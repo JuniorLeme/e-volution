@@ -91,13 +91,21 @@ class RoomBlockCloseRepository @Inject constructor(
 
     private suspend fun applyDecisions(programId: Long, decisions: Map<String, ExerciseDecision>) {
         val routineExercises = programDao.getRoutines(programId).flatMap { programDao.getRoutineExercises(it.id) }
+        val idsByRoutine = routineExercises.groupBy { it.routineId }.mapValues { (_, l) -> l.map { it.exerciseId }.toSet() }
         routineExercises.forEach { re ->
             val d = decisions[re.exerciseId] ?: return@forEach
             when (d.decision) {
                 BlockDecision.KEEP -> Unit
                 BlockDecision.REMOVE -> programDao.deleteRoutineExercise(re.id)
                 // O exercício antigo sai da rotina; o histórico dele continua intacto.
-                BlockDecision.REPLACE -> d.replacementExerciseId?.let { programDao.updateRoutineExercise(re.copy(exerciseId = it)) }
+                BlockDecision.REPLACE -> d.replacementExerciseId?.let { replacement ->
+                    // Se a variação já está na mesma rotina, só tira o antigo para não duplicar.
+                    if (replacement in idsByRoutine[re.routineId].orEmpty()) {
+                        programDao.deleteRoutineExercise(re.id)
+                    } else {
+                        programDao.updateRoutineExercise(re.copy(exerciseId = replacement))
+                    }
+                }
             }
         }
     }

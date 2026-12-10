@@ -446,4 +446,13 @@
     <string name="block_history_item">%1$d treinos • fechado em %2$s</string>
     <string name="block_close_action">Fechar bloco</string>
     <string name="block_history_action">Histórico de blocos</string>
+    <string name="review_title">Revisar exercício</string>
+    <string name="review_no_evolution">Sem evolução detectada no bloco.</string>
+    <string name="review_variations_title">Variações recomendadas</string>
+    <string name="review_variations_subtitle">Mesma família e padrão de movimento.</string>
+    <string name="review_no_variations">Não há variações disponíveis para este exercício. Você pode mantê-lo.</string>
+    <string name="review_apply">Aplicar ao próximo bloco</string>
+    <string name="review_keep">Manter exercício atual</string>
+    <string name="review_see_variations">Ver variações sugeridas</string>
+    <string name="decision_replace_note">Próximo bloco: %1$s no lugar deste. O histórico dele fica intacto.</string>
 </resources>

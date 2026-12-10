@@ -49,6 +49,18 @@ interface SessionDao {
     )
     suspend fun lastPerformance(exerciseId: String, excludeSessionId: Long): List<SetEntity>
 
+    @Query("SELECT * FROM session WHERE status = 'IN_PROGRESS' AND startedAt < :cutoff")
+    suspend fun getOpenStartedBefore(cutoff: Long): List<SessionEntity>
+
+    @Query("SELECT COUNT(*) FROM session_set WHERE sessionId = :sessionId")
+    suspend fun countSets(sessionId: Long): Int
+
+    @Query("SELECT MAX(completedAt) FROM session_set WHERE sessionId = :sessionId")
+    suspend fun lastSetTime(sessionId: Long): Long?
+
+    @Query("DELETE FROM session WHERE id = :id")
+    suspend fun deleteSession(id: Long)
+
     @Query("SELECT COUNT(*) FROM session_set WHERE exerciseId = :exerciseId")
     suspend fun countSetsForExercise(exerciseId: String): Int
 }

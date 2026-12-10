@@ -59,6 +59,8 @@ class ExecutionViewModelTest {
         override suspend fun updateSet(setId: Long, weightKg: Double?, reps: Int) = Unit
         override suspend fun deleteSet(setId: Long) { saved.removeLastOrNull() }
         override suspend fun finish(sessionId: Long) = SessionSummary(0, 0, 0.0, 0, null, false)
+        override suspend fun discard(sessionId: Long) = Unit
+        override suspend fun closeStale(now: Long) = Unit
         override suspend fun getSummary(sessionId: Long): SessionSummary? = null
     }
 

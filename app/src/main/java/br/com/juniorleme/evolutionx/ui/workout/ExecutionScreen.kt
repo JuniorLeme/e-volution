@@ -132,12 +132,35 @@ fun ExecutionScreen(
         }
     }
     if (confirmFinish) {
-        ConfirmActionDialog(
-            title = stringResource(R.string.workout_finish_title),
-            message = stringResource(R.string.workout_finish_message),
-            onConfirm = { confirmFinish = false; viewModel.finish() },
-            onDismiss = { confirmFinish = false },
-        )
+        val analysis = remember { viewModel.analysis() }
+        when {
+            analysis.shouldDiscard -> ConfirmActionDialog(
+                title = stringResource(R.string.workout_discard_title),
+                message = stringResource(R.string.workout_discard_message),
+                confirmLabel = stringResource(R.string.workout_discard_confirm),
+                onConfirm = { confirmFinish = false; viewModel.discard(onLeave) },
+                onDismiss = { confirmFinish = false },
+                destructive = true,
+            )
+            analysis.isPartial -> ConfirmActionDialog(
+                title = stringResource(R.string.workout_partial_title),
+                message = stringResource(
+                    R.string.workout_partial_message,
+                    analysis.completedExercises, analysis.plannedExercises,
+                    analysis.preservedSets, analysis.skippedExercises,
+                ),
+                confirmLabel = stringResource(R.string.workout_partial_confirm),
+                dismissLabel = stringResource(R.string.workout_partial_continue),
+                onConfirm = { confirmFinish = false; viewModel.finish() },
+                onDismiss = { confirmFinish = false },
+            )
+            else -> ConfirmActionDialog(
+                title = stringResource(R.string.workout_finish_title),
+                message = stringResource(R.string.workout_finish_message),
+                onConfirm = { confirmFinish = false; viewModel.finish() },
+                onDismiss = { confirmFinish = false },
+            )
+        }
     }
 }
 

@@ -28,5 +28,11 @@ interface SessionRepository {
 
     /** Finaliza a sessão. Avança a fila só se for sessão de programa (treino livre nunca avança). */
     suspend fun finish(sessionId: Long): SessionSummary
+    /** Descarta a sessão (sem séries de trabalho) sem avançar a fila. */
+    suspend fun discard(sessionId: Long)
+
+    /** Fecha sessões abertas há mais de 6 h: incompletas se tiverem séries, descartadas se vazias. */
+    suspend fun closeStale(now: Long)
+
     suspend fun getSummary(sessionId: Long): SessionSummary?
 }

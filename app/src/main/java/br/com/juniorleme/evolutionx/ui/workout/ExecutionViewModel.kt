@@ -11,6 +11,7 @@ import br.com.juniorleme.evolutionx.domain.model.SessionExercise
 import br.com.juniorleme.evolutionx.domain.model.SetType
 import br.com.juniorleme.evolutionx.domain.repository.SessionRepository
 import br.com.juniorleme.evolutionx.domain.rest.RestTimerController
+import br.com.juniorleme.evolutionx.domain.session.SessionRules
 import br.com.juniorleme.evolutionx.domain.session.SetPrefill
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.util.Locale
@@ -258,6 +259,21 @@ class ExecutionViewModel @Inject constructor(
                 val ui = buildExerciseUi(last)
                 _uiState.update { it.copy(exercises = it.exercises + ui, currentIndex = it.exercises.size) }
             }
+        }
+    }
+
+    /** Análise do que seria preservado se o treino terminasse agora. */
+    fun analysis(): SessionRules.FinishAnalysis {
+        val exercises = _uiState.value.exercises
+        return SessionRules.analyze(
+            workSetsPerExercise = exercises.map { ex -> ex.rows.count { it.confirmed && it.type == SetType.WORK } },
+            warmupSets = exercises.sumOf { ex -> ex.rows.count { it.confirmed && it.type == SetType.WARMUP } },
+        )
+    }
+
+    fun discard(onDone: () -> Unit) {
+        viewModelScope.launch {
+            runCatching { repository.discard(sessionId) }.onSuccess { onDone() }
         }
     }
 

@@ -288,4 +288,13 @@
     <string name="rest_permission_title">Avisos do descanso desativados</string>
     <string name="rest_permission_explanation">Sem a permissão de notificações, o fim do descanso não avisa com a tela bloqueada. O cronômetro continua funcionando no app.</string>
     <string name="rest_permission_open_settings">Abrir configurações</string>
+
+    <!-- Sessão parcial e descarte -->
+    <string name="workout_partial_title">Finalizar treino parcial?</string>
+    <string name="workout_partial_message">Você concluiu %1$d dos %2$d exercícios planejados. %3$d séries serão preservadas. %4$d exercícios serão marcados como pulados. A fila avançará.</string>
+    <string name="workout_partial_confirm">Finalizar parcial</string>
+    <string name="workout_partial_continue">Continuar treino</string>
+    <string name="workout_discard_title">Nenhuma série registrada</string>
+    <string name="workout_discard_message">Não há nada para salvar. O treino será descartado e a fila não avança.</string>
+    <string name="workout_discard_confirm">Descartar treino</string>
 </resources>

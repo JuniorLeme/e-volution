@@ -21,6 +21,7 @@ import br.com.juniorleme.evolutionx.domain.program.RoutineExerciseConfig
 import br.com.juniorleme.evolutionx.domain.repository.SessionRepository
 import br.com.juniorleme.evolutionx.domain.session.Queue
 import br.com.juniorleme.evolutionx.domain.session.SessionMetrics
+import br.com.juniorleme.evolutionx.domain.session.SessionRules
 import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -106,9 +107,14 @@ class RoomSessionRepository @Inject constructor(
     override suspend fun finish(sessionId: Long): SessionSummary = db.withTransaction {
         val session = dao.getSession(sessionId) ?: error("sessão não encontrada")
         val finishedAt = System.currentTimeMillis()
-        dao.updateSession(session.copy(finishedAt = finishedAt, status = SessionStatus.COMPLETED.name))
-        // Treino livre nunca avança a fila do programa.
-        if (!session.isFree && session.programId != null) {
+        val sets = dao.getSets(session.id)
+        val workPerExercise = dao.getSessionExercises(session.id).map { se ->
+            sets.count { it.sessionExerciseId == se.id && it.type == SetType.WORK.name }
+        }
+        val analysis = SessionRules.analyze(workPerExercise, sets.count { it.type == SetType.WARMUP.name })
+        dao.updateSession(session.copy(finishedAt = finishedAt, status = analysis.status.name))
+        // Treino livre nunca avança a fila; parcial com pelo menos uma série de trabalho avança.
+        if (!session.isFree && session.programId != null && analysis.countsForQueue) {
             val program = programDao.getProgram(session.programId)
             if (program != null) {
                 val count = programDao.getRoutines(program.id).size
@@ -116,6 +122,24 @@ class RoomSessionRepository @Inject constructor(
             }
         }
         buildSummary(session.copy(finishedAt = finishedAt))
+    }
+
+    override suspend fun discard(sessionId: Long) = dao.deleteSession(sessionId)
+
+    override suspend fun closeStale(now: Long) {
+        dao.getOpenStartedBefore(now - SessionRules.STALE_AFTER_MILLIS).forEach { s ->
+            val hasSets = dao.countSets(s.id) > 0
+            when (SessionRules.staleAction(s.startedAt, now, hasSets)) {
+                SessionRules.StaleAction.DISCARD -> dao.deleteSession(s.id)
+                SessionRules.StaleAction.CLOSE_INCOMPLETE -> dao.updateSession(
+                    s.copy(
+                        finishedAt = dao.lastSetTime(s.id) ?: s.startedAt,
+                        status = SessionStatus.INCOMPLETE.name,
+                    ),
+                )
+                SessionRules.StaleAction.KEEP_OPEN -> Unit
+            }
+        }
     }
 
     override suspend fun getSummary(sessionId: Long): SessionSummary? =

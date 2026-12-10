@@ -213,6 +213,12 @@ private fun ExerciseContent(
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+        current.suggestion?.let {
+            ProgressionSuggestionCard(
+                suggestion = it,
+                onKeepPrevious = { onEvent(ExecutionUiEvent.RevertSuggestion(current.sessionExerciseId)) },
+            )
+        }
         if (!stacked) TableHeader(current.metric)
         var workNumber = 0
         current.rows.forEach { row ->

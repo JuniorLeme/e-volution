@@ -10,6 +10,8 @@ import br.com.juniorleme.evolutionx.domain.model.Session
 import br.com.juniorleme.evolutionx.domain.model.SessionExercise
 import br.com.juniorleme.evolutionx.domain.model.SetType
 import br.com.juniorleme.evolutionx.domain.progress.PrDetector
+import br.com.juniorleme.evolutionx.domain.progression.DoubleProgression
+import br.com.juniorleme.evolutionx.domain.progression.ProgressionResult
 import br.com.juniorleme.evolutionx.domain.progress.WorkSetPoint
 import br.com.juniorleme.evolutionx.domain.repository.ProgressRepository
 import br.com.juniorleme.evolutionx.domain.repository.SessionRepository
@@ -116,7 +118,16 @@ class ExecutionViewModel @Inject constructor(
         val rows = mutableListOf<SetRowUi>()
         persisted.forEach { rows += persistedRow(it, se.exercise.metric) }
         // Séries planejadas ainda não confirmadas viram linhas pré-preenchidas.
-        val drafts = SetPrefill.drafts(se.plannedWarmupSets, se.plannedWorkSets, se.repMin, se.exercise.metric, previous)
+        val progression = if (se.exercise.metric == MetricType.LOAD_REPS) {
+            DoubleProgression.suggest(previous, se.plannedWorkSets, se.repMax, se.incrementKg)
+        } else {
+            ProgressionResult.NoHistory
+        }
+        val increase = progression as? ProgressionResult.Increase
+        val baseDrafts = SetPrefill.drafts(se.plannedWarmupSets, se.plannedWorkSets, se.repMin, se.exercise.metric, previous)
+        val drafts = if (increase == null) baseDrafts else baseDrafts.map { d ->
+            if (d.type == SetType.WORK) d.copy(weightKg = increase.newLoadKg) else d
+        }
         val doneWarmups = persisted.count { it.type == SetType.WARMUP }
         val doneWork = persisted.count { it.type == SetType.WORK }
         val remainingWarmups = drafts.filter { it.type == SetType.WARMUP }.drop(doneWarmups)
@@ -132,6 +143,9 @@ class ExecutionViewModel @Inject constructor(
             sessionExerciseId = se.id, exerciseId = se.exercise.id, name = se.exercise.name,
             metric = se.exercise.metric, repMin = se.repMin, repMax = se.repMax, restSeconds = se.restSeconds,
             rows = rows.sortedWith(compareBy({ if (it.type == SetType.WARMUP) 0 else 1 })),
+            // Só sugere antes de registrar a primeira série de trabalho.
+            suggestion = increase?.takeIf { doneWork == 0 }
+                ?.let { ProgressionUi(it.previousLoadKg, it.newLoadKg, it.deltaKg) },
         )
     }
 
@@ -156,9 +170,30 @@ class ExecutionViewModel @Inject constructor(
             is ExecutionUiEvent.SelectExercise -> _uiState.update {
                 it.copy(currentIndex = event.index.coerceIn(0, (it.exercises.size - 1).coerceAtLeast(0)))
             }
+            is ExecutionUiEvent.RevertSuggestion -> revertSuggestion(event.sessionExerciseId)
             ExecutionUiEvent.RetrySave -> _uiState.value.saveFailedKey?.let { toggleConfirm(it) }
             ExecutionUiEvent.DismissSaveError -> _uiState.update { it.copy(saveFailedKey = null) }
             ExecutionUiEvent.Retry -> load()
+        }
+    }
+
+    private fun revertSuggestion(sessionExerciseId: Long) {
+        _uiState.update { state ->
+            state.copy(
+                exercises = state.exercises.map { ex ->
+                    val s = ex.suggestion
+                    if (ex.sessionExerciseId != sessionExerciseId || s == null) {
+                        ex
+                    } else {
+                        ex.copy(
+                            suggestion = null,
+                            rows = ex.rows.map { r ->
+                                if (r.type == SetType.WORK && !r.confirmed) r.copy(weight = formatWeight(s.previousLoadKg)) else r
+                            },
+                        )
+                    }
+                },
+            )
         }
     }
 

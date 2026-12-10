@@ -24,7 +24,11 @@ data class ExerciseUi(
     val repMax: Int,
     val restSeconds: Int,
     val rows: List<SetRowUi>,
+    val suggestion: ProgressionUi? = null,
 )
+
+/** Sugestão da progressão dupla calculada no domain; a UI só a apresenta. */
+data class ProgressionUi(val previousLoadKg: Double, val newLoadKg: Double, val deltaKg: Double)
 
 /** Descanso em andamento para exibição (painel e mini barra). */
 data class RestUi(val remainingSeconds: Int, val totalSeconds: Int, val nextLabel: String?)
@@ -52,6 +56,8 @@ sealed interface ExecutionUiEvent {
     data class ToggleConfirm(val key: Long) : ExecutionUiEvent
     data class AddSet(val type: SetType) : ExecutionUiEvent
     data class SelectExercise(val index: Int) : ExecutionUiEvent
+    /** Volta a carga das séries ainda não confirmadas para a da sessão anterior e esconde a sugestão. */
+    data class RevertSuggestion(val sessionExerciseId: Long) : ExecutionUiEvent
     data object RetrySave : ExecutionUiEvent
     data object DismissSaveError : ExecutionUiEvent
     data object Retry : ExecutionUiEvent

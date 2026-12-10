@@ -390,4 +390,7 @@
     <string name="block_laps_option">%1$d voltas</string>
     <string name="block_laps_hint">Um bloco completa todas as rotinas da fila esse número de vezes.</string>
     <string name="block_open_detail">Ver bloco</string>
+    <string name="progression_title">Progressão sugerida: +%1$s kg (%2$s kg)</string>
+    <string name="progression_reason">Você atingiu o topo da faixa de repetições em todas as séries da sessão anterior.</string>
+    <string name="progression_keep">Manter %1$s kg</string>
 </resources>

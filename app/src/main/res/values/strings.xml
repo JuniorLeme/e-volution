@@ -455,4 +455,6 @@
     <string name="review_keep">Manter exercício atual</string>
     <string name="review_see_variations">Ver variações sugeridas</string>
     <string name="decision_replace_note">Próximo bloco: %1$s no lugar deste. O histórico dele fica intacto.</string>
+    <string name="reps_hint_add">Meta: +1 repetição por série em relação à última sessão, até o topo da faixa.</string>
+    <string name="reps_hint_top">Você chegou ao topo da faixa em todas as séries. No fechamento do bloco, veja a variação mais difícil da família.</string>
 </resources>

@@ -60,4 +60,11 @@ class VariationSuggesterTest {
         assertNull(VariationSuggester.harderVariation(all[2], all)) // a mais difícil disponível é arquivada
         assertNull(VariationSuggester.harderVariation(current, all))
     }
+
+    @Test fun soRepsSugereMaisDificeisEmOrdem() {
+        fun r(id: String, d: Int) =
+            ex(id, family = "Flexões", metric = MetricType.REPS_ONLY, difficulty = d, equipment = Equipment.BODYWEIGHT)
+        val all = listOf(r("facil", 1), r("normal", 2), r("diamante", 3), r("arqueiro", 4))
+        assertEquals(listOf("diamante", "arqueiro"), VariationSuggester.suggest(all[1], all).map { it.id })
+    }
 }

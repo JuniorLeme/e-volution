@@ -18,6 +18,14 @@ object VariationSuggester {
         excludeIds: Set<String> = emptySet(),
         limit: Int = MAX_SUGGESTIONS,
     ): List<Exercise> {
+        if (current.metric == MetricType.REPS_ONLY && current.difficulty > 0) {
+            // Só-reps: a variação mais difícil vem primeiro, na ordem de dificuldade do catálogo.
+            val harder = all.filter {
+                it.id != current.id && !it.archived && it.id !in excludeIds && it.family == current.family &&
+                    it.metric == MetricType.REPS_ONLY && it.difficulty > current.difficulty
+            }.sortedBy { it.difficulty }
+            if (harder.isNotEmpty()) return harder.take(limit)
+        }
         val candidates = all.filter {
             it.id != current.id && !it.archived && it.id !in excludeIds &&
                 it.family == current.family && it.pattern == current.pattern && it.metric == current.metric

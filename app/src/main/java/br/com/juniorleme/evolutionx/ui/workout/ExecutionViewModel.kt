@@ -12,6 +12,8 @@ import br.com.juniorleme.evolutionx.domain.model.SetType
 import br.com.juniorleme.evolutionx.domain.progress.PrDetector
 import br.com.juniorleme.evolutionx.domain.progression.DoubleProgression
 import br.com.juniorleme.evolutionx.domain.progression.ProgressionResult
+import br.com.juniorleme.evolutionx.domain.progression.RepsProgression
+import br.com.juniorleme.evolutionx.domain.progression.RepsProgressionResult
 import br.com.juniorleme.evolutionx.domain.progress.WorkSetPoint
 import br.com.juniorleme.evolutionx.domain.repository.ProgressRepository
 import br.com.juniorleme.evolutionx.domain.repository.SessionRepository
@@ -124,9 +126,21 @@ class ExecutionViewModel @Inject constructor(
             ProgressionResult.NoHistory
         }
         val increase = progression as? ProgressionResult.Increase
+        val repsProgression = if (se.exercise.metric == MetricType.REPS_ONLY) {
+            RepsProgression.suggest(previous, se.plannedWorkSets, se.repMin, se.repMax)
+        } else {
+            RepsProgressionResult.NoHistory
+        }
         val baseDrafts = SetPrefill.drafts(se.plannedWarmupSets, se.plannedWorkSets, se.repMin, se.exercise.metric, previous)
-        val drafts = if (increase == null) baseDrafts else baseDrafts.map { d ->
-            if (d.type == SetType.WORK) d.copy(weightKg = increase.newLoadKg) else d
+        var workIndex = 0
+        val drafts = baseDrafts.map { d ->
+            when {
+                d.type != SetType.WORK -> d
+                increase != null -> d.copy(weightKg = increase.newLoadKg)
+                repsProgression is RepsProgressionResult.AddRep ->
+                    d.copy(reps = repsProgression.targetReps.getOrElse(workIndex++) { d.reps })
+                else -> d
+            }
         }
         val doneWarmups = persisted.count { it.type == SetType.WARMUP }
         val doneWork = persisted.count { it.type == SetType.WORK }
@@ -146,6 +160,15 @@ class ExecutionViewModel @Inject constructor(
             // Só sugere antes de registrar a primeira série de trabalho.
             suggestion = increase?.takeIf { doneWork == 0 }
                 ?.let { ProgressionUi(it.previousLoadKg, it.newLoadKg, it.deltaKg) },
+            repsHint = if (doneWork == 0) {
+                when (repsProgression) {
+                    is RepsProgressionResult.AddRep -> RepsHint.ADD_REP
+                    RepsProgressionResult.TopReached -> RepsHint.TOP_REACHED
+                    RepsProgressionResult.NoHistory -> null
+                }
+            } else {
+                null
+            },
         )
     }
 

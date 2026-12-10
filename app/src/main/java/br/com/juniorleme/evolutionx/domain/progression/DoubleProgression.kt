@@ -43,3 +43,28 @@ object DoubleProgression {
 
     private fun round2(v: Double) = Math.round(v * 100) / 100.0
 }
+
+sealed interface RepsProgressionResult {
+    data object NoHistory : RepsProgressionResult
+
+    /** +1 repetição por série em relação à sessão anterior, limitada ao topo da faixa. */
+    data class AddRep(val targetReps: List<Int>) : RepsProgressionResult
+
+    /** Todas as séries já estão no topo: hora de uma variação mais difícil da família. */
+    data object TopReached : RepsProgressionResult
+}
+
+/** Progressão de exercícios só-reps: +1 repetição até o topo da faixa; depois, variação mais difícil. */
+object RepsProgression {
+    fun suggest(previous: List<LoggedSet>, plannedWorkSets: Int, repMin: Int, repMax: Int): RepsProgressionResult {
+        val work = previous.filter { it.type == SetType.WORK }.sortedBy { it.setNumber }
+        if (work.isEmpty()) return RepsProgressionResult.NoHistory
+        val atTop = work.size >= plannedWorkSets && work.all { it.reps >= repMax }
+        if (atTop) return RepsProgressionResult.TopReached
+        val targets = (0 until plannedWorkSets).map { i ->
+            val base = work.getOrNull(i)?.reps ?: work.last().reps
+            (base + 1).coerceIn(repMin, repMax)
+        }
+        return RepsProgressionResult.AddRep(targets)
+    }
+}

@@ -25,7 +25,10 @@ data class ExerciseUi(
     val restSeconds: Int,
     val rows: List<SetRowUi>,
     val suggestion: ProgressionUi? = null,
+    val repsHint: RepsHint? = null,
 )
+
+enum class RepsHint { ADD_REP, TOP_REACHED }
 
 /** Sugestão da progressão dupla calculada no domain; a UI só a apresenta. */
 data class ProgressionUi(val previousLoadKg: Double, val newLoadKg: Double, val deltaKg: Double)

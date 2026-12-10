@@ -219,6 +219,16 @@ private fun ExerciseContent(
                 onKeepPrevious = { onEvent(ExecutionUiEvent.RevertSuggestion(current.sessionExerciseId)) },
             )
         }
+        current.repsHint?.let { hint ->
+            Surface(shape = EvolutionShapes.Hero, color = MaterialTheme.colorScheme.primaryContainer, modifier = Modifier.fillMaxWidth()) {
+                Text(
+                    stringResource(if (hint == RepsHint.ADD_REP) R.string.reps_hint_add else R.string.reps_hint_top),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                    modifier = Modifier.padding(12.dp),
+                )
+            }
+        }
         if (!stacked) TableHeader(current.metric)
         var workNumber = 0
         current.rows.forEach { row ->

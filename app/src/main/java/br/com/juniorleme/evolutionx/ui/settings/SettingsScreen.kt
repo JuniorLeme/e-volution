@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
@@ -19,6 +20,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -77,6 +79,17 @@ internal fun SettingsContent(
                 value = stringResource(uiState.themeMode.labelRes()),
                 onClick = { onEvent(SettingsUiEvent.ThemeRowClicked) },
             )
+            SectionLabel(text = stringResource(R.string.settings_section_rest))
+            SwitchRow(
+                title = stringResource(R.string.settings_rest_sound),
+                checked = uiState.restSoundEnabled,
+                onCheckedChange = { onEvent(SettingsUiEvent.RestSoundChanged(it)) },
+            )
+            SwitchRow(
+                title = stringResource(R.string.settings_rest_vibration),
+                checked = uiState.restVibrationEnabled,
+                onCheckedChange = { onEvent(SettingsUiEvent.RestVibrationChanged(it)) },
+            )
         }
     }
 
@@ -134,6 +147,34 @@ private fun SettingsRow(
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+        }
+    }
+}
+
+@Composable
+private fun SwitchRow(
+    title: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+) {
+    Surface(
+        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+        shape = EvolutionShapes.Card,
+        color = MaterialTheme.colorScheme.surfaceContainer,
+    ) {
+        Row(
+            modifier = Modifier
+                .toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange)
+                .padding(horizontal = 16.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = title,
+                modifier = Modifier.weight(1f),
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            Switch(checked = checked, onCheckedChange = null)
         }
     }
 }

@@ -10,13 +10,20 @@ import br.com.juniorleme.evolutionx.domain.model.Session
 import br.com.juniorleme.evolutionx.domain.model.SessionExercise
 import br.com.juniorleme.evolutionx.domain.model.SetType
 import br.com.juniorleme.evolutionx.domain.repository.SessionRepository
+import br.com.juniorleme.evolutionx.domain.rest.RestTimerController
 import br.com.juniorleme.evolutionx.domain.session.SetPrefill
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.util.Locale
 import javax.inject.Inject
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -28,6 +35,7 @@ import kotlinx.coroutines.launch
 class ExecutionViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val repository: SessionRepository,
+    private val restTimer: RestTimerController,
 ) : ViewModel() {
 
     private val sessionId: Long = checkNotNull(savedStateHandle["sessionId"])
@@ -39,6 +47,26 @@ class ExecutionViewModel @Inject constructor(
 
     private val _elapsedMillis = MutableStateFlow(0L)
     val elapsedMillis: StateFlow<Long> = _elapsedMillis.asStateFlow()
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val rest: StateFlow<RestUi?> = restTimer.state.flatMapLatest { state ->
+        if (state == null) {
+            flowOf(null)
+        } else {
+            flow {
+                while (true) {
+                    val remaining = state.timer.remainingMillis(System.currentTimeMillis())
+                    emit(RestUi(((remaining + 999) / 1000).toInt(), (state.timer.totalMillis / 1000).toInt(), state.nextLabel))
+                    if (remaining <= 0) break
+                    delay(250)
+                }
+                emit(null)
+            }
+        }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    fun adjustRest(deltaSeconds: Int) = restTimer.adjust(deltaSeconds)
+    fun skipRest() = restTimer.skip()
 
     private val finished = Channel<Long>(Channel.BUFFERED)
     val finishedSession: Flow<Long> = finished.receiveAsFlow()
@@ -178,10 +206,20 @@ class ExecutionViewModel @Inject constructor(
                 // O feedback só aparece depois que a gravação deu certo.
                 mutateRow(key) { it.copy(confirmed = true, setId = id, invalid = false) }
                 _uiState.update { s -> s.copy(saveFailedKey = null) }
+                // O descanso só começa em série de trabalho (não no aquecimento) e reinicia a cada nova série.
+                if (row.type == SetType.WORK) {
+                    restTimer.start(exercise.restSeconds, nextLabel(key, exercise.metric))
+                }
             }.onFailure {
                 _uiState.update { s -> s.copy(saveFailedKey = key) }
             }
         }
+    }
+
+    private fun nextLabel(afterKey: Long, metric: MetricType): String? {
+        val rows = _uiState.value.exercises.firstOrNull { ex -> ex.rows.any { it.key == afterKey } }?.rows ?: return null
+        val next = rows.dropWhile { it.key != afterKey }.drop(1).firstOrNull { !it.confirmed } ?: return null
+        return if (metric == MetricType.LOAD_REPS && next.weight.isNotBlank()) "${next.weight} kg × ${next.reps}" else "${next.reps} reps"
     }
 
     private fun mutateRow(key: Long, transform: (SetRowUi) -> SetRowUi) {

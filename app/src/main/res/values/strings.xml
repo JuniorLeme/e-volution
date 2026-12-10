@@ -265,4 +265,27 @@
     <string name="summary_free_note">Treino livre: a fila do programa não foi alterada.</string>
     <string name="summary_back_today">Voltar para Hoje</string>
     <string name="summary_duration_value">%1$d min</string>
+
+    <!-- Descanso -->
+    <string name="settings_section_rest">Descanso</string>
+    <string name="settings_rest_sound">Som do descanso</string>
+    <string name="settings_rest_vibration">Vibração</string>
+    <string name="rest_channel_running">Descanso em andamento</string>
+    <string name="rest_channel_done">Fim do descanso</string>
+    <string name="rest_notification_running">Descanso</string>
+    <string name="rest_notification_next">Próxima série: %1$s</string>
+    <string name="rest_notification_done_title">Descanso concluído</string>
+    <string name="rest_notification_done_text">Hora da próxima série.</string>
+    <string name="rest_mini_label">Descanso %1$s</string>
+    <string name="rest_panel_title">Descanso</string>
+    <string name="rest_of_total">de %1$s</string>
+    <string name="rest_minus">−15 s</string>
+    <string name="rest_plus">+15 s</string>
+    <string name="rest_skip">Pular descanso</string>
+    <string name="rest_next_set">Próxima série: %1$s</string>
+    <string name="rest_expand">Expandir descanso</string>
+    <string name="rest_collapse">Recolher descanso</string>
+    <string name="rest_permission_title">Avisos do descanso desativados</string>
+    <string name="rest_permission_explanation">Sem a permissão de notificações, o fim do descanso não avisa com a tela bloqueada. O cronômetro continua funcionando no app.</string>
+    <string name="rest_permission_open_settings">Abrir configurações</string>
 </resources>

@@ -26,6 +26,9 @@ data class ExerciseUi(
     val rows: List<SetRowUi>,
 )
 
+/** Descanso em andamento para exibição (painel e mini barra). */
+data class RestUi(val remainingSeconds: Int, val totalSeconds: Int, val nextLabel: String?)
+
 data class ExecutionUiState(
     val loading: Boolean = true,
     val error: Boolean = false,

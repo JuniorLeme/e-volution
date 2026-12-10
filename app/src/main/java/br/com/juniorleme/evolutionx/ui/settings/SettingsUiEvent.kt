@@ -8,4 +8,8 @@ sealed interface SettingsUiEvent {
     data object ThemeDialogDismissed : SettingsUiEvent
 
     data class ThemeSelected(val mode: ThemeMode) : SettingsUiEvent
+
+    data class RestSoundChanged(val enabled: Boolean) : SettingsUiEvent
+
+    data class RestVibrationChanged(val enabled: Boolean) : SettingsUiEvent
 }

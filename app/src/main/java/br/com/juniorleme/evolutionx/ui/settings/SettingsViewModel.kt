@@ -22,14 +22,25 @@ class SettingsViewModel @Inject constructor(
     val uiState: StateFlow<SettingsUiState> = combine(
         settingsRepository.themeMode,
         isThemeDialogVisible,
-    ) { mode, dialogVisible ->
-        SettingsUiState(themeMode = mode, isThemeDialogVisible = dialogVisible)
+        settingsRepository.restSoundEnabled,
+        settingsRepository.restVibrationEnabled,
+    ) { mode, dialogVisible, sound, vibration ->
+        SettingsUiState(
+            themeMode = mode,
+            isThemeDialogVisible = dialogVisible,
+            restSoundEnabled = sound,
+            restVibrationEnabled = vibration,
+        )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SettingsUiState())
 
     fun onEvent(event: SettingsUiEvent) {
         when (event) {
             SettingsUiEvent.ThemeRowClicked -> isThemeDialogVisible.value = true
             SettingsUiEvent.ThemeDialogDismissed -> isThemeDialogVisible.value = false
+            is SettingsUiEvent.RestSoundChanged ->
+                viewModelScope.launch { settingsRepository.setRestSoundEnabled(event.enabled) }
+            is SettingsUiEvent.RestVibrationChanged ->
+                viewModelScope.launch { settingsRepository.setRestVibrationEnabled(event.enabled) }
             is SettingsUiEvent.ThemeSelected -> viewModelScope.launch {
                 settingsRepository.setThemeMode(event.mode)
                 isThemeDialogVisible.value = false

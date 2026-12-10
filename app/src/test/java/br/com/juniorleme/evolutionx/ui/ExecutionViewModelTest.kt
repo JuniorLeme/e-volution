@@ -12,11 +12,14 @@ import br.com.juniorleme.evolutionx.domain.model.SessionStatus
 import br.com.juniorleme.evolutionx.domain.model.SessionSummary
 import br.com.juniorleme.evolutionx.domain.model.SetType
 import br.com.juniorleme.evolutionx.domain.repository.SessionRepository
+import br.com.juniorleme.evolutionx.domain.rest.RestState
+import br.com.juniorleme.evolutionx.domain.rest.RestTimerController
 import br.com.juniorleme.evolutionx.ui.workout.ExecutionUiEvent
 import br.com.juniorleme.evolutionx.ui.workout.ExecutionViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
@@ -62,7 +65,31 @@ class ExecutionViewModelTest {
     @Before fun setUp() = Dispatchers.setMain(UnconfinedTestDispatcher())
     @After fun tearDown() = Dispatchers.resetMain()
 
-    private fun vm(repo: FakeSessions) = ExecutionViewModel(SavedStateHandle(mapOf("sessionId" to 1L)), repo)
+    private class FakeRest : RestTimerController {
+        val started = mutableListOf<Int>()
+        override val state = MutableStateFlow<RestState?>(null)
+        override fun start(seconds: Int, nextLabel: String?) { started += seconds }
+        override fun adjust(deltaSeconds: Int) = Unit
+        override fun skip() = Unit
+        override fun finish() = Unit
+    }
+
+    private fun vm(repo: FakeSessions, rest: FakeRest = FakeRest()) =
+        ExecutionViewModel(SavedStateHandle(mapOf("sessionId" to 1L)), repo, rest)
+
+    @Test fun descansoIniciaSoEmSerieDeTrabalhoComTempoDoExercicio() {
+        val rest = FakeRest()
+        val v = vm(FakeSessions(), rest)
+        v.onEvent(ExecutionUiEvent.AddSet(SetType.WARMUP))
+        val warmupKey = v.uiState.value.current!!.rows.first().key
+        v.onEvent(ExecutionUiEvent.WeightChanged(warmupKey, "20"))
+        v.onEvent(ExecutionUiEvent.ToggleConfirm(warmupKey))
+        assertTrue(rest.started.isEmpty())
+        val workKey = v.uiState.value.current!!.rows[1].key
+        v.onEvent(ExecutionUiEvent.WeightChanged(workKey, "50"))
+        v.onEvent(ExecutionUiEvent.ToggleConfirm(workKey))
+        assertEquals(listOf(120), rest.started)
+    }
 
     @Test fun carregaSeriesPlanejadasComRepsMinimas() {
         val v = vm(FakeSessions())

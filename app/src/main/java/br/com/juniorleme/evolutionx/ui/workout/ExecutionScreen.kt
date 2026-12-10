@@ -68,6 +68,7 @@ fun ExecutionScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val elapsed by viewModel.elapsedMillis.collectAsStateWithLifecycle()
+    val rest by viewModel.rest.collectAsStateWithLifecycle()
     var confirmFinish by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { viewModel.finishedSession.collect { onFinished(it) } }
 
@@ -120,6 +121,8 @@ fun ExecutionScreen(
                         onAddExercise = { onAddExercise(sessionId) },
                     )
                 }
+                NotificationPermissionBanner()
+                rest?.let { RestPanel(it, onAdjust = viewModel::adjustRest, onSkip = viewModel::skipRest) }
                 BottomActions(
                     state = state,
                     onEvent = viewModel::onEvent,

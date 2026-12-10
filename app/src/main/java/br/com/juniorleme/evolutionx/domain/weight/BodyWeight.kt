@@ -11,6 +11,9 @@ object BodyWeight {
     const val MAX_KG = 400.0
     const val WINDOW_DAYS = 7L
 
+    /** Número decimal pt-BR sem faixa de peso: aceita vírgula ou ponto. */
+    fun parseDecimal(text: String): Double? = text.trim().replace(',', '.').toDoubleOrNull()
+
     /** Aceita vírgula ou ponto como separador decimal; devolve null se vazio, inválido ou fora da faixa plausível. */
     fun parse(text: String): Double? {
         val value = text.trim().replace(',', '.').toDoubleOrNull() ?: return null

@@ -15,7 +15,9 @@ import androidx.navigation.navArgument
 import br.com.juniorleme.evolutionx.ui.components.EvolutionNavItem
 import br.com.juniorleme.evolutionx.ui.components.EvolutionNavigationBar
 import br.com.juniorleme.evolutionx.ui.components.EvolutionScaffold
+import br.com.juniorleme.evolutionx.ui.goals.GoalFormScreen
 import br.com.juniorleme.evolutionx.ui.goals.GoalsScreen
+import br.com.juniorleme.evolutionx.ui.goals.NewGoalTypeScreen
 import br.com.juniorleme.evolutionx.ui.history.HistoryContent
 import br.com.juniorleme.evolutionx.ui.history.SessionDetailScreen
 import br.com.juniorleme.evolutionx.ui.library.ExerciseDetailScreen
@@ -131,7 +133,22 @@ fun EvolutionApp() {
                 arguments = listOf(navArgument("snapshotId") { type = NavType.LongType }),
             ) { BlockSnapshotScreen(onNavigateBack = { navController.popBackStack() }) }
             composable(Routes.RECORDS) { RecordsScreen(onNavigateBack = { navController.popBackStack() }) }
-            composable(TopLevelDestination.GOALS.route) { GoalsScreen() }
+            composable(TopLevelDestination.GOALS.route) { GoalsScreen(onNewGoal = { navController.navigate(Routes.GOAL_TYPE) }) }
+            composable(Routes.GOAL_TYPE) {
+                NewGoalTypeScreen(
+                    onNavigateBack = { navController.popBackStack() },
+                    onPick = { navController.navigate(Routes.goalForm(it.name)) },
+                )
+            }
+            composable(
+                route = Routes.GOAL_FORM,
+                arguments = listOf(navArgument("type") { type = NavType.StringType }),
+            ) {
+                GoalFormScreen(
+                    onNavigateBack = { navController.popBackStack() },
+                    onSaved = { navController.popBackStack(TopLevelDestination.GOALS.route, inclusive = false) },
+                )
+            }
             composable(TopLevelDestination.LIBRARY.route) {
                 LibraryScreen(
                     onOpenExercise = { navController.navigate(Routes.exerciseDetail(it)) },

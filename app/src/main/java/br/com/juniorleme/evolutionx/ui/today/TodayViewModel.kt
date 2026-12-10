@@ -3,7 +3,11 @@ package br.com.juniorleme.evolutionx.ui.today
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import br.com.juniorleme.evolutionx.domain.model.Program
+import br.com.juniorleme.evolutionx.domain.goal.GoalState
+import br.com.juniorleme.evolutionx.domain.goal.GoalType
+import br.com.juniorleme.evolutionx.domain.goal.GoalWithStatus
 import br.com.juniorleme.evolutionx.domain.progress.PrDetector
+import br.com.juniorleme.evolutionx.domain.repository.GoalRepository
 import br.com.juniorleme.evolutionx.domain.repository.BlockRepository
 import br.com.juniorleme.evolutionx.domain.repository.BlockState
 import br.com.juniorleme.evolutionx.domain.repository.ProgramRepository
@@ -27,7 +31,14 @@ class TodayViewModel @Inject constructor(
     private val sessions: SessionRepository,
     progress: ProgressRepository,
     blocks: BlockRepository,
+    goals: GoalRepository,
 ) : ViewModel() {
+
+    /** Meta de frequência semanal ativa, para o indicador "Nesta semana 2/3". */
+    val weeklyGoal: StateFlow<GoalWithStatus?> = goals.observeStatuses()
+        .map { list -> list.firstOrNull { it.goal.type == GoalType.WEEKLY_FREQUENCY && it.status.state == GoalState.IN_PROGRESS } }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
 
     val block: StateFlow<BlockState?> = blocks.observeActiveBlock()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)

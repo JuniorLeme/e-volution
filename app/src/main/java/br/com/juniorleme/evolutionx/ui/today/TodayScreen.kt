@@ -48,6 +48,7 @@ fun TodayScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val records by viewModel.recentRecords.collectAsStateWithLifecycle()
     val block by viewModel.block.collectAsStateWithLifecycle()
+    val weeklyGoal by viewModel.weeklyGoal.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { viewModel.sessionToOpen.collect { onOpenSession(it) } }
     TodayContent(
         uiState = uiState,
@@ -58,6 +59,8 @@ fun TodayScreen(
         recentRecords = records,
         block = block,
         onOpenBlock = onOpenBlock,
+        weekDone = weeklyGoal?.status?.weekDone,
+        weekTarget = weeklyGoal?.status?.weekTarget,
         modifier = modifier,
     )
 }
@@ -71,8 +74,18 @@ internal fun TodayContent(
     recentRecords: Int = 0,
     block: BlockState? = null,
     onOpenBlock: (Long, Boolean) -> Unit = { _, _ -> },
+    weekDone: Int? = null,
+    weekTarget: Int? = null,
 ) {
     Column(modifier = modifier.fillMaxSize()) {
+        if (weekDone != null && weekTarget != null) {
+            Text(
+                text = stringResource(R.string.today_week_goal, weekDone, weekTarget),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.padding(start = 16.dp, top = 8.dp),
+            )
+        }
         if (recentRecords > 0) {
             Text(
                 text = pluralStringResource(R.plurals.today_records, recentRecords, recentRecords),

@@ -6,6 +6,8 @@ import br.com.juniorleme.evolutionx.domain.rest.RestTimerController
 import br.com.juniorleme.evolutionx.data.repository.RoomExerciseRepository
 import br.com.juniorleme.evolutionx.data.repository.RoomBlockCloseRepository
 import br.com.juniorleme.evolutionx.data.repository.RoomBodyWeightRepository
+import br.com.juniorleme.evolutionx.data.repository.RoomGoalRepository
+import br.com.juniorleme.evolutionx.domain.repository.GoalRepository
 import br.com.juniorleme.evolutionx.domain.repository.BodyWeightRepository
 import br.com.juniorleme.evolutionx.data.repository.RoomBlockRepository
 import br.com.juniorleme.evolutionx.domain.repository.BlockCloseRepository
@@ -35,6 +37,9 @@ abstract class RepositoryModule {
 
     @Binds
     abstract fun bindRestTimerController(impl: ServiceRestTimerController): RestTimerController
+
+    @Binds
+    abstract fun bindGoalRepository(impl: RoomGoalRepository): GoalRepository
 
     @Binds
     abstract fun bindBodyWeightRepository(impl: RoomBodyWeightRepository): BodyWeightRepository

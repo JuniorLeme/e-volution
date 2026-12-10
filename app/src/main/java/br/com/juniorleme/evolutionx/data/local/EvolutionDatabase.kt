@@ -15,8 +15,9 @@ import androidx.room.RoomDatabase
         BlockSnapshotEntity::class,
         BlockSnapshotExerciseEntity::class,
         BodyWeightEntity::class,
+        GoalEntity::class,
     ],
-    version = 8,
+    version = 9,
     exportSchema = true,
 )
 abstract class EvolutionDatabase : RoomDatabase() {
@@ -25,4 +26,5 @@ abstract class EvolutionDatabase : RoomDatabase() {
     abstract fun sessionDao(): SessionDao
     abstract fun blockSnapshotDao(): BlockSnapshotDao
     abstract fun bodyWeightDao(): BodyWeightDao
+    abstract fun goalDao(): GoalDao
 }

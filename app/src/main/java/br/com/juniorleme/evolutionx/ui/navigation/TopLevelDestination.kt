@@ -24,6 +24,9 @@ enum class TopLevelDestination(
 object Routes {
     const val SETTINGS = "settings"
     const val RECORDS = "progress/records"
+    const val GOAL_TYPE = "goals/new"
+    const val GOAL_FORM = "goals/new/{type}"
+    fun goalForm(type: String) = "goals/new/$type"
     const val BLOCK = "block/{programId}"
     const val BLOCK_CLOSE = "block/{programId}/close"
     const val BLOCK_HISTORY = "blocks/history"

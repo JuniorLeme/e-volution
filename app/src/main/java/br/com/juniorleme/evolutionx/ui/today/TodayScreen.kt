@@ -19,6 +19,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
+import br.com.juniorleme.evolutionx.domain.repository.BlockState
+import br.com.juniorleme.evolutionx.ui.components.BlockProgressCard
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -39,11 +41,13 @@ fun TodayScreen(
     onOpenSettings: () -> Unit,
     onCreateProgram: () -> Unit,
     onOpenSession: (Long) -> Unit,
+    onOpenBlock: (Long) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: TodayViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val records by viewModel.recentRecords.collectAsStateWithLifecycle()
+    val block by viewModel.block.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { viewModel.sessionToOpen.collect { onOpenSession(it) } }
     TodayContent(
         uiState = uiState,
@@ -52,6 +56,8 @@ fun TodayScreen(
         },
         onOpenSettings = onOpenSettings,
         recentRecords = records,
+        block = block,
+        onOpenBlock = onOpenBlock,
         modifier = modifier,
     )
 }
@@ -63,6 +69,8 @@ internal fun TodayContent(
     onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
     recentRecords: Int = 0,
+    block: BlockState? = null,
+    onOpenBlock: (Long) -> Unit = {},
 ) {
     Column(modifier = modifier.fillMaxSize()) {
         if (recentRecords > 0) {
@@ -111,18 +119,24 @@ internal fun TodayContent(
                     onClick = { onEvent(TodayUiEvent.StartFreeWorkoutClicked) },
                 )
             }
-            is TodayUiState.Ready -> ReadyContent(uiState, onEvent)
+            is TodayUiState.Ready -> ReadyContent(uiState, onEvent, block, onOpenBlock)
             is TodayUiState.InProgress -> InProgressContent(uiState, onEvent)
         }
     }
 }
 
 @Composable
-private fun ReadyContent(state: TodayUiState.Ready, onEvent: (TodayUiEvent) -> Unit) {
+private fun ReadyContent(
+    state: TodayUiState.Ready,
+    onEvent: (TodayUiEvent) -> Unit,
+    block: BlockState?,
+    onOpenBlock: (Long) -> Unit,
+) {
     Column(
         modifier = Modifier.fillMaxSize().padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+        block?.let { BlockProgressCard(it, onClick = { onOpenBlock(it.programId) }) }
         Surface(shape = EvolutionShapes.Hero, color = MaterialTheme.colorScheme.primaryContainer, modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(

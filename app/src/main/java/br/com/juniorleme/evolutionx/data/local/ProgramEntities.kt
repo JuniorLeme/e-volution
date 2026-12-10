@@ -12,6 +12,10 @@ data class ProgramEntity(
     val active: Boolean,
     val nextRoutineIndex: Int,
     val createdAt: Long,
+    val lapsPerBlock: Int = 2,
+    val blockNumber: Int = 1,
+    val blockStartedAt: Long = 0,
+    val blockStartIndex: Int = 0,
 )
 
 @Entity(

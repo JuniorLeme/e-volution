@@ -24,6 +24,8 @@ enum class TopLevelDestination(
 object Routes {
     const val SETTINGS = "settings"
     const val RECORDS = "progress/records"
+    const val BLOCK = "block/{programId}"
+    fun block(id: Long) = "block/$id"
     const val EXERCISE_NEW = "library/exercise/new"
     const val EXERCISE_DETAIL = "library/exercise/{exerciseId}"
     const val EXERCISE_EDIT = "library/exercise/{exerciseId}/edit"

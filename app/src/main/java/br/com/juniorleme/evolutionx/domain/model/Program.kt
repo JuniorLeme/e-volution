@@ -29,6 +29,10 @@ data class Program(
     /** Posição da próxima rotina da fila rotativa (A→B→C). */
     val nextRoutineIndex: Int,
     val routines: List<Routine>,
+    val lapsPerBlock: Int = 2,
+    val blockNumber: Int = 1,
+    val blockStartedAt: Long = 0,
+    val blockStartIndex: Int = 0,
 ) {
     val nextRoutine: Routine?
         get() = routines.getOrNull(nextRoutineIndex.coerceAtLeast(0) % routines.size.coerceAtLeast(1))

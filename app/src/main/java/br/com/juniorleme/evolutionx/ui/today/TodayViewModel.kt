@@ -4,6 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import br.com.juniorleme.evolutionx.domain.model.Program
 import br.com.juniorleme.evolutionx.domain.progress.PrDetector
+import br.com.juniorleme.evolutionx.domain.repository.BlockRepository
+import br.com.juniorleme.evolutionx.domain.repository.BlockState
 import br.com.juniorleme.evolutionx.domain.repository.ProgramRepository
 import br.com.juniorleme.evolutionx.domain.repository.ProgressRepository
 import br.com.juniorleme.evolutionx.domain.repository.SessionRepository
@@ -24,7 +26,11 @@ class TodayViewModel @Inject constructor(
     private val programs: ProgramRepository,
     private val sessions: SessionRepository,
     progress: ProgressRepository,
+    blocks: BlockRepository,
 ) : ViewModel() {
+
+    val block: StateFlow<BlockState?> = blocks.observeActiveBlock()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     /** Recordes dos últimos 30 dias, derivados do histórico. */
     val recentRecords: StateFlow<Int> = progress.observeAllWorkSets()

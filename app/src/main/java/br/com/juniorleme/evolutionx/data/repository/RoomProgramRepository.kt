@@ -55,6 +55,7 @@ class RoomProgramRepository @Inject constructor(
                     active = isFirst,
                     nextRoutineIndex = 0,
                     createdAt = System.currentTimeMillis(),
+                    blockStartedAt = System.currentTimeMillis(),
                 ),
             )
             template.routines.forEachIndexed { rIndex, routine ->
@@ -166,6 +167,10 @@ class RoomProgramRepository @Inject constructor(
                 name = p.name,
                 active = p.active,
                 nextRoutineIndex = p.nextRoutineIndex,
+                lapsPerBlock = p.lapsPerBlock,
+                blockNumber = p.blockNumber,
+                blockStartedAt = p.blockStartedAt,
+                blockStartIndex = p.blockStartIndex,
                 routines = routinesByProgram[p.id].orEmpty().sortedBy { it.position }.map { r ->
                     Routine(
                         id = r.id,

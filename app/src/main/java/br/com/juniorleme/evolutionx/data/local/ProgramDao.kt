@@ -55,14 +55,14 @@ abstract class ProgramDao {
     @Query("UPDATE program SET active = 0")
     abstract suspend fun deactivateAll()
 
-    @Query("UPDATE program SET active = 1, nextRoutineIndex = 0 WHERE id = :id")
-    abstract suspend fun markActive(id: Long)
+    @Query("UPDATE program SET active = 1, nextRoutineIndex = 0, blockStartIndex = 0, blockStartedAt = :now WHERE id = :id")
+    abstract suspend fun markActive(id: Long, now: Long)
 
     /** Só um programa ativo por vez. */
     @Transaction
     open suspend fun activate(id: Long) {
         deactivateAll()
-        markActive(id)
+        markActive(id, System.currentTimeMillis())
     }
 
     @Transaction

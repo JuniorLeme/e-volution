@@ -21,6 +21,16 @@ data class WorkSetRow(
 
 @Dao
 interface SessionDao {
+    /** Treinos de programa que contam para a volta: sessões encerradas com ao menos uma série de trabalho. Treino livre não conta. */
+    @Query(
+        """
+        SELECT COUNT(*) FROM session s
+        WHERE s.programId = :programId AND s.isFree = 0 AND s.status != 'IN_PROGRESS' AND s.startedAt >= :since
+          AND EXISTS (SELECT 1 FROM session_set t WHERE t.sessionId = s.id AND t.type = 'WORK')
+        """,
+    )
+    fun observeBlockWorkouts(programId: Long, since: Long): Flow<Int>
+
     @Query(
         """
         SELECT s.id AS setId, s.exerciseId AS exerciseId, s.sessionId AS sessionId, ss.startedAt AS startedAt,

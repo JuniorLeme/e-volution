@@ -26,6 +26,7 @@ import br.com.juniorleme.evolutionx.ui.program.NewProgramScreen
 import br.com.juniorleme.evolutionx.ui.program.ProgramEditorScreen
 import br.com.juniorleme.evolutionx.ui.program.ProgramsContent
 import br.com.juniorleme.evolutionx.ui.program.RoutineEditorScreen
+import br.com.juniorleme.evolutionx.ui.program.BlockDetailScreen
 import br.com.juniorleme.evolutionx.ui.progress.ProgressScreen
 import br.com.juniorleme.evolutionx.ui.progress.RecordsScreen
 import br.com.juniorleme.evolutionx.ui.settings.SettingsScreen
@@ -79,6 +80,7 @@ fun EvolutionApp() {
                     onOpenSettings = { navController.navigate(Routes.SETTINGS) },
                     onCreateProgram = { navController.navigate(Routes.PROGRAM_NEW) },
                     onOpenSession = { navController.navigate(Routes.execution(it)) },
+                    onOpenBlock = { navController.navigate(Routes.block(it)) },
                 )
             }
             composable(TopLevelDestination.PROGRESS.route) {
@@ -94,6 +96,10 @@ fun EvolutionApp() {
                     },
                 )
             }
+            composable(
+                route = Routes.BLOCK,
+                arguments = listOf(navArgument("programId") { type = NavType.LongType }),
+            ) { BlockDetailScreen(onNavigateBack = { navController.popBackStack() }) }
             composable(Routes.RECORDS) { RecordsScreen(onNavigateBack = { navController.popBackStack() }) }
             composable(TopLevelDestination.GOALS.route) { GoalsScreen() }
             composable(TopLevelDestination.LIBRARY.route) {

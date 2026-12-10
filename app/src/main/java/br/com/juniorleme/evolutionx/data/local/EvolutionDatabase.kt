@@ -13,7 +13,7 @@ import androidx.room.RoomDatabase
         SessionExerciseEntity::class,
         SetEntity::class,
     ],
-    version = 5,
+    version = 6,
     exportSchema = true,
 )
 abstract class EvolutionDatabase : RoomDatabase() {

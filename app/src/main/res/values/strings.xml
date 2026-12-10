@@ -374,4 +374,20 @@
     <string name="frequency_tonnage_value">%1$s kg</string>
     <string name="frequency_tonnage_na">Sem tonelagem (exercício sem carga)</string>
     <string name="frequency_week_empty">Nenhuma série de trabalho nesta semana.</string>
+    <string name="block_title">%1$s • Bloco %2$d</string>
+    <string name="block_lap_of">Volta %1$d de %2$d</string>
+    <string name="block_ready">Bloco pronto para fechar</string>
+    <string name="block_workouts_of">%1$d de %2$d treinos</string>
+    <string name="block_percent">%1$d%%</string>
+    <string name="block_cell_done">Feito</string>
+    <string name="block_cell_next">Próximo</string>
+    <string name="block_cell_pending">Pendente</string>
+    <string name="block_detail_title">Bloco</string>
+    <string name="block_lap_header">Volta %1$d</string>
+    <string name="block_none_title">Sem bloco ativo</string>
+    <string name="block_none_description">Ative um programa com rotinas para acompanhar o bloco.</string>
+    <string name="block_laps_label">Voltas por bloco</string>
+    <string name="block_laps_option">%1$d voltas</string>
+    <string name="block_laps_hint">Um bloco completa todas as rotinas da fila esse número de vezes.</string>
+    <string name="block_open_detail">Ver bloco</string>
 </resources>

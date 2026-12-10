@@ -12,7 +12,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
+import br.com.juniorleme.evolutionx.domain.program.BlockProgress
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -85,6 +87,26 @@ private fun EditorContent(
             singleLine = true,
             shape = EvolutionShapes.Field,
             modifier = Modifier.fillMaxWidth(),
+        )
+        Text(
+            text = stringResource(R.string.block_laps_label),
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onBackground,
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            BlockProgress.ALLOWED_LAPS.forEach { laps ->
+                FilterChip(
+                    selected = program.lapsPerBlock == laps,
+                    onClick = { viewModel.setLaps(laps) },
+                    label = { Text(stringResource(R.string.block_laps_option, laps)) },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                )
+            }
+        }
+        Text(
+            text = stringResource(R.string.block_laps_hint),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Text(
             text = stringResource(R.string.program_routines),

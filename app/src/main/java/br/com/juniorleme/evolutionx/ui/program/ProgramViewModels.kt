@@ -8,6 +8,7 @@ import br.com.juniorleme.evolutionx.domain.model.Program
 import br.com.juniorleme.evolutionx.domain.model.Routine
 import br.com.juniorleme.evolutionx.domain.program.ProgramTemplate
 import br.com.juniorleme.evolutionx.domain.program.RoutineExerciseConfig
+import br.com.juniorleme.evolutionx.domain.repository.BlockRepository
 import br.com.juniorleme.evolutionx.domain.repository.ProgramRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -71,8 +72,11 @@ sealed interface ProgramEditorUiState {
 class ProgramEditorViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val repository: ProgramRepository,
+    private val blocks: BlockRepository,
 ) : ViewModel() {
     private val programId: Long = checkNotNull(savedStateHandle["programId"])
+
+    fun setLaps(laps: Int) = viewModelScope.launch { blocks.setLaps(programId, laps) }
 
     val uiState: StateFlow<ProgramEditorUiState> = repository.observeProgram(programId)
         .map { p -> if (p == null) ProgramEditorUiState.NotFound else ProgramEditorUiState.Content(p) as ProgramEditorUiState }

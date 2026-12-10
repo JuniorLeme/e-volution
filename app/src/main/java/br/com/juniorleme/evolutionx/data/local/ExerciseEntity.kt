@@ -55,5 +55,6 @@ fun Exercise.toEntity() = ExerciseEntity(
     defaultIncrementKg = defaultIncrementKg,
     notes = notes,
     archived = archived,
-    fromCatalog = fromCatalog,    difficulty = difficulty,
+    fromCatalog = fromCatalog,
+    difficulty = difficulty,
 )

@@ -6,8 +6,8 @@
 
 **Status:** ready-for-agent
 
-- [ ] Validação do arquivo antes de tocar nos dados: versão compatível, estrutura válida; arquivo inválido ou de versão futura é recusado com mensagem clara
-- [ ] Tela "Substituir todos os dados?" com resumo (versão, programas, sessões, séries, metas) e as ações "Exportar dados atuais", "Cancelar" e "Substituir dados"
-- [ ] Substituição atômica: se algo falhar, os dados atuais permanecem
-- [ ] Nada de mesclagem nesta versão
-- [ ] Testes com arquivos válidos, corrompidos e de versão incompatível
+- [x] Validação do arquivo antes de tocar nos dados: versão compatível, estrutura válida; arquivo inválido ou de versão futura é recusado com mensagem clara
+- [x] Tela "Substituir todos os dados?" com resumo (versão, programas, sessões, séries, metas) e as ações "Exportar dados atuais", "Cancelar" e "Substituir dados"
+- [x] Substituição atômica: se algo falhar, os dados atuais permanecem
+- [x] Nada de mesclagem nesta versão
+- [x] Testes com arquivos válidos, corrompidos e de versão incompatível

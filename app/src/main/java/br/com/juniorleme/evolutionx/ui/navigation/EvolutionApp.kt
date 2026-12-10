@@ -16,6 +16,8 @@ import br.com.juniorleme.evolutionx.ui.components.EvolutionNavItem
 import br.com.juniorleme.evolutionx.ui.components.EvolutionNavigationBar
 import br.com.juniorleme.evolutionx.ui.components.EvolutionScaffold
 import br.com.juniorleme.evolutionx.ui.goals.GoalsScreen
+import br.com.juniorleme.evolutionx.ui.history.HistoryContent
+import br.com.juniorleme.evolutionx.ui.history.SessionDetailScreen
 import br.com.juniorleme.evolutionx.ui.library.ExerciseDetailScreen
 import br.com.juniorleme.evolutionx.ui.library.ExerciseFormScreen
 import br.com.juniorleme.evolutionx.ui.library.LibraryScreen
@@ -84,6 +86,18 @@ fun EvolutionApp() {
                 LibraryScreen(
                     onOpenExercise = { navController.navigate(Routes.exerciseDetail(it)) },
                     onCreateExercise = { navController.navigate(Routes.EXERCISE_NEW) },
+                    historyContent = {
+                        HistoryContent(
+                            onOpenSession = { navController.navigate(Routes.sessionDetail(it)) },
+                            onGoToday = {
+                                navController.navigate(TopLevelDestination.TODAY.route) {
+                                    popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                                    launchSingleTop = true
+                                    restoreState = true
+                                }
+                            },
+                        )
+                    },
                     programsContent = {
                         ProgramsContent(
                             onOpenProgram = { navController.navigate(Routes.program(it)) },
@@ -119,6 +133,12 @@ fun EvolutionApp() {
                 arguments = listOf(navArgument("sessionId") { type = NavType.LongType }),
             ) {
                 SummaryScreen(onBackToToday = { navController.popBackStack(TopLevelDestination.TODAY.route, inclusive = false) })
+            }
+            composable(
+                route = Routes.SESSION_DETAIL,
+                arguments = listOf(navArgument("sessionId") { type = NavType.LongType }),
+            ) {
+                SessionDetailScreen(onNavigateBack = { navController.popBackStack() })
             }
             composable(Routes.PROGRAM_NEW) {
                 NewProgramScreen(

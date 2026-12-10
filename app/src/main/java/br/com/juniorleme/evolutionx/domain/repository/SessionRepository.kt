@@ -1,5 +1,6 @@
 package br.com.juniorleme.evolutionx.domain.repository
 
+import br.com.juniorleme.evolutionx.domain.history.SessionListItem
 import br.com.juniorleme.evolutionx.domain.model.Exercise
 import br.com.juniorleme.evolutionx.domain.model.LoggedSet
 import br.com.juniorleme.evolutionx.domain.model.Routine
@@ -24,6 +25,16 @@ interface SessionRepository {
     /** Grava a série no banco. Só retorna depois do sucesso da gravação. */
     suspend fun saveSet(sessionExerciseId: Long, exerciseId: String, setNumber: Int, type: SetType, weightKg: Double?, reps: Int): Long
     suspend fun updateSet(setId: Long, weightKg: Double?, reps: Int)
+
+    /** Edição retroativa no histórico: carga, repetições e tipo da série. */
+    suspend fun editSet(setId: Long, weightKg: Double?, reps: Int, type: SetType)
+
+    /** Sessões encerradas, da mais recente para a mais antiga. */
+    fun observeHistory(): Flow<List<SessionListItem>>
+    fun observeSession(id: Long): Flow<Session?>
+
+    /** Exclui a sessão e todas as suas séries. */
+    suspend fun deleteSession(sessionId: Long)
     suspend fun deleteSet(setId: Long)
 
     /** Finaliza a sessão. Avança a fila só se for sessão de programa (treino livre nunca avança). */

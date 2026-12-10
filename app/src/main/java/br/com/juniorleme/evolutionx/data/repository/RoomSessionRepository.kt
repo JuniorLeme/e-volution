@@ -9,6 +9,7 @@ import br.com.juniorleme.evolutionx.data.local.SessionEntity
 import br.com.juniorleme.evolutionx.data.local.SessionExerciseEntity
 import br.com.juniorleme.evolutionx.data.local.SetEntity
 import br.com.juniorleme.evolutionx.data.local.toDomain
+import br.com.juniorleme.evolutionx.domain.history.SessionListItem
 import br.com.juniorleme.evolutionx.domain.model.Exercise
 import br.com.juniorleme.evolutionx.domain.model.LoggedSet
 import br.com.juniorleme.evolutionx.domain.model.Routine
@@ -24,6 +25,7 @@ import br.com.juniorleme.evolutionx.domain.session.SessionMetrics
 import br.com.juniorleme.evolutionx.domain.session.SessionRules
 import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 
 class RoomSessionRepository @Inject constructor(
@@ -104,6 +106,28 @@ class RoomSessionRepository @Inject constructor(
 
     override suspend fun deleteSet(setId: Long) = dao.deleteSet(setId)
 
+    override suspend fun editSet(setId: Long, weightKg: Double?, reps: Int, type: SetType) {
+        dao.getSet(setId)?.let { dao.updateSet(it.copy(weightKg = weightKg, reps = reps, type = type.name)) }
+    }
+
+    override fun observeHistory(): Flow<List<SessionListItem>> =
+        combine(dao.observeFinished(), dao.observeAllSets()) { sessions, sets ->
+            val workBySession = sets.filter { it.type == SetType.WORK.name }.groupingBy { it.sessionId }.eachCount()
+            sessions.map { s ->
+                SessionListItem(
+                    id = s.id, name = s.name, isFree = s.isFree,
+                    programName = s.programId?.let { programDao.getProgram(it)?.name },
+                    startedAt = s.startedAt, finishedAt = s.finishedAt,
+                    status = SessionStatus.valueOf(s.status), workSets = workBySession[s.id] ?: 0,
+                )
+            }
+        }
+
+    override fun observeSession(id: Long): Flow<Session?> =
+        combine(dao.observeSession(id), dao.observeSessionSets(id)) { entity, _ -> entity?.let { load(it) } }
+
+    override suspend fun deleteSession(sessionId: Long) = dao.deleteSession(sessionId)
+
     override suspend fun finish(sessionId: Long): SessionSummary = db.withTransaction {
         val session = dao.getSession(sessionId) ?: error("sessão não encontrada")
         val finishedAt = System.currentTimeMillis()
@@ -179,6 +203,7 @@ class RoomSessionRepository @Inject constructor(
             id = entity.id, programId = entity.programId, routineId = entity.routineId, name = entity.name,
             isFree = entity.isFree, startedAt = entity.startedAt, finishedAt = entity.finishedAt,
             status = SessionStatus.valueOf(entity.status), exercises = exercises,
+            programName = entity.programId?.let { programDao.getProgram(it)?.name },
         )
     }
 

@@ -40,6 +40,7 @@ data class Session(
     val finishedAt: Long?,
     val status: SessionStatus,
     val exercises: List<SessionExercise>,
+    val programName: String? = null,
 )
 
 data class SessionSummary(

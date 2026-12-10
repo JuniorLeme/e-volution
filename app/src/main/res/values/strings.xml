@@ -297,4 +297,26 @@
     <string name="workout_discard_title">Nenhuma série registrada</string>
     <string name="workout_discard_message">Não há nada para salvar. O treino será descartado e a fila não avança.</string>
     <string name="workout_discard_confirm">Descartar treino</string>
+
+    <!-- Histórico -->
+    <string name="history_empty_title">Nenhum treino registrado</string>
+    <string name="history_empty_description">Suas sessões aparecem aqui assim que você finalizar o primeiro treino.</string>
+    <string name="history_empty_action">Ir para Hoje</string>
+    <string name="history_item_summary">%1$d min • %2$d séries</string>
+    <string name="status_completed">Concluído</string>
+    <string name="status_partial">Parcial</string>
+    <string name="status_incomplete">Incompleto</string>
+    <string name="status_in_progress">Em andamento</string>
+    <string name="session_detail_title">Detalhe do treino</string>
+    <string name="session_not_found">Treino não encontrado.</string>
+    <string name="session_delete">Excluir treino</string>
+    <string name="session_delete_title">Excluir treino?</string>
+    <string name="session_delete_message">O treino e todas as suas séries serão apagados. Gráficos e recordes serão recalculados. Esta ação não pode ser desfeita.</string>
+    <string name="session_exercise_skipped">Pulado</string>
+    <string name="set_edit">Editar série</string>
+    <string name="set_delete">Excluir série</string>
+    <string name="set_delete_title">Excluir série?</string>
+    <string name="set_delete_message">Gráficos e recordes serão recalculados. Esta ação não pode ser desfeita.</string>
+    <string name="set_type_work">Trabalho</string>
+    <string name="set_type_warmup">Aquecimento</string>
 </resources>

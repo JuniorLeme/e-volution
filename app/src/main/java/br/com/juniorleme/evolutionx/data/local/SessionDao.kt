@@ -17,6 +17,18 @@ interface SessionDao {
     @Query("DELETE FROM session_set WHERE id = :id")
     suspend fun deleteSet(id: Long)
 
+    @Query("SELECT * FROM session WHERE status != 'IN_PROGRESS' ORDER BY startedAt DESC")
+    fun observeFinished(): Flow<List<SessionEntity>>
+
+    @Query("SELECT * FROM session_set")
+    fun observeAllSets(): Flow<List<SetEntity>>
+
+    @Query("SELECT * FROM session WHERE id = :id")
+    fun observeSession(id: Long): Flow<SessionEntity?>
+
+    @Query("SELECT * FROM session_set WHERE sessionId = :id")
+    fun observeSessionSets(id: Long): Flow<List<SetEntity>>
+
     @Query("SELECT * FROM session WHERE id = :id")
     suspend fun getSession(id: Long): SessionEntity?
 

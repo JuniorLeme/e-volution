@@ -6,7 +6,7 @@
 
 **Status:** ready-for-agent
 
-- [ ] Arquivo com `schemaVersion` e todos os dados necessários para restaurar: exercícios personalizados e arquivamentos, programas, rotinas, blocos e retratos de fechamento, sessões, séries, metas e peso
-- [ ] Salvar via Storage Access Framework, sem permissão de armazenamento ampla
-- [ ] Confirmação de sucesso e tratamento de falha com "Tentar novamente"
-- [ ] Teste de ida e volta: exportar → importar (usado no ticket 21) reproduz os mesmos dados
+- [x] Arquivo com `schemaVersion` e todos os dados necessários para restaurar: exercícios personalizados e arquivamentos, programas, rotinas, blocos e retratos de fechamento, sessões, séries, metas e peso
+- [x] Salvar via Storage Access Framework, sem permissão de armazenamento ampla
+- [x] Confirmação de sucesso e tratamento de falha com "Tentar novamente"
+- [x] Teste de ida e volta: exportar → importar (usado no ticket 21) reproduz os mesmos dados

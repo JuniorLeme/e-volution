@@ -51,6 +51,7 @@ fun SettingsScreen(
         onEvent = viewModel::onEvent,
         onNavigateBack = onNavigateBack,
         modifier = modifier,
+        dataSection = { DataSecuritySection() },
     )
 }
 
@@ -60,6 +61,7 @@ internal fun SettingsContent(
     onEvent: (SettingsUiEvent) -> Unit,
     onNavigateBack: () -> Unit,
     modifier: Modifier = Modifier,
+    dataSection: @Composable () -> Unit = {},
 ) {
     Column(modifier = modifier.fillMaxSize()) {
         EvolutionTopAppBar(
@@ -103,6 +105,8 @@ internal fun SettingsContent(
                     onClick = { onEvent(SettingsUiEvent.ReminderDayRowClicked) },
                 )
             }
+            SectionLabel(text = stringResource(R.string.settings_section_data))
+            dataSection()
         }
     }
 
@@ -154,7 +158,7 @@ private fun SectionLabel(text: String) {
 }
 
 @Composable
-private fun SettingsRow(
+internal fun SettingsRow(
     title: String,
     value: String,
     onClick: () -> Unit,

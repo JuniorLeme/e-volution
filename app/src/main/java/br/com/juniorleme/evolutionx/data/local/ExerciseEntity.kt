@@ -1,5 +1,6 @@
 package br.com.juniorleme.evolutionx.data.local
 
+import kotlinx.serialization.Serializable
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import br.com.juniorleme.evolutionx.domain.model.Equipment
@@ -9,6 +10,7 @@ import br.com.juniorleme.evolutionx.domain.model.MovementPattern
 import br.com.juniorleme.evolutionx.domain.model.MuscleGroup
 
 @Entity(tableName = "exercise")
+@Serializable
 data class ExerciseEntity(
     @PrimaryKey val id: String,
     val name: String,

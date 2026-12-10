@@ -1,11 +1,13 @@
 package br.com.juniorleme.evolutionx.data.local
 
+import kotlinx.serialization.Serializable
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
 
 @Entity(tableName = "session", indices = [Index("status"), Index("startedAt")])
+@Serializable
 data class SessionEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val programId: Long?,
@@ -22,6 +24,7 @@ data class SessionEntity(
     foreignKeys = [ForeignKey(SessionEntity::class, parentColumns = ["id"], childColumns = ["sessionId"], onDelete = ForeignKey.CASCADE)],
     indices = [Index("sessionId"), Index("exerciseId")],
 )
+@Serializable
 data class SessionExerciseEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val sessionId: Long,
@@ -40,6 +43,7 @@ data class SessionExerciseEntity(
     foreignKeys = [ForeignKey(SessionExerciseEntity::class, parentColumns = ["id"], childColumns = ["sessionExerciseId"], onDelete = ForeignKey.CASCADE)],
     indices = [Index("sessionExerciseId"), Index("sessionId"), Index("exerciseId")],
 )
+@Serializable
 data class SetEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val sessionExerciseId: Long,

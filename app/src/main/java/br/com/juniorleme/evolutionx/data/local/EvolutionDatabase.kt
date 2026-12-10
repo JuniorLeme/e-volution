@@ -27,4 +27,5 @@ abstract class EvolutionDatabase : RoomDatabase() {
     abstract fun blockSnapshotDao(): BlockSnapshotDao
     abstract fun bodyWeightDao(): BodyWeightDao
     abstract fun goalDao(): GoalDao
+    abstract fun backupDao(): BackupDao
 }

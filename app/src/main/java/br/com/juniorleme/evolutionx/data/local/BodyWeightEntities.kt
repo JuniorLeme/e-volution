@@ -1,5 +1,6 @@
 package br.com.juniorleme.evolutionx.data.local
 
+import kotlinx.serialization.Serializable
 import androidx.room.Dao
 import androidx.room.Entity
 import androidx.room.Insert
@@ -9,6 +10,7 @@ import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
 
 @Entity(tableName = "body_weight")
+@Serializable
 data class BodyWeightEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     /** Data do registro como dia do calendário (LocalDate.toEpochDay), sem fuso. */

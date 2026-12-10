@@ -1,5 +1,6 @@
 package br.com.juniorleme.evolutionx.data.local
 
+import kotlinx.serialization.Serializable
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
@@ -7,6 +8,7 @@ import androidx.room.PrimaryKey
 
 /** Retrato congelado de um bloco aceito. Nunca é recalculado em silêncio. */
 @Entity(tableName = "block_snapshot")
+@Serializable
 data class BlockSnapshotEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val programId: Long?,
@@ -24,6 +26,7 @@ data class BlockSnapshotEntity(
     foreignKeys = [ForeignKey(BlockSnapshotEntity::class, parentColumns = ["id"], childColumns = ["snapshotId"], onDelete = ForeignKey.CASCADE)],
     indices = [Index("snapshotId")],
 )
+@Serializable
 data class BlockSnapshotExerciseEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val snapshotId: Long,

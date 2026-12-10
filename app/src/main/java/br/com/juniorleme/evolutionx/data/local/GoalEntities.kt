@@ -1,5 +1,6 @@
 package br.com.juniorleme.evolutionx.data.local
 
+import kotlinx.serialization.Serializable
 import androidx.room.Dao
 import androidx.room.Entity
 import androidx.room.Insert
@@ -10,6 +11,7 @@ import kotlinx.coroutines.flow.Flow
 
 /** Só guarda a definição da meta. O estado (em andamento, atingida...) é sempre derivado do histórico. */
 @Entity(tableName = "goal")
+@Serializable
 data class GoalEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val type: String,

@@ -1,11 +1,13 @@
 package br.com.juniorleme.evolutionx.data.local
 
+import kotlinx.serialization.Serializable
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
 
 @Entity(tableName = "program")
+@Serializable
 data class ProgramEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val name: String,
@@ -25,6 +27,7 @@ data class ProgramEntity(
     ],
     indices = [Index("programId")],
 )
+@Serializable
 data class RoutineEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val programId: Long,
@@ -39,6 +42,7 @@ data class RoutineEntity(
     ],
     indices = [Index("routineId"), Index("exerciseId")],
 )
+@Serializable
 data class RoutineExerciseEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val routineId: Long,

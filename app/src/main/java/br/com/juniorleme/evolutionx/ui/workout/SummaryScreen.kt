@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import br.com.juniorleme.evolutionx.R
 import br.com.juniorleme.evolutionx.domain.model.SessionSummary
@@ -58,7 +59,7 @@ fun SummaryScreen(
     modifier: Modifier = Modifier,
     viewModel: SummaryViewModel = hiltViewModel(),
 ) {
-    val summary by viewModel.summary.collectAsStateWithLifecycleCompat()
+    val summary by viewModel.summary.collectAsStateWithLifecycle()
     Column(modifier = modifier.fillMaxSize()) {
         ScreenHeader(title = stringResource(R.string.summary_title))
         val s = summary
@@ -109,7 +110,3 @@ private fun Metric(label: String, value: String, modifier: Modifier) {
         }
     }
 }
-
-@Composable
-private fun <T> StateFlow<T>.collectAsStateWithLifecycleCompat() =
-    androidx.lifecycle.compose.collectAsStateWithLifecycle(this)

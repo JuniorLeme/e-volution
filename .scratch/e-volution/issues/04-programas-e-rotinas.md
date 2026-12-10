@@ -13,5 +13,5 @@
 - [x] Configuração por exercício em painel inferior: séries de trabalho, aquecimento opcional, faixa de repetições (mínimo ≤ máximo), incremento (oculto em só-reps) e descanso padrão (120/90/60 s por tipo, editável) (UI-12)
 - [x] Só um programa ativo por vez
 - [x] Primeiro acesso em Hoje com as duas ações (Criar programa, Iniciar treino livre)
-- [x] Teclado decimal pt-BR nos campos numéricos, estados vazio/erro, previews claro e escuro
+- [ ] Teclado decimal pt-BR nos campos numéricos, estados vazio/erro, previews claro e escuro  <!-- teclado e estados feitos; previews claro/escuro das telas ficam para a rodada final de qualidade -->
 - [x] Voltas por bloco ficam para o ticket 11

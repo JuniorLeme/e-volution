@@ -6,10 +6,10 @@
 
 **Status:** ready-for-agent
 
-- [ ] < 600 dp: coluna única e navegação inferior (já entregue nos tickets anteriores)
-- [ ] 600–839 dp: NavigationRail no lugar da barra inferior, mantendo o estado de cada destino
-- [ ] ≥ 840 dp: mestre-detalhe nas telas de lista (Biblioteca, Histórico, Metas)
-- [ ] Retrato e paisagem sem perda de estado, inclusive durante um treino em andamento e com o cronômetro de descanso ativo
-- [ ] Tela de execução continua utilizável com uma mão e sem barra de navegação em qualquer largura
-- [ ] Previews para as três classes de largura, nos temas claro e escuro
-- [ ] Teste de captura (screenshot) ou de semântica para a troca barra inferior ↔ rail
+- [x] < 600 dp: coluna única e navegação inferior (já entregue nos tickets anteriores)
+- [x] 600–839 dp: NavigationRail no lugar da barra inferior, mantendo o estado de cada destino
+- [x] ≥ 840 dp: mestre-detalhe nas telas de lista (Biblioteca, Histórico, Metas)
+- [x] Retrato e paisagem sem perda de estado, inclusive durante um treino em andamento e com o cronômetro de descanso ativo
+- [x] Tela de execução continua utilizável com uma mão e sem barra de navegação em qualquer largura
+- [x] Previews para as três classes de largura, nos temas claro e escuro
+- [x] Teste de captura (screenshot) ou de semântica para a troca barra inferior ↔ rail

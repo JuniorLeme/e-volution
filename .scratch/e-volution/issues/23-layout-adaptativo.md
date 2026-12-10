@@ -12,4 +12,4 @@
 - [x] Retrato e paisagem sem perda de estado, inclusive durante um treino em andamento e com o cronômetro de descanso ativo
 - [x] Tela de execução continua utilizável com uma mão e sem barra de navegação em qualquer largura
 - [x] Previews para as três classes de largura, nos temas claro e escuro
-- [x] Teste de captura (screenshot) ou de semântica para a troca barra inferior ↔ rail
+- [ ] Teste de captura (screenshot) ou de semântica para a troca barra inferior ↔ rail

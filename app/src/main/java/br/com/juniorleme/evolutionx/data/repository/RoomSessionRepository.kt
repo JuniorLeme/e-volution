@@ -19,6 +19,8 @@ import br.com.juniorleme.evolutionx.domain.model.SessionStatus
 import br.com.juniorleme.evolutionx.domain.model.SessionSummary
 import br.com.juniorleme.evolutionx.domain.model.SetType
 import br.com.juniorleme.evolutionx.domain.program.RoutineExerciseConfig
+import br.com.juniorleme.evolutionx.domain.progress.PrDetector
+import br.com.juniorleme.evolutionx.domain.progress.WorkSetPoint
 import br.com.juniorleme.evolutionx.domain.repository.SessionRepository
 import br.com.juniorleme.evolutionx.domain.session.Queue
 import br.com.juniorleme.evolutionx.domain.session.SessionMetrics
@@ -185,6 +187,12 @@ class RoomSessionRepository @Inject constructor(
             exerciseCount = dao.getSessionExercises(session.id).size,
             nextRoutineName = nextName,
             wasFree = session.isFree,
+            recordCount = PrDetector.recordsInSession(
+                dao.getWorkSets().map {
+                    WorkSetPoint(it.setId, it.exerciseId, it.sessionId, it.startedAt, it.setNumber, it.weightKg, it.reps, it.metric == "REPS_ONLY")
+                },
+                session.id,
+            ),
         )
     }
 

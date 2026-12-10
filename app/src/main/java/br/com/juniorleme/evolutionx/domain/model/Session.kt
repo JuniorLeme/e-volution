@@ -51,4 +51,5 @@ data class SessionSummary(
     /** Próximo treino da fila após finalizar; null em treino livre ou sem programa. */
     val nextRoutineName: String?,
     val wasFree: Boolean,
+    val recordCount: Int = 0,
 )

@@ -3,7 +3,9 @@ package br.com.juniorleme.evolutionx.ui.today
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import br.com.juniorleme.evolutionx.domain.model.Program
+import br.com.juniorleme.evolutionx.domain.progress.PrDetector
 import br.com.juniorleme.evolutionx.domain.repository.ProgramRepository
+import br.com.juniorleme.evolutionx.domain.repository.ProgressRepository
 import br.com.juniorleme.evolutionx.domain.repository.SessionRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -12,6 +14,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -20,7 +23,13 @@ import kotlinx.coroutines.launch
 class TodayViewModel @Inject constructor(
     private val programs: ProgramRepository,
     private val sessions: SessionRepository,
+    progress: ProgressRepository,
 ) : ViewModel() {
+
+    /** Recordes dos últimos 30 dias, derivados do histórico. */
+    val recentRecords: StateFlow<Int> = progress.observeAllWorkSets()
+        .map { PrDetector.recordsSince(it, System.currentTimeMillis() - 30L * 86_400_000L) }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
 
     val uiState: StateFlow<TodayUiState> = combine(
         programs.observePrograms(),

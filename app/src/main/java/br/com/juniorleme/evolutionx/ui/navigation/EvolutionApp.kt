@@ -27,6 +27,7 @@ import br.com.juniorleme.evolutionx.ui.program.ProgramEditorScreen
 import br.com.juniorleme.evolutionx.ui.program.ProgramsContent
 import br.com.juniorleme.evolutionx.ui.program.RoutineEditorScreen
 import br.com.juniorleme.evolutionx.ui.progress.ProgressScreen
+import br.com.juniorleme.evolutionx.ui.progress.RecordsScreen
 import br.com.juniorleme.evolutionx.ui.settings.SettingsScreen
 import br.com.juniorleme.evolutionx.ui.today.TodayScreen
 import br.com.juniorleme.evolutionx.ui.workout.ExecutionScreen
@@ -80,7 +81,10 @@ fun EvolutionApp() {
                     onOpenSession = { navController.navigate(Routes.execution(it)) },
                 )
             }
-            composable(TopLevelDestination.PROGRESS.route) { ProgressScreen() }
+            composable(TopLevelDestination.PROGRESS.route) {
+                ProgressScreen(onOpenRecords = { navController.navigate(Routes.RECORDS) })
+            }
+            composable(Routes.RECORDS) { RecordsScreen(onNavigateBack = { navController.popBackStack() }) }
             composable(TopLevelDestination.GOALS.route) { GoalsScreen() }
             composable(TopLevelDestination.LIBRARY.route) {
                 LibraryScreen(

@@ -6,8 +6,45 @@ import androidx.room.Query
 import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
 
+data class WorkSetRow(
+    val setId: Long,
+    val exerciseId: String,
+    val sessionId: Long,
+    val startedAt: Long,
+    val setNumber: Int,
+    val weightKg: Double?,
+    val reps: Int,
+    val metric: String,
+)
+
 @Dao
 interface SessionDao {
+    @Query(
+        """
+        SELECT s.id AS setId, s.exerciseId AS exerciseId, s.sessionId AS sessionId, ss.startedAt AS startedAt,
+               s.setNumber AS setNumber, s.weightKg AS weightKg, s.reps AS reps, e.metric AS metric
+        FROM session_set s
+        JOIN session ss ON ss.id = s.sessionId
+        JOIN exercise e ON e.id = s.exerciseId
+        WHERE s.type = 'WORK'
+        ORDER BY ss.startedAt, s.setNumber
+        """,
+    )
+    fun observeWorkSets(): Flow<List<WorkSetRow>>
+
+    @Query(
+        """
+        SELECT s.id AS setId, s.exerciseId AS exerciseId, s.sessionId AS sessionId, ss.startedAt AS startedAt,
+               s.setNumber AS setNumber, s.weightKg AS weightKg, s.reps AS reps, e.metric AS metric
+        FROM session_set s
+        JOIN session ss ON ss.id = s.sessionId
+        JOIN exercise e ON e.id = s.exerciseId
+        WHERE s.type = 'WORK'
+        ORDER BY ss.startedAt, s.setNumber
+        """,
+    )
+    suspend fun getWorkSets(): List<WorkSetRow>
+
     @Insert suspend fun insertSession(entity: SessionEntity): Long
     @Insert suspend fun insertSessionExercise(entity: SessionExerciseEntity): Long
     @Insert suspend fun insertSet(entity: SetEntity): Long

@@ -71,6 +71,12 @@ class ExecutionViewModelTest {
     @Before fun setUp() = Dispatchers.setMain(UnconfinedTestDispatcher())
     @After fun tearDown() = Dispatchers.resetMain()
 
+    private class FakeProgress(val prior: List<br.com.juniorleme.evolutionx.domain.progress.WorkSetPoint> = emptyList()) :
+        br.com.juniorleme.evolutionx.domain.repository.ProgressRepository {
+        override fun observeAllWorkSets(): Flow<List<br.com.juniorleme.evolutionx.domain.progress.WorkSetPoint>> = flowOf(prior)
+        override suspend fun workSets(exerciseId: String) = prior
+    }
+
     private class FakeRest : RestTimerController {
         val started = mutableListOf<Int>()
         override val state = MutableStateFlow<RestState?>(null)
@@ -81,7 +87,7 @@ class ExecutionViewModelTest {
     }
 
     private fun vm(repo: FakeSessions, rest: FakeRest = FakeRest()) =
-        ExecutionViewModel(SavedStateHandle(mapOf("sessionId" to 1L)), repo, rest)
+        ExecutionViewModel(SavedStateHandle(mapOf("sessionId" to 1L)), repo, rest, FakeProgress())
 
     @Test fun descansoIniciaSoEmSerieDeTrabalhoComTempoDoExercicio() {
         val rest = FakeRest()

@@ -91,6 +91,7 @@ fun ExecutionScreen(
                 }
             },
         )
+        state.recordBanner?.let { PersonalRecordBanner(it) }
         when {
             state.loading -> LoadingSkeleton(modifier = Modifier.padding(16.dp))
             state.error -> ErrorState(onRetry = { viewModel.onEvent(ExecutionUiEvent.Retry) })

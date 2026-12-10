@@ -29,6 +29,8 @@ data class ExerciseUi(
 /** Descanso em andamento para exibição (painel e mini barra). */
 data class RestUi(val remainingSeconds: Int, val totalSeconds: Int, val nextLabel: String?)
 
+data class RecordBanner(val id: Long, val exerciseName: String, val types: Set<br.com.juniorleme.evolutionx.domain.progress.RecordType>)
+
 data class ExecutionUiState(
     val loading: Boolean = true,
     val error: Boolean = false,
@@ -39,6 +41,7 @@ data class ExecutionUiState(
     val setsDone: Int = 0,
     /** Gravação que falhou e pode ser repetida. */
     val saveFailedKey: Long? = null,
+    val recordBanner: RecordBanner? = null,
 ) {
     val current: ExerciseUi? get() = exercises.getOrNull(currentIndex)
 }

@@ -9,6 +9,9 @@ import br.com.juniorleme.evolutionx.domain.model.MetricType
 import br.com.juniorleme.evolutionx.domain.model.Session
 import br.com.juniorleme.evolutionx.domain.model.SessionExercise
 import br.com.juniorleme.evolutionx.domain.model.SetType
+import br.com.juniorleme.evolutionx.domain.progress.PrDetector
+import br.com.juniorleme.evolutionx.domain.progress.WorkSetPoint
+import br.com.juniorleme.evolutionx.domain.repository.ProgressRepository
 import br.com.juniorleme.evolutionx.domain.repository.SessionRepository
 import br.com.juniorleme.evolutionx.domain.rest.RestTimerController
 import br.com.juniorleme.evolutionx.domain.session.SessionRules
@@ -37,6 +40,7 @@ class ExecutionViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val repository: SessionRepository,
     private val restTimer: RestTimerController,
+    private val progress: ProgressRepository,
 ) : ViewModel() {
 
     private val sessionId: Long = checkNotNull(savedStateHandle["sessionId"])
@@ -65,6 +69,10 @@ class ExecutionViewModel @Inject constructor(
             }
         }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    private companion object {
+        const val BANNER_MILLIS = 5_000L
+    }
 
     fun adjustRest(deltaSeconds: Int) = restTimer.adjust(deltaSeconds)
     fun skipRest() = restTimer.skip()
@@ -210,9 +218,30 @@ class ExecutionViewModel @Inject constructor(
                 // O descanso só começa em série de trabalho (não no aquecimento) e reinicia a cada nova série.
                 if (row.type == SetType.WORK) {
                     restTimer.start(exercise.restSeconds, nextLabel(key, exercise.metric))
+                    detectRecord(exercise, id, setNumber, parsed.first, parsed.second)
                 }
             }.onFailure {
                 _uiState.update { s -> s.copy(saveFailedKey = key) }
+            }
+        }
+    }
+
+    /** Recorde detectado automaticamente; o banner não bloqueia o treino e some sozinho. */
+    private fun detectRecord(exercise: ExerciseUi, setId: Long, setNumber: Int, weight: Double?, reps: Int) {
+        viewModelScope.launch {
+            runCatching {
+                val all = progress.workSets(exercise.exerciseId)
+                val prior = all.filter { it.setId != setId }
+                val current = all.firstOrNull { it.setId == setId }
+                    ?: WorkSetPoint(setId, exercise.exerciseId, sessionId, startedAt, setNumber, weight, reps, exercise.metric == MetricType.REPS_ONLY)
+                PrDetector.check(prior, current)
+            }.onSuccess { types ->
+                if (types.isNotEmpty()) {
+                    val banner = RecordBanner(nextKey++, exercise.name, types)
+                    _uiState.update { it.copy(recordBanner = banner) }
+                    delay(BANNER_MILLIS)
+                    _uiState.update { s -> if (s.recordBanner?.id == banner.id) s.copy(recordBanner = null) else s }
+                }
             }
         }
     }

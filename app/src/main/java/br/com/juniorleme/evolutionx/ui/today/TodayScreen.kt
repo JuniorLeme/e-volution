@@ -18,6 +18,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -42,6 +43,7 @@ fun TodayScreen(
     viewModel: TodayViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val records by viewModel.recentRecords.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { viewModel.sessionToOpen.collect { onOpenSession(it) } }
     TodayContent(
         uiState = uiState,
@@ -49,6 +51,7 @@ fun TodayScreen(
             if (event == TodayUiEvent.CreateProgramClicked) onCreateProgram() else viewModel.onEvent(event)
         },
         onOpenSettings = onOpenSettings,
+        recentRecords = records,
         modifier = modifier,
     )
 }
@@ -59,8 +62,17 @@ internal fun TodayContent(
     onEvent: (TodayUiEvent) -> Unit,
     onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
+    recentRecords: Int = 0,
 ) {
     Column(modifier = modifier.fillMaxSize()) {
+        if (recentRecords > 0) {
+            Text(
+                text = pluralStringResource(R.plurals.today_records, recentRecords, recentRecords),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.padding(start = 16.dp, top = 8.dp),
+            )
+        }
         Row(
             modifier = Modifier
                 .fillMaxWidth()

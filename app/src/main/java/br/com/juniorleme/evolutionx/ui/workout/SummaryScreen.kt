@@ -16,6 +16,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -87,6 +88,13 @@ fun SummaryScreen(
                     stringResource(R.string.summary_free_note)
                 } else {
                     s.nextRoutineName?.let { stringResource(R.string.summary_next, it) }
+                }
+                if (s.recordCount > 0) {
+                    Metric(
+                        stringResource(R.string.summary_records),
+                        pluralStringResource(R.plurals.summary_records_value, s.recordCount, s.recordCount),
+                        Modifier.fillMaxWidth(),
+                    )
                 }
                 note?.let {
                     Text(it, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)

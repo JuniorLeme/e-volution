@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="summary_records_value">
+        <item quantity="one">%d recorde pessoal</item>
+        <item quantity="other">%d recordes pessoais</item>
+    </plurals>
+    <plurals name="today_records">
+        <item quantity="one">%d recorde nos últimos 30 dias</item>
+        <item quantity="other">%d recordes nos últimos 30 dias</item>
+    </plurals>
+</resources>

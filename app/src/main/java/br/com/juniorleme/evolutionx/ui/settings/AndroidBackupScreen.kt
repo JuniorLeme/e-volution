@@ -32,3 +32,13 @@ fun AndroidBackupScreen(onNavigateBack: () -> Unit, modifier: Modifier = Modifie
         }
     }
 }
+
+@androidx.compose.ui.tooling.preview.PreviewLightDark
+@Composable
+private fun AndroidBackupScreenPreview() {
+    br.com.juniorleme.evolutionx.ui.theme.EvolutionTheme(darkTheme = androidx.compose.foundation.isSystemInDarkTheme()) {
+        androidx.compose.material3.Surface(color = MaterialTheme.colorScheme.background) {
+            AndroidBackupScreen(onNavigateBack = {})
+        }
+    }
+}

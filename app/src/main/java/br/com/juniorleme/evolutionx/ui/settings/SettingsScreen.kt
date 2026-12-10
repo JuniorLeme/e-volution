@@ -314,3 +314,17 @@ private fun weekdayRes(day: Int): Int = when (day) {
     6 -> R.string.weekday_saturday
     else -> R.string.weekday_sunday
 }
+
+@androidx.compose.ui.tooling.preview.PreviewLightDark
+@Composable
+private fun SettingsContentPreview() {
+    br.com.juniorleme.evolutionx.ui.theme.EvolutionTheme(darkTheme = androidx.compose.foundation.isSystemInDarkTheme()) {
+        Surface(color = MaterialTheme.colorScheme.background) {
+            SettingsContent(
+                uiState = SettingsUiState(weightReminderEnabled = true, exportReminderEnabled = true),
+                onEvent = {},
+                onNavigateBack = {},
+            )
+        }
+    }
+}

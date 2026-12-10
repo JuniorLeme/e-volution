@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">e-Volution</string>
+    <string name="app_tagline">Evolua a cada treino.</string>
+    <string name="cd_logo">Logotipo e-Volution</string>
+
+    <!-- Navegação -->
+    <string name="nav_today">Hoje</string>
+    <string name="nav_progress">Progresso</string>
+    <string name="nav_goals">Metas</string>
+    <string name="nav_library">Biblioteca</string>
+
+    <!-- Ações comuns -->
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_confirm">Confirmar</string>
+    <string name="action_retry">Tentar novamente</string>
+    <string name="cd_back">Voltar</string>
+    <string name="cd_open_settings">Abrir configurações</string>
+
+    <!-- Estados -->
+    <string name="error_title">Algo deu errado</string>
+    <string name="error_description">Não foi possível carregar esta tela.</string>
+
+    <!-- Hoje -->
+    <string name="today_title">Hoje</string>
+    <string name="today_empty_title">Sua evolução começa aqui</string>
+    <string name="today_empty_description">Crie seu primeiro programa ou inicie um treino livre.</string>
+    <string name="today_action_create_program">Criar programa</string>
+    <string name="today_action_start_free_workout">Iniciar treino livre</string>
+
+    <!-- Progresso -->
+    <string name="progress_title">Progresso</string>
+    <string name="progress_subtitle">Pequenas conquistas. Grandes resultados.</string>
+    <string name="progress_empty_title">Nada para mostrar ainda</string>
+    <string name="progress_empty_description">Seus gráficos aparecem aqui depois do primeiro treino.</string>
+
+    <!-- Metas -->
+    <string name="goals_title">Minhas metas</string>
+    <string name="goals_subtitle">Cada objetivo conta.</string>
+    <string name="goals_empty_title">Nenhuma meta ainda</string>
+    <string name="goals_empty_description">Suas metas e prazos aparecem aqui.</string>
+
+    <!-- Biblioteca -->
+    <string name="library_title">Biblioteca</string>
+    <string name="library_subtitle">Organize seu treinamento.</string>
+    <string name="library_empty_title">Biblioteca vazia</string>
+    <string name="library_empty_description">Exercícios, programas e histórico aparecem aqui.</string>
+
+    <!-- Configurações -->
+    <string name="settings_title">Configurações</string>
+    <string name="settings_section_appearance">Aparência</string>
+    <string name="settings_theme">Tema</string>
+    <string name="theme_system">Seguir o sistema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Escuro</string>
+</resources>

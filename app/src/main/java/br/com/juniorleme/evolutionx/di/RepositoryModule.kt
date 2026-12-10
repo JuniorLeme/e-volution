@@ -1,0 +1,16 @@
+package br.com.juniorleme.evolutionx.di
+
+import br.com.juniorleme.evolutionx.data.repository.DataStoreSettingsRepository
+import br.com.juniorleme.evolutionx.domain.repository.SettingsRepository
+import dagger.Binds
+import dagger.Module
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
+
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class RepositoryModule {
+
+    @Binds
+    abstract fun bindSettingsRepository(impl: DataStoreSettingsRepository): SettingsRepository
+}

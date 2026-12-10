@@ -1,0 +1,26 @@
+package br.com.juniorleme.evolutionx.ui.navigation
+
+import androidx.annotation.StringRes
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.LibraryBooks
+import androidx.compose.material.icons.rounded.TrackChanges
+import androidx.compose.material.icons.rounded.TrendingUp
+import androidx.compose.ui.graphics.vector.ImageVector
+import br.com.juniorleme.evolutionx.R
+
+/** Os quatro destinos de primeiro nível (UI-02). */
+enum class TopLevelDestination(
+    val route: String,
+    @StringRes val labelRes: Int,
+    val icon: ImageVector,
+) {
+    TODAY("today", R.string.nav_today, Icons.Rounded.Home),
+    PROGRESS("progress", R.string.nav_progress, Icons.Rounded.TrendingUp),
+    GOALS("goals", R.string.nav_goals, Icons.Rounded.TrackChanges),
+    LIBRARY("library", R.string.nav_library, Icons.Rounded.LibraryBooks),
+}
+
+object Routes {
+    const val SETTINGS = "settings"
+}

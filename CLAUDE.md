@@ -25,7 +25,7 @@ Limites que continuam valendo:
 ## Fonte da verdade
 
 - Tickets: `.scratch/e-volution/issues/NN-*.md` (23 tickets, cada um com seus bloqueios e critérios de aceite). Trabalhe um ticket por vez, na ordem das dependências, e marque os critérios concluídos.
-- Especificação visual: `docs/EVOLUT_Especificacao_Tecnica_UI_UX.pdf`. As interfaces são citadas nos tickets por ID (UI-01 a UI-44). O nome "EVOLUT" no PDF é provisório: o nome do app é **e-Volution**.
+- Especificação visual (**v2.0, base principal de UI/UX**): `docs/e-Volution_Especificacao_Tecnica_UI_UX_v2.0.pdf`. As interfaces são citadas nos tickets por ID (UI-01 a UI-44). As páginas 28–30 definem a direção artística: preto mineral e verde-lima (#C6FF00), cards de destaque chanfrados (`CutCornerShape(16.dp)`), cards comuns com raio 12 dp, campos com raio 8 dp, sheets com 28 dp, Roboto Condensed Bold em títulos e métricas, Roboto no texto, itálico só na marca, diagonais e o "V" apenas em áreas livres. Os componentes se chamam `Evolution*` (ex.: `EvolutionScaffold`).
 - Especificação funcional: documento "e-Volution — Especificação v1" no projeto Insights do Claude.
 
 ## Arquitetura
@@ -46,6 +46,10 @@ Limites que continuam valendo:
 - Exercício com histórico só pode ser arquivado, nunca apagado.
 - Edições retroativas no histórico não alteram em silêncio um fechamento de bloco já aceito.
 - Estado de um exercício ou meta sempre combina texto, símbolo e cor.
+
+## Ambiente de build
+
+- A sessão do Claude não alcança Gradle, Maven nem o SDK do Android (hosts bloqueados). A validação do build e dos testes é feita pela CI do GitHub (`.github/workflows/ci.yml`): empurre para um branch de trabalho, espere a CI e só então leve para a `main`.
 
 ## Qualidade
 

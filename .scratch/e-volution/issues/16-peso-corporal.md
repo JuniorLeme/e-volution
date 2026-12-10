@@ -6,9 +6,9 @@
 
 **Status:** ready-for-agent
 
-- [ ] "+ Registrar peso" abre painel inferior com campo decimal (teclado pt-BR), data e salvar (WeightEntrySheet)
-- [ ] Editar e excluir registros com confirmação
-- [ ] Peso atual, média móvel de 7 dias (calculada dos registros disponíveis) e gráfico de peso e média
-- [ ] Mensagem neutra: subir ou descer de peso nunca é rotulado como bom ou ruim
-- [ ] Lembrete semanal opcional configurável em Configurações (WorkManager)
-- [ ] Estado vazio com ação útil; testes da média móvel
+- [x] "+ Registrar peso" abre painel inferior com campo decimal (teclado pt-BR), data e salvar (WeightEntrySheet)
+- [x] Editar e excluir registros com confirmação
+- [x] Peso atual, média móvel de 7 dias (calculada dos registros disponíveis) e gráfico de peso e média
+- [x] Mensagem neutra: subir ou descer de peso nunca é rotulado como bom ou ruim
+- [x] Lembrete semanal opcional configurável em Configurações (WorkManager)
+- [x] Estado vazio com ação útil; testes da média móvel

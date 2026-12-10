@@ -6,14 +6,18 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import br.com.juniorleme.evolutionx.ui.components.EvolutionNavItem
 import br.com.juniorleme.evolutionx.ui.components.EvolutionNavigationBar
 import br.com.juniorleme.evolutionx.ui.components.EvolutionScaffold
 import br.com.juniorleme.evolutionx.ui.goals.GoalsScreen
+import br.com.juniorleme.evolutionx.ui.library.ExerciseDetailScreen
+import br.com.juniorleme.evolutionx.ui.library.ExerciseFormScreen
 import br.com.juniorleme.evolutionx.ui.library.LibraryScreen
 import br.com.juniorleme.evolutionx.ui.progress.ProgressScreen
 import br.com.juniorleme.evolutionx.ui.settings.SettingsScreen
@@ -64,7 +68,36 @@ fun EvolutionApp() {
             }
             composable(TopLevelDestination.PROGRESS.route) { ProgressScreen() }
             composable(TopLevelDestination.GOALS.route) { GoalsScreen() }
-            composable(TopLevelDestination.LIBRARY.route) { LibraryScreen() }
+            composable(TopLevelDestination.LIBRARY.route) {
+                LibraryScreen(
+                    onOpenExercise = { navController.navigate(Routes.exerciseDetail(it)) },
+                    onCreateExercise = { navController.navigate(Routes.EXERCISE_NEW) },
+                )
+            }
+            composable(Routes.EXERCISE_NEW) {
+                ExerciseFormScreen(onNavigateBack = { navController.popBackStack() })
+            }
+            composable(
+                route = Routes.EXERCISE_DETAIL,
+                arguments = listOf(navArgument("exerciseId") { type = NavType.StringType }),
+            ) {
+                ExerciseDetailScreen(
+                    onNavigateBack = { navController.popBackStack() },
+                    onEdit = { navController.navigate(Routes.exerciseEdit(it)) },
+                    // A tela de evolução por exercício chega com o ticket 09.
+                    onViewHistory = {
+                        navController.navigate(TopLevelDestination.PROGRESS.route) {
+                            launchSingleTop = true
+                        }
+                    },
+                )
+            }
+            composable(
+                route = Routes.EXERCISE_EDIT,
+                arguments = listOf(navArgument("exerciseId") { type = NavType.StringType }),
+            ) {
+                ExerciseFormScreen(onNavigateBack = { navController.popBackStack() })
+            }
             composable(Routes.SETTINGS) {
                 SettingsScreen(onNavigateBack = { navController.popBackStack() })
             }

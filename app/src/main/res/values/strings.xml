@@ -53,4 +53,102 @@
     <string name="theme_system">Seguir o sistema</string>
     <string name="theme_light">Claro</string>
     <string name="theme_dark">Escuro</string>
+
+    <!-- Grupos musculares -->
+    <string name="muscle_chest">Peitoral</string>
+    <string name="muscle_back">Costas</string>
+    <string name="muscle_shoulders">Ombros</string>
+    <string name="muscle_biceps">Bíceps</string>
+    <string name="muscle_triceps">Tríceps</string>
+    <string name="muscle_forearms">Antebraço</string>
+    <string name="muscle_quads">Quadríceps</string>
+    <string name="muscle_hamstrings">Posteriores</string>
+    <string name="muscle_glutes">Glúteos</string>
+    <string name="muscle_calves">Panturrilha</string>
+    <string name="muscle_abs">Abdômen</string>
+    <string name="muscle_lower_back">Lombar</string>
+
+    <!-- Padrões de movimento -->
+    <string name="pattern_horizontal_push">Empurrar horizontal</string>
+    <string name="pattern_vertical_push">Empurrar vertical</string>
+    <string name="pattern_horizontal_pull">Puxar horizontal</string>
+    <string name="pattern_vertical_pull">Puxar vertical</string>
+    <string name="pattern_squat">Agachar</string>
+    <string name="pattern_hip_hinge">Dobradiça de quadril</string>
+    <string name="pattern_isolation">Isolador</string>
+    <string name="pattern_core">Core</string>
+
+    <!-- Equipamentos e métricas -->
+    <string name="equipment_barbell">Barra</string>
+    <string name="equipment_dumbbell">Halteres</string>
+    <string name="equipment_machine">Máquina</string>
+    <string name="equipment_cable">Polia</string>
+    <string name="equipment_bodyweight">Peso corporal</string>
+    <string name="equipment_kettlebell">Kettlebell</string>
+    <string name="equipment_other">Outro</string>
+    <string name="metric_load_reps">Carga × reps</string>
+    <string name="metric_reps_only">Somente reps</string>
+
+    <!-- Biblioteca: exercícios -->
+    <string name="library_segment_exercises">Exercícios</string>
+    <string name="library_segment_programs">Programas</string>
+    <string name="library_segment_history">Histórico</string>
+    <string name="library_soon_title">Em breve</string>
+    <string name="library_soon_description">Esta área chega nos próximos tickets.</string>
+    <string name="exercise_search_label">Buscar exercício</string>
+    <string name="exercise_filter_muscle">Músculo</string>
+    <string name="exercise_filter_pattern">Padrão</string>
+    <string name="exercise_filter_family">Família</string>
+    <string name="exercise_filter_metric">Métrica</string>
+    <string name="exercise_filter_all">Todos</string>
+    <string name="exercise_filter_active">Ativos</string>
+    <string name="exercise_filter_archived">Arquivados</string>
+    <string name="exercise_list_empty_title">Nenhum exercício encontrado</string>
+    <string name="exercise_list_empty_description">Ajuste a busca ou os filtros, ou crie um exercício.</string>
+    <string name="exercise_archived_empty_title">Nenhum exercício arquivado</string>
+    <string name="exercise_archived_empty_description">Exercícios arquivados aparecem aqui e podem ser restaurados.</string>
+    <string name="exercise_new">Novo exercício</string>
+    <string name="exercise_origin_catalog">Exercício do catálogo</string>
+    <string name="exercise_origin_custom">Exercício seu</string>
+    <string name="exercise_archived_badge">Arquivado</string>
+    <string name="exercise_clear_filters">Limpar filtros</string>
+
+    <!-- Detalhe -->
+    <string name="exercise_detail_title">Detalhe do exercício</string>
+    <string name="exercise_field_muscle">Grupo muscular</string>
+    <string name="exercise_field_secondary">Secundários</string>
+    <string name="exercise_field_pattern">Padrão</string>
+    <string name="exercise_field_family">Família</string>
+    <string name="exercise_field_equipment">Equipamento</string>
+    <string name="exercise_field_metric">Métrica</string>
+    <string name="exercise_field_increment">Incremento</string>
+    <string name="exercise_field_notes">Observações</string>
+    <string name="exercise_increment_value">%1$s kg</string>
+    <string name="exercise_view_history">Ver histórico e evolução</string>
+    <string name="exercise_action_edit">Editar</string>
+    <string name="exercise_action_archive">Arquivar</string>
+    <string name="exercise_action_restore">Restaurar</string>
+    <string name="exercise_action_delete">Apagar</string>
+    <string name="exercise_archive_title">Arquivar exercício?</string>
+    <string name="exercise_archive_message">Ele sai das novas seleções, mas o histórico é mantido.</string>
+    <string name="exercise_delete_title">Apagar exercício?</string>
+    <string name="exercise_delete_message">Esta ação não pode ser desfeita.</string>
+    <string name="exercise_delete_blocked">Este exercício tem séries registradas. Só é possível arquivá-lo.</string>
+    <string name="exercise_not_found">Exercício não encontrado.</string>
+
+    <!-- Formulário -->
+    <string name="exercise_form_new_title">Novo exercício</string>
+    <string name="exercise_form_edit_title">Editar exercício</string>
+    <string name="exercise_form_name">Nome</string>
+    <string name="exercise_form_optional">Opcional</string>
+    <string name="exercise_form_increment">Incremento de carga (kg)</string>
+    <string name="exercise_form_save">Salvar</string>
+    <string name="exercise_form_family_hint">Escolha uma família existente ou digite uma nova.</string>
+    <string name="exercise_form_none">Nenhum</string>
+    <string name="exercise_form_secondary_hint">Grupos secundários</string>
+    <string name="exercise_error_name_required">Informe o nome do exercício.</string>
+    <string name="exercise_error_name_too_long">O nome pode ter até 60 caracteres.</string>
+    <string name="exercise_error_name_duplicate">Já existe um exercício com esse nome.</string>
+    <string name="exercise_error_increment">Informe um incremento maior que zero.</string>
+    <string name="exercise_error_required_field">Campo obrigatório.</string>
 </resources>

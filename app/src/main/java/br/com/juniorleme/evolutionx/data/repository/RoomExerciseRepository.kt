@@ -1,0 +1,37 @@
+package br.com.juniorleme.evolutionx.data.repository
+
+import br.com.juniorleme.evolutionx.data.local.ExerciseDao
+import br.com.juniorleme.evolutionx.data.local.toDomain
+import br.com.juniorleme.evolutionx.data.local.toEntity
+import br.com.juniorleme.evolutionx.domain.model.Exercise
+import br.com.juniorleme.evolutionx.domain.repository.ExerciseRepository
+import javax.inject.Inject
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+
+class RoomExerciseRepository @Inject constructor(
+    private val dao: ExerciseDao,
+) : ExerciseRepository {
+
+    override fun observeAll(): Flow<List<Exercise>> =
+        dao.observeAll().map { list -> list.map { it.toDomain() } }
+
+    override fun observe(id: String): Flow<Exercise?> =
+        dao.observe(id).map { it?.toDomain() }
+
+    override suspend fun get(id: String): Exercise? = dao.get(id)?.toDomain()
+
+    override suspend fun save(exercise: Exercise) = dao.upsert(exercise.toEntity())
+
+    override suspend fun setArchived(id: String, archived: Boolean) =
+        dao.setArchived(id, archived)
+
+    // Passa a consultar as séries registradas a partir do ticket 05.
+    override suspend fun hasHistory(id: String): Boolean = false
+
+    override suspend fun deleteIfUnused(id: String): Boolean {
+        if (hasHistory(id)) return false
+        dao.delete(id)
+        return true
+    }
+}

@@ -1,0 +1,181 @@
+{
+ "version": 1,
+ "exercises": [
+  {
+   "id": "cat-supino-reto",
+   "name": "Supino reto com barra",
+   "primaryMuscle": "CHEST",
+   "secondaryMuscles": [
+    "TRICEPS",
+    "SHOULDERS"
+   ],
+   "pattern": "HORIZONTAL_PUSH",
+   "family": "Supinos",
+   "equipment": "BARBELL",
+   "defaultIncrementKg": 2.5
+  },
+  {
+   "id": "cat-supino-inclinado-halteres",
+   "name": "Supino inclinado com halteres",
+   "primaryMuscle": "CHEST",
+   "secondaryMuscles": [
+    "SHOULDERS",
+    "TRICEPS"
+   ],
+   "pattern": "HORIZONTAL_PUSH",
+   "family": "Supinos",
+   "equipment": "DUMBBELL",
+   "defaultIncrementKg": 2.0
+  },
+  {
+   "id": "cat-crucifixo-polia",
+   "name": "Crucifixo na polia",
+   "primaryMuscle": "CHEST",
+   "secondaryMuscles": [],
+   "pattern": "ISOLATION",
+   "family": "Crucifixos",
+   "equipment": "CABLE",
+   "defaultIncrementKg": 2.5
+  },
+  {
+   "id": "cat-desenvolvimento-halteres",
+   "name": "Desenvolvimento com halteres",
+   "primaryMuscle": "SHOULDERS",
+   "secondaryMuscles": [
+    "TRICEPS"
+   ],
+   "pattern": "VERTICAL_PUSH",
+   "family": "Desenvolvimentos",
+   "equipment": "DUMBBELL",
+   "defaultIncrementKg": 2.0
+  },
+  {
+   "id": "cat-elevacao-lateral",
+   "name": "Elevação lateral",
+   "primaryMuscle": "SHOULDERS",
+   "secondaryMuscles": [],
+   "pattern": "ISOLATION",
+   "family": "Elevações laterais",
+   "equipment": "DUMBBELL",
+   "defaultIncrementKg": 1.0
+  },
+  {
+   "id": "cat-triceps-polia",
+   "name": "Tríceps na polia",
+   "primaryMuscle": "TRICEPS",
+   "secondaryMuscles": [],
+   "pattern": "ISOLATION",
+   "family": "Extensões de tríceps",
+   "equipment": "CABLE",
+   "defaultIncrementKg": 2.5
+  },
+  {
+   "id": "cat-puxada-frente",
+   "name": "Puxada na frente",
+   "primaryMuscle": "BACK",
+   "secondaryMuscles": [
+    "BICEPS"
+   ],
+   "pattern": "VERTICAL_PULL",
+   "family": "Puxadas",
+   "equipment": "CABLE",
+   "defaultIncrementKg": 5.0
+  },
+  {
+   "id": "cat-remada-curvada",
+   "name": "Remada curvada com barra",
+   "primaryMuscle": "BACK",
+   "secondaryMuscles": [
+    "BICEPS",
+    "LOWER_BACK"
+   ],
+   "pattern": "HORIZONTAL_PULL",
+   "family": "Remadas",
+   "equipment": "BARBELL",
+   "defaultIncrementKg": 2.5
+  },
+  {
+   "id": "cat-remada-baixa",
+   "name": "Remada baixa na polia",
+   "primaryMuscle": "BACK",
+   "secondaryMuscles": [
+    "BICEPS"
+   ],
+   "pattern": "HORIZONTAL_PULL",
+   "family": "Remadas",
+   "equipment": "CABLE",
+   "defaultIncrementKg": 5.0
+  },
+  {
+   "id": "cat-rosca-direta",
+   "name": "Rosca direta com barra",
+   "primaryMuscle": "BICEPS",
+   "secondaryMuscles": [
+    "FOREARMS"
+   ],
+   "pattern": "ISOLATION",
+   "family": "Roscas",
+   "equipment": "BARBELL",
+   "defaultIncrementKg": 2.0
+  },
+  {
+   "id": "cat-agachamento-livre",
+   "name": "Agachamento livre",
+   "primaryMuscle": "QUADS",
+   "secondaryMuscles": [
+    "GLUTES",
+    "HAMSTRINGS"
+   ],
+   "pattern": "SQUAT",
+   "family": "Agachamentos",
+   "equipment": "BARBELL",
+   "defaultIncrementKg": 2.5
+  },
+  {
+   "id": "cat-leg-press",
+   "name": "Leg press 45°",
+   "primaryMuscle": "QUADS",
+   "secondaryMuscles": [
+    "GLUTES"
+   ],
+   "pattern": "SQUAT",
+   "family": "Leg press",
+   "equipment": "MACHINE",
+   "defaultIncrementKg": 10.0
+  },
+  {
+   "id": "cat-stiff",
+   "name": "Stiff com barra",
+   "primaryMuscle": "HAMSTRINGS",
+   "secondaryMuscles": [
+    "GLUTES",
+    "LOWER_BACK"
+   ],
+   "pattern": "HIP_HINGE",
+   "family": "Stiff e terra",
+   "equipment": "BARBELL",
+   "defaultIncrementKg": 2.5
+  },
+  {
+   "id": "cat-panturrilha-em-pe",
+   "name": "Panturrilha em pé",
+   "primaryMuscle": "CALVES",
+   "secondaryMuscles": [],
+   "pattern": "ISOLATION",
+   "family": "Panturrilhas",
+   "equipment": "MACHINE",
+   "defaultIncrementKg": 5.0
+  },
+  {
+   "id": "cat-prancha",
+   "name": "Prancha abdominal",
+   "primaryMuscle": "ABS",
+   "secondaryMuscles": [],
+   "pattern": "CORE",
+   "family": "Pranchas",
+   "equipment": "BODYWEIGHT",
+   "defaultIncrementKg": 0,
+   "metric": "REPS_ONLY"
+  }
+ ]
+}

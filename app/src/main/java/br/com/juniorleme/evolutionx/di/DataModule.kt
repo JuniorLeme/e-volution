@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.preferencesDataStoreFile
 import androidx.room.Room
 import br.com.juniorleme.evolutionx.data.local.EvolutionDatabase
+import br.com.juniorleme.evolutionx.data.local.ExerciseDao
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -21,7 +22,14 @@ object DataModule {
     @Provides
     @Singleton
     fun provideDatabase(@ApplicationContext context: Context): EvolutionDatabase =
-        Room.databaseBuilder(context, EvolutionDatabase::class.java, "evolution.db").build()
+        Room.databaseBuilder(context, EvolutionDatabase::class.java, "evolution.db")
+            // Fase de desenvolvimento, sem usuários: o esquema ainda muda a cada ticket.
+            // Migrações reais passam a ser obrigatórias antes da primeira versão publicada.
+            .fallbackToDestructiveMigration()
+            .build()
+
+    @Provides
+    fun provideExerciseDao(db: EvolutionDatabase): ExerciseDao = db.exerciseDao()
 
     @Provides
     @Singleton

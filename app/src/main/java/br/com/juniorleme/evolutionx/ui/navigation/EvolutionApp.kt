@@ -82,7 +82,17 @@ fun EvolutionApp() {
                 )
             }
             composable(TopLevelDestination.PROGRESS.route) {
-                ProgressScreen(onOpenRecords = { navController.navigate(Routes.RECORDS) })
+                ProgressScreen(
+                    onOpenRecords = { navController.navigate(Routes.RECORDS) },
+                    onOpenSession = { navController.navigate(Routes.sessionDetail(it)) },
+                    onGoToday = {
+                        navController.navigate(TopLevelDestination.TODAY.route) {
+                            popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    },
+                )
             }
             composable(Routes.RECORDS) { RecordsScreen(onNavigateBack = { navController.popBackStack() }) }
             composable(TopLevelDestination.GOALS.route) { GoalsScreen() }

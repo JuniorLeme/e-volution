@@ -18,6 +18,6 @@ class RoomProgressRepository @Inject constructor(
 
     private fun WorkSetRow.toPoint() = WorkSetPoint(
         setId = setId, exerciseId = exerciseId, sessionId = sessionId, startedAt = startedAt,
-        setNumber = setNumber, weightKg = weightKg, reps = reps, repsOnly = metric == "REPS_ONLY",
+        setNumber = setNumber, weightKg = weightKg, reps = reps, repsOnly = metric == "REPS_ONLY", muscle = muscle, family = family,
     )
 }

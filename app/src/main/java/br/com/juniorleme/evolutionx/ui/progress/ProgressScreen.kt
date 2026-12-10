@@ -30,12 +30,17 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -74,6 +79,8 @@ private fun fmtDate(ms: Long): String =
 @Composable
 fun ProgressScreen(
     onOpenRecords: () -> Unit,
+    onOpenSession: (Long) -> Unit,
+    onGoToday: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: ExerciseProgressViewModel = hiltViewModel(),
 ) {
@@ -89,6 +96,22 @@ fun ProgressScreen(
                 Icon(Icons.Rounded.EmojiEvents, contentDescription = null)
                 Text(stringResource(R.string.progress_records_action), modifier = Modifier.padding(start = 4.dp))
             }
+        }
+        var segment by rememberSaveable { mutableIntStateOf(0) }
+        val titles = listOf(stringResource(R.string.progress_segment_exercises), stringResource(R.string.progress_segment_frequency))
+        SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
+            titles.forEachIndexed { i, title ->
+                SegmentedButton(
+                    selected = segment == i,
+                    onClick = { segment = i },
+                    shape = SegmentedButtonDefaults.itemShape(i, titles.size),
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) { Text(title) }
+            }
+        }
+        if (segment == 1) {
+            FrequencyContent(onOpenSession = onOpenSession, onGoToday = onGoToday)
+            return@Column
         }
         when (val s = state) {
             ExerciseProgressUiState.Loading -> Unit

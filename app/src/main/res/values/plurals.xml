@@ -8,4 +8,12 @@
         <item quantity="one">%d recorde nos últimos 30 dias</item>
         <item quantity="other">%d recordes nos últimos 30 dias</item>
     </plurals>
+    <plurals name="frequency_trained_days">
+        <item quantity="one">%d dia treinado no mês</item>
+        <item quantity="other">%d dias treinados no mês</item>
+    </plurals>
+    <plurals name="frequency_sets">
+        <item quantity="one">%d série</item>
+        <item quantity="other">%d séries</item>
+    </plurals>
 </resources>

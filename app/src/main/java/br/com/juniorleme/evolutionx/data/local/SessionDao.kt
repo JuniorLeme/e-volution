@@ -15,6 +15,8 @@ data class WorkSetRow(
     val weightKg: Double?,
     val reps: Int,
     val metric: String,
+    val muscle: String,
+    val family: String,
 )
 
 @Dao
@@ -22,7 +24,7 @@ interface SessionDao {
     @Query(
         """
         SELECT s.id AS setId, s.exerciseId AS exerciseId, s.sessionId AS sessionId, ss.startedAt AS startedAt,
-               s.setNumber AS setNumber, s.weightKg AS weightKg, s.reps AS reps, e.metric AS metric
+               s.setNumber AS setNumber, s.weightKg AS weightKg, s.reps AS reps, e.metric AS metric, e.primaryMuscle AS muscle, e.family AS family
         FROM session_set s
         JOIN session ss ON ss.id = s.sessionId
         JOIN exercise e ON e.id = s.exerciseId
@@ -35,7 +37,7 @@ interface SessionDao {
     @Query(
         """
         SELECT s.id AS setId, s.exerciseId AS exerciseId, s.sessionId AS sessionId, ss.startedAt AS startedAt,
-               s.setNumber AS setNumber, s.weightKg AS weightKg, s.reps AS reps, e.metric AS metric
+               s.setNumber AS setNumber, s.weightKg AS weightKg, s.reps AS reps, e.metric AS metric, e.primaryMuscle AS muscle, e.family AS family
         FROM session_set s
         JOIN session ss ON ss.id = s.sessionId
         JOIN exercise e ON e.id = s.exerciseId

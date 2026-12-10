@@ -10,6 +10,8 @@ data class WorkSetPoint(
     val weightKg: Double?,
     val reps: Int,
     val repsOnly: Boolean,
+    val muscle: String = "",
+    val family: String = "",
 )
 
 object OneRepMax {

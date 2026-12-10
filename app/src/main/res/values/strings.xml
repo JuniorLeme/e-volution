@@ -356,4 +356,22 @@
     <string name="records_item_load">Carga máxima %1$s kg</string>
     <string name="records_item_reps">Máximo de repetições %1$d</string>
     <string name="back">Voltar</string>
+    <string name="action_close">Fechar</string>
+    <string name="progress_segment_exercises">Exercícios</string>
+    <string name="progress_segment_frequency">Frequência</string>
+    <string name="frequency_empty_title">Nenhum treino no histórico</string>
+    <string name="frequency_empty_description">Conclua um treino para ver o calendário e o volume semanal.</string>
+    <string name="frequency_empty_action">Ir para Hoje</string>
+    <string name="frequency_prev_month">Mês anterior</string>
+    <string name="frequency_next_month">Próximo mês</string>
+    <string name="frequency_prev_week">Semana anterior</string>
+    <string name="frequency_next_week">Próxima semana</string>
+    <string name="frequency_week_range">Semana de %1$s a %2$s</string>
+    <string name="frequency_weekdays">S,T,Q,Q,S,S,D</string>
+    <string name="frequency_by_muscle">Por músculo</string>
+    <string name="frequency_by_family">Por família</string>
+    <string name="frequency_tonnage">Tonelagem</string>
+    <string name="frequency_tonnage_value">%1$s kg</string>
+    <string name="frequency_tonnage_na">Sem tonelagem (exercício sem carga)</string>
+    <string name="frequency_week_empty">Nenhuma série de trabalho nesta semana.</string>
 </resources>

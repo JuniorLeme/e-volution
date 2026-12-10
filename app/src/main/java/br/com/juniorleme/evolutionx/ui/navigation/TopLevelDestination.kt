@@ -23,6 +23,7 @@ enum class TopLevelDestination(
 
 object Routes {
     const val SETTINGS = "settings"
+    const val PANE_EMPTY = "pane/empty"
     const val SETTINGS_PATTERN = "settings?exportNow={exportNow}"
     const val SETTINGS_EXPORT = "settings?exportNow=true"
     const val ANDROID_BACKUP = "settings/android-backup"

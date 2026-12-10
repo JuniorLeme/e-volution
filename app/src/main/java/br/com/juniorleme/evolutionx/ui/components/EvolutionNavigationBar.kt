@@ -6,6 +6,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.NavigationRail
+import androidx.compose.material3.NavigationRailItem
+import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -52,6 +55,36 @@ fun EvolutionNavigationBar(
                     ),
                 )
             }
+        }
+    }
+}
+
+/** Trilho de navegação lateral para larguras de 600 dp ou mais; mesmos destinos e mesmo estado da barra inferior. */
+@Composable
+fun EvolutionNavigationRail(
+    items: List<EvolutionNavItem>,
+    currentRoute: String?,
+    onSelect: (EvolutionNavItem) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    NavigationRail(
+        modifier = modifier,
+        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+    ) {
+        items.forEach { item ->
+            NavigationRailItem(
+                selected = item.route == currentRoute,
+                onClick = { onSelect(item) },
+                icon = { Icon(imageVector = item.icon, contentDescription = null) },
+                label = { Text(text = item.label) },
+                colors = NavigationRailItemDefaults.colors(
+                    selectedIconColor = MaterialTheme.colorScheme.onPrimary,
+                    selectedTextColor = MaterialTheme.colorScheme.primary,
+                    indicatorColor = MaterialTheme.colorScheme.primary,
+                    unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                ),
+            )
         }
     }
 }

@@ -9,5 +9,6 @@ data class SettingsUiState(
     val restVibrationEnabled: Boolean = true,
     val weightReminderEnabled: Boolean = false,
     val weightReminderDay: Int = 1,
+    val exportReminderEnabled: Boolean = false,
     val isReminderDayDialogVisible: Boolean = false,
 )

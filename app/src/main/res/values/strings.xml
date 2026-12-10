@@ -575,4 +575,14 @@
     <string name="import_failed_text">Não foi possível ler ou gravar os dados. Seus dados atuais continuam como estavam.</string>
     <string name="import_done_title">Dados substituídos</string>
     <string name="import_done_text">Os dados do arquivo já estão no app.</string>
+    <string name="settings_android_backup">Backup do Android</string>
+    <string name="settings_android_backup_desc">Como funciona</string>
+    <string name="settings_export_reminder">Lembrete mensal de exportação</string>
+    <string name="reminder_export_title">Hora de exportar seus dados</string>
+    <string name="reminder_export_text">Salve uma cópia do seu histórico em arquivo. Toque para exportar.</string>
+    <string name="android_backup_title">Backup do Android</string>
+    <string name="android_backup_what">O e-Volution permite que o Android inclua o banco de dados e as preferências do app no backup automático da sua conta Google, quando esse recurso está ligado no aparelho.</string>
+    <string name="android_backup_how">Para conferir ou ligar o backup, abra Configurações do Android e procure por Backup. O app não consegue ver se o backup está ativo nem quando foi feito, por isso não mostra nenhum status.</string>
+    <string name="android_backup_limits">O backup do Android depende do aparelho, da conta e da versão do sistema, e pode não acontecer sempre. Ele é restaurado ao instalar o app em outro aparelho com a mesma conta.</string>
+    <string name="android_backup_export_tip">Para ter uma cópia que você controla, use Exportar dados. O lembrete mensal ajuda a não esquecer.</string>
 </resources>

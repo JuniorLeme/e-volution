@@ -28,6 +28,12 @@ class DataStoreSettingsRepository @Inject constructor(
     override val weightReminderEnabled: Flow<Boolean> = dataStore.data.map { it[WEIGHT_REMINDER_KEY] ?: false }
     override val weightReminderDay: Flow<Int> = dataStore.data.map { it[WEIGHT_REMINDER_DAY_KEY] ?: 1 }
 
+    override val exportReminderEnabled: Flow<Boolean> = dataStore.data.map { it[EXPORT_REMINDER_KEY] ?: false }
+
+    override suspend fun setExportReminderEnabled(enabled: Boolean) {
+        dataStore.edit { it[EXPORT_REMINDER_KEY] = enabled }
+    }
+
     override suspend fun setWeightReminder(enabled: Boolean, dayOfWeek: Int) {
         dataStore.edit {
             it[WEIGHT_REMINDER_KEY] = enabled
@@ -54,6 +60,7 @@ class DataStoreSettingsRepository @Inject constructor(
         val REST_SOUND_KEY = booleanPreferencesKey("rest_sound")
         val REST_VIBRATION_KEY = booleanPreferencesKey("rest_vibration")
         val WEIGHT_REMINDER_KEY = booleanPreferencesKey("weight_reminder")
+        val EXPORT_REMINDER_KEY = booleanPreferencesKey("export_reminder")
         val WEIGHT_REMINDER_DAY_KEY = intPreferencesKey("weight_reminder_day")
     }
 }

@@ -42,7 +42,9 @@ import br.com.juniorleme.evolutionx.ui.theme.EvolutionTheme
 @Composable
 fun SettingsScreen(
     onNavigateBack: () -> Unit,
+    onOpenAndroidBackup: () -> Unit,
     modifier: Modifier = Modifier,
+    autoExport: Boolean = false,
     viewModel: SettingsViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -51,7 +53,20 @@ fun SettingsScreen(
         onEvent = viewModel::onEvent,
         onNavigateBack = onNavigateBack,
         modifier = modifier,
-        dataSection = { DataSecuritySection() },
+        dataSection = {
+            DataSecuritySection(autoExport = autoExport) {
+                SettingsRow(
+                    title = stringResource(R.string.settings_android_backup),
+                    value = stringResource(R.string.settings_android_backup_desc),
+                    onClick = onOpenAndroidBackup,
+                )
+                SwitchRow(
+                    title = stringResource(R.string.settings_export_reminder),
+                    checked = uiState.exportReminderEnabled,
+                    onCheckedChange = { viewModel.onEvent(SettingsUiEvent.ExportReminderChanged(it)) },
+                )
+            }
+        },
     )
 }
 
@@ -197,7 +212,7 @@ internal fun SettingsRow(
 }
 
 @Composable
-private fun SwitchRow(
+internal fun SwitchRow(
     title: String,
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,

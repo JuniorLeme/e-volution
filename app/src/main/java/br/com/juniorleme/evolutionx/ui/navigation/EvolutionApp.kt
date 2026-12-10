@@ -2,6 +2,7 @@ package br.com.juniorleme.evolutionx.ui.navigation
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -34,6 +35,7 @@ import br.com.juniorleme.evolutionx.ui.block.BlockSnapshotScreen
 import br.com.juniorleme.evolutionx.ui.program.BlockDetailScreen
 import br.com.juniorleme.evolutionx.ui.progress.ProgressScreen
 import br.com.juniorleme.evolutionx.ui.progress.RecordsScreen
+import br.com.juniorleme.evolutionx.ui.settings.AndroidBackupScreen
 import br.com.juniorleme.evolutionx.ui.settings.SettingsScreen
 import br.com.juniorleme.evolutionx.ui.today.TodayScreen
 import br.com.juniorleme.evolutionx.ui.workout.ExecutionScreen
@@ -42,11 +44,18 @@ import br.com.juniorleme.evolutionx.ui.workout.SummaryScreen
 
 /** Raiz da interface: barra inferior com estado por aba e rota de Configurações. */
 @Composable
-fun EvolutionApp() {
+fun EvolutionApp(openExport: Boolean = false, onOpenExportHandled: () -> Unit = {}) {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
     val showBottomBar = TopLevelDestination.entries.any { it.route == currentRoute }
+
+    LaunchedEffect(openExport) {
+        if (openExport) {
+            navController.navigate(Routes.SETTINGS_EXPORT) { launchSingleTop = true }
+            onOpenExportHandled()
+        }
+    }
 
     val navItems = TopLevelDestination.entries.map { destination ->
         EvolutionNavItem(
@@ -265,8 +274,18 @@ fun EvolutionApp() {
             ) {
                 ExerciseFormScreen(onNavigateBack = { navController.popBackStack() })
             }
-            composable(Routes.SETTINGS) {
-                SettingsScreen(onNavigateBack = { navController.popBackStack() })
+            composable(
+                route = Routes.SETTINGS_PATTERN,
+                arguments = listOf(navArgument("exportNow") { type = NavType.BoolType; defaultValue = false }),
+            ) { entry ->
+                SettingsScreen(
+                    onNavigateBack = { navController.popBackStack() },
+                    onOpenAndroidBackup = { navController.navigate(Routes.ANDROID_BACKUP) },
+                    autoExport = entry.arguments?.getBoolean("exportNow") ?: false,
+                )
+            }
+            composable(Routes.ANDROID_BACKUP) {
+                AndroidBackupScreen(onNavigateBack = { navController.popBackStack() })
             }
         }
     }

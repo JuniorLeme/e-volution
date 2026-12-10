@@ -33,8 +33,33 @@ class ReminderScheduler @Inject constructor(@ApplicationContext private val cont
         wm.enqueueUniquePeriodicWork(WEIGHT_WORK, ExistingPeriodicWorkPolicy.UPDATE, request)
     }
 
+    /** Lembrete mensal de exportação: todo dia 1, às 10h (repetição a cada 30 dias a partir da primeira). */
+    fun scheduleMonthlyExport(enabled: Boolean) {
+        val wm = WorkManager.getInstance(context)
+        if (!enabled) {
+            wm.cancelUniqueWork(EXPORT_WORK)
+            return
+        }
+        val delay = delayUntilNextMonthDay(LocalDateTime.now(), 1, LocalTime.of(10, 0))
+        val request = PeriodicWorkRequestBuilder<ReminderWorker>(30, TimeUnit.DAYS)
+            .setInitialDelay(delay.toMillis(), TimeUnit.MILLISECONDS)
+            .setInputData(workDataOf(ReminderWorker.KEY_KIND to ReminderWorker.KIND_EXPORT))
+            .build()
+        wm.enqueueUniquePeriodicWork(EXPORT_WORK, ExistingPeriodicWorkPolicy.UPDATE, request)
+    }
+
     companion object {
         const val WEIGHT_WORK = "weight_reminder"
+        const val EXPORT_WORK = "export_reminder"
+
+        /** Tempo até a próxima ocorrência do dia do mês (1 a 28) e hora; se já passou neste mês, vai para o seguinte. */
+        fun delayUntilNextMonthDay(now: LocalDateTime, dayOfMonth: Int, time: LocalTime): Duration {
+            val day = dayOfMonth.coerceIn(1, 28)
+            var target = now.withDayOfMonth(day).with(time)
+            if (!target.isAfter(now)) target = target.plusMonths(1)
+            return Duration.between(now, target)
+        }
+
 
         /** Tempo até a próxima ocorrência do dia/hora; se já passou hoje, vai para a semana seguinte. */
         fun delayUntil(now: LocalDateTime, day: DayOfWeek, time: LocalTime): Duration {

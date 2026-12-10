@@ -23,6 +23,7 @@ class ReminderWorker(context: Context, params: WorkerParameters) : CoroutineWork
         val kind = inputData.getString(KEY_KIND) ?: return Result.success()
         val (titleRes, textRes, id) = when (kind) {
             KIND_WEIGHT -> Triple(R.string.reminder_weight_title, R.string.reminder_weight_text, 7101)
+            KIND_EXPORT -> Triple(R.string.reminder_export_title, R.string.reminder_export_text, 7102)
             else -> return Result.success()
         }
         val ctx = applicationContext
@@ -36,7 +37,9 @@ class ReminderWorker(context: Context, params: WorkerParameters) : CoroutineWork
             NotificationChannel(CHANNEL, ctx.getString(R.string.reminder_channel_name), NotificationManager.IMPORTANCE_DEFAULT),
         )
         val open = PendingIntent.getActivity(
-            ctx, id, Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
+            ctx, id,
+            Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                .putExtra(MainActivity.EXTRA_OPEN_EXPORT, kind == KIND_EXPORT),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
         val notification = NotificationCompat.Builder(ctx, CHANNEL)
@@ -54,6 +57,7 @@ class ReminderWorker(context: Context, params: WorkerParameters) : CoroutineWork
     companion object {
         const val KEY_KIND = "kind"
         const val KIND_WEIGHT = "weight"
+        const val KIND_EXPORT = "export"
         const val CHANNEL = "reminders"
     }
 }

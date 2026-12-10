@@ -15,6 +15,8 @@ sealed interface SettingsUiEvent {
 
     data class WeightReminderChanged(val enabled: Boolean) : SettingsUiEvent
 
+    data class ExportReminderChanged(val enabled: Boolean) : SettingsUiEvent
+
     data object ReminderDayRowClicked : SettingsUiEvent
 
     data object ReminderDayDismissed : SettingsUiEvent

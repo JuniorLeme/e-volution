@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 e anteriores: Auto Backup só do banco e das preferências. -->
+<full-backup-content>
+    <include domain="database" path="evolution.db" />
+    <include domain="file" path="datastore/" />
+</full-backup-content>

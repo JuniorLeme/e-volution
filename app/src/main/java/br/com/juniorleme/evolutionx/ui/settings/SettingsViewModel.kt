@@ -31,6 +31,7 @@ class SettingsViewModel @Inject constructor(
         settingsRepository.weightReminderEnabled,
         settingsRepository.weightReminderDay,
         isReminderDayVisible,
+        settingsRepository.exportReminderEnabled,
     ) { values ->
         SettingsUiState(
             themeMode = values[0] as ThemeMode,
@@ -40,6 +41,7 @@ class SettingsViewModel @Inject constructor(
             weightReminderEnabled = values[4] as Boolean,
             weightReminderDay = values[5] as Int,
             isReminderDayDialogVisible = values[6] as Boolean,
+            exportReminderEnabled = values[7] as Boolean,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SettingsUiState())
 
@@ -55,6 +57,10 @@ class SettingsViewModel @Inject constructor(
                 val day = uiState.value.weightReminderDay
                 settingsRepository.setWeightReminder(event.enabled, day)
                 reminders.scheduleWeeklyWeight(event.enabled, day)
+            }
+            is SettingsUiEvent.ExportReminderChanged -> viewModelScope.launch {
+                settingsRepository.setExportReminderEnabled(event.enabled)
+                reminders.scheduleMonthlyExport(event.enabled)
             }
             SettingsUiEvent.ReminderDayRowClicked -> isReminderDayVisible.value = true
             SettingsUiEvent.ReminderDayDismissed -> isReminderDayVisible.value = false

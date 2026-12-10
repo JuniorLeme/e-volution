@@ -12,7 +12,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -30,6 +34,7 @@ import java.util.Locale
 @Composable
 fun DataSecuritySection(
     modifier: Modifier = Modifier,
+    autoExport: Boolean = false,
     viewModel: BackupViewModel = hiltViewModel(),
     extraRows: @Composable () -> Unit = {},
 ) {
@@ -43,6 +48,15 @@ fun DataSecuritySection(
     }
     val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) viewModel.inspect(uri)
+    }
+
+    // Vindo da notificação do lembrete: abre direto o seletor de arquivo, uma única vez.
+    var autoExportDone by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(autoExport) {
+        if (autoExport && !autoExportDone) {
+            autoExportDone = true
+            exportLauncher.launch(fileName)
+        }
     }
 
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {

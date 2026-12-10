@@ -32,6 +32,8 @@ object DataModule {
             // Fase de desenvolvimento, sem usuários: o esquema ainda muda a cada ticket.
             // Migrações reais passam a ser obrigatórias antes da primeira versão publicada.
             .fallbackToDestructiveMigration()
+            // Sem arquivo -wal: o arquivo principal sempre está completo para o Auto Backup.
+            .setJournalMode(androidx.room.RoomDatabase.JournalMode.TRUNCATE)
             .build()
 
     @Provides

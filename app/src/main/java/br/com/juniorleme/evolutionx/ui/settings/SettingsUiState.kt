@@ -7,4 +7,7 @@ data class SettingsUiState(
     val isThemeDialogVisible: Boolean = false,
     val restSoundEnabled: Boolean = false,
     val restVibrationEnabled: Boolean = true,
+    val weightReminderEnabled: Boolean = false,
+    val weightReminderDay: Int = 1,
+    val isReminderDayDialogVisible: Boolean = false,
 )

@@ -98,7 +98,11 @@ fun ProgressScreen(
             }
         }
         var segment by rememberSaveable { mutableIntStateOf(0) }
-        val titles = listOf(stringResource(R.string.progress_segment_exercises), stringResource(R.string.progress_segment_frequency))
+        val titles = listOf(
+            stringResource(R.string.progress_segment_exercises),
+            stringResource(R.string.progress_segment_frequency),
+            stringResource(R.string.progress_segment_weight),
+        )
         SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
             titles.forEachIndexed { i, title ->
                 SegmentedButton(
@@ -111,6 +115,10 @@ fun ProgressScreen(
         }
         if (segment == 1) {
             FrequencyContent(onOpenSession = onOpenSession, onGoToday = onGoToday)
+            return@Column
+        }
+        if (segment == 2) {
+            WeightContent()
             return@Column
         }
         when (val s = state) {

@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.preferencesDataStoreFile
 import androidx.room.Room
 import br.com.juniorleme.evolutionx.data.local.BlockSnapshotDao
+import br.com.juniorleme.evolutionx.data.local.BodyWeightDao
 import br.com.juniorleme.evolutionx.data.local.EvolutionDatabase
 import br.com.juniorleme.evolutionx.data.local.ExerciseDao
 import br.com.juniorleme.evolutionx.data.local.ProgramDao
@@ -39,6 +40,9 @@ object DataModule {
 
     @Provides
     fun provideBlockSnapshotDao(db: EvolutionDatabase): BlockSnapshotDao = db.blockSnapshotDao()
+
+    @Provides
+    fun provideBodyWeightDao(db: EvolutionDatabase): BodyWeightDao = db.bodyWeightDao()
 
     @Provides
     fun provideProgramDao(db: EvolutionDatabase): ProgramDao = db.programDao()

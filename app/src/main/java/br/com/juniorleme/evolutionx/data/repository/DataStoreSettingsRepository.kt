@@ -4,6 +4,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import br.com.juniorleme.evolutionx.domain.model.ThemeMode
 import br.com.juniorleme.evolutionx.domain.repository.SettingsRepository
@@ -24,6 +25,16 @@ class DataStoreSettingsRepository @Inject constructor(
     override val restSoundEnabled: Flow<Boolean> = dataStore.data.map { it[REST_SOUND_KEY] ?: false }
     override val restVibrationEnabled: Flow<Boolean> = dataStore.data.map { it[REST_VIBRATION_KEY] ?: true }
 
+    override val weightReminderEnabled: Flow<Boolean> = dataStore.data.map { it[WEIGHT_REMINDER_KEY] ?: false }
+    override val weightReminderDay: Flow<Int> = dataStore.data.map { it[WEIGHT_REMINDER_DAY_KEY] ?: 1 }
+
+    override suspend fun setWeightReminder(enabled: Boolean, dayOfWeek: Int) {
+        dataStore.edit {
+            it[WEIGHT_REMINDER_KEY] = enabled
+            it[WEIGHT_REMINDER_DAY_KEY] = dayOfWeek.coerceIn(1, 7)
+        }
+    }
+
     override suspend fun setRestSoundEnabled(enabled: Boolean) {
         dataStore.edit { it[REST_SOUND_KEY] = enabled }
     }
@@ -42,5 +53,7 @@ class DataStoreSettingsRepository @Inject constructor(
         val THEME_MODE_KEY = stringPreferencesKey("theme_mode")
         val REST_SOUND_KEY = booleanPreferencesKey("rest_sound")
         val REST_VIBRATION_KEY = booleanPreferencesKey("rest_vibration")
+        val WEIGHT_REMINDER_KEY = booleanPreferencesKey("weight_reminder")
+        val WEIGHT_REMINDER_DAY_KEY = intPreferencesKey("weight_reminder_day")
     }
 }

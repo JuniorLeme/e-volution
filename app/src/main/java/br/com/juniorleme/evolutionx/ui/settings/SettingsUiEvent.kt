@@ -12,4 +12,12 @@ sealed interface SettingsUiEvent {
     data class RestSoundChanged(val enabled: Boolean) : SettingsUiEvent
 
     data class RestVibrationChanged(val enabled: Boolean) : SettingsUiEvent
+
+    data class WeightReminderChanged(val enabled: Boolean) : SettingsUiEvent
+
+    data object ReminderDayRowClicked : SettingsUiEvent
+
+    data object ReminderDayDismissed : SettingsUiEvent
+
+    data class ReminderDaySelected(val dayOfWeek: Int) : SettingsUiEvent
 }

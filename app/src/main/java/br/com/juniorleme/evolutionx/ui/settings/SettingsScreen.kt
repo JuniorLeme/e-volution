@@ -90,7 +90,48 @@ internal fun SettingsContent(
                 checked = uiState.restVibrationEnabled,
                 onCheckedChange = { onEvent(SettingsUiEvent.RestVibrationChanged(it)) },
             )
+            SectionLabel(text = stringResource(R.string.settings_section_weight))
+            SwitchRow(
+                title = stringResource(R.string.settings_weight_reminder),
+                checked = uiState.weightReminderEnabled,
+                onCheckedChange = { onEvent(SettingsUiEvent.WeightReminderChanged(it)) },
+            )
+            if (uiState.weightReminderEnabled) {
+                SettingsRow(
+                    title = stringResource(R.string.settings_weight_reminder_day),
+                    value = stringResource(weekdayRes(uiState.weightReminderDay)),
+                    onClick = { onEvent(SettingsUiEvent.ReminderDayRowClicked) },
+                )
+            }
         }
+    }
+
+    if (uiState.isReminderDayDialogVisible) {
+        AlertDialog(
+            onDismissRequest = { onEvent(SettingsUiEvent.ReminderDayDismissed) },
+            title = { Text(stringResource(R.string.settings_weight_reminder_day)) },
+            text = {
+                Column {
+                    (1..7).forEach { day ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                                .selectable(
+                                    selected = uiState.weightReminderDay == day,
+                                    role = Role.RadioButton,
+                                    onClick = { onEvent(SettingsUiEvent.ReminderDaySelected(day)) },
+                                ),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            RadioButton(selected = uiState.weightReminderDay == day, onClick = null)
+                            Text(stringResource(weekdayRes(day)), modifier = Modifier.padding(start = 12.dp))
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { onEvent(SettingsUiEvent.ReminderDayDismissed) }) { Text(stringResource(R.string.action_close)) }
+            },
+        )
     }
 
     if (uiState.isThemeDialogVisible) {
@@ -242,4 +283,15 @@ private fun SettingsPreview() {
             onNavigateBack = {},
         )
     }
+}
+
+@StringRes
+private fun weekdayRes(day: Int): Int = when (day) {
+    1 -> R.string.weekday_monday
+    2 -> R.string.weekday_tuesday
+    3 -> R.string.weekday_wednesday
+    4 -> R.string.weekday_thursday
+    5 -> R.string.weekday_friday
+    6 -> R.string.weekday_saturday
+    else -> R.string.weekday_sunday
 }

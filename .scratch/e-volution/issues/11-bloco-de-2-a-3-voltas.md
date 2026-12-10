@@ -6,9 +6,9 @@
 
 **Status:** ready-for-agent
 
-- [ ] Configuração de voltas por bloco (2 ou 3) no programa, editável a cada novo bloco
-- [ ] BlockProgressCard reutilizável (programa, número do bloco, "Volta 2 de 3", "4 de 9 treinos", percentual, fila A ✓ B ✓ C ✓ A ✓ B ›) em Hoje e no detalhe do bloco
-- [ ] Detalhe do bloco com a grade de voltas × treinos (Feito, Próximo, Pendente)
-- [ ] Sessões parciais com ≥ 1 série de trabalho contam; treino livre não conta
-- [ ] Ao completar a última volta, Hoje destaca "Bloco pronto para fechar"
-- [ ] Testes do contador de voltas e da fila
+- [x] Configuração de voltas por bloco (2 ou 3) no programa, editável a cada novo bloco
+- [x] BlockProgressCard reutilizável (programa, número do bloco, "Volta 2 de 3", "4 de 9 treinos", percentual, fila A ✓ B ✓ C ✓ A ✓ B ›) em Hoje e no detalhe do bloco
+- [x] Detalhe do bloco com a grade de voltas × treinos (Feito, Próximo, Pendente)
+- [x] Sessões parciais com ≥ 1 série de trabalho contam; treino livre não conta
+- [x] Ao completar a última volta, Hoje destaca "Bloco pronto para fechar"
+- [x] Testes do contador de voltas e da fila

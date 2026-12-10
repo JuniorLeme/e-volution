@@ -1,0 +1,242 @@
+package br.com.juniorleme.evolutionx.ui.workout
+
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import br.com.juniorleme.evolutionx.domain.model.Exercise
+import br.com.juniorleme.evolutionx.domain.model.LoggedSet
+import br.com.juniorleme.evolutionx.domain.model.MetricType
+import br.com.juniorleme.evolutionx.domain.model.Session
+import br.com.juniorleme.evolutionx.domain.model.SessionExercise
+import br.com.juniorleme.evolutionx.domain.model.SetType
+import br.com.juniorleme.evolutionx.domain.repository.SessionRepository
+import br.com.juniorleme.evolutionx.domain.session.SetPrefill
+import dagger.hilt.android.lifecycle.HiltViewModel
+import java.util.Locale
+import javax.inject.Inject
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+@HiltViewModel
+class ExecutionViewModel @Inject constructor(
+    savedStateHandle: SavedStateHandle,
+    private val repository: SessionRepository,
+) : ViewModel() {
+
+    private val sessionId: Long = checkNotNull(savedStateHandle["sessionId"])
+    private var nextKey = 1L
+    private var startedAt = System.currentTimeMillis()
+
+    private val _uiState = MutableStateFlow(ExecutionUiState())
+    val uiState: StateFlow<ExecutionUiState> = _uiState.asStateFlow()
+
+    private val _elapsedMillis = MutableStateFlow(0L)
+    val elapsedMillis: StateFlow<Long> = _elapsedMillis.asStateFlow()
+
+    private val finished = Channel<Long>(Channel.BUFFERED)
+    val finishedSession: Flow<Long> = finished.receiveAsFlow()
+
+    init {
+        load()
+        viewModelScope.launch {
+            while (true) {
+                _elapsedMillis.value = System.currentTimeMillis() - startedAt
+                delay(1_000)
+            }
+        }
+    }
+
+    private fun load() {
+        _uiState.update { it.copy(loading = true, error = false) }
+        viewModelScope.launch {
+            runCatching {
+                val session = repository.getSession(sessionId) ?: error("sessão não encontrada")
+                startedAt = session.startedAt
+                session to session.exercises.map { buildExerciseUi(it) }
+            }.onSuccess { (session, exercises) ->
+                _uiState.update {
+                    it.copy(
+                        loading = false, title = session.name, isFree = session.isFree,
+                        exercises = exercises, setsDone = countDone(exercises),
+                    )
+                }
+            }.onFailure {
+                _uiState.update { it.copy(loading = false, error = true) }
+            }
+        }
+    }
+
+    private suspend fun buildExerciseUi(se: SessionExercise): ExerciseUi {
+        val previous = repository.lastPerformance(se.exercise.id, sessionId)
+        val persisted = se.sets.sortedBy { it.setNumber }
+        val rows = mutableListOf<SetRowUi>()
+        persisted.forEach { rows += persistedRow(it, se.exercise.metric) }
+        // Séries planejadas ainda não confirmadas viram linhas pré-preenchidas.
+        val drafts = SetPrefill.drafts(se.plannedWarmupSets, se.plannedWorkSets, se.repMin, se.exercise.metric, previous)
+        val doneWarmups = persisted.count { it.type == SetType.WARMUP }
+        val doneWork = persisted.count { it.type == SetType.WORK }
+        val remainingWarmups = drafts.filter { it.type == SetType.WARMUP }.drop(doneWarmups)
+        val remainingWork = drafts.filter { it.type == SetType.WORK }.drop(doneWork)
+        (remainingWarmups + remainingWork).forEach { d ->
+            rows += SetRowUi(
+                key = nextKey++, setId = null, type = d.type,
+                weight = formatWeight(d.weightKg), reps = d.reps.toString(), confirmed = false,
+                previous = previousLabel(previous, d.type, rows.count { it.type == d.type }, se.exercise.metric),
+            )
+        }
+        return ExerciseUi(
+            sessionExerciseId = se.id, exerciseId = se.exercise.id, name = se.exercise.name,
+            metric = se.exercise.metric, repMin = se.repMin, repMax = se.repMax, restSeconds = se.restSeconds,
+            rows = rows.sortedWith(compareBy({ if (it.type == SetType.WARMUP) 0 else 1 })),
+        )
+    }
+
+    private fun persistedRow(set: LoggedSet, metric: MetricType) = SetRowUi(
+        key = nextKey++, setId = set.id, type = set.type,
+        weight = if (metric == MetricType.LOAD_REPS) formatWeight(set.weightKg) else "",
+        reps = set.reps.toString(), confirmed = true, previous = "",
+    )
+
+    private fun previousLabel(previous: List<LoggedSet>, type: SetType, indexInType: Int, metric: MetricType): String {
+        val list = previous.filter { it.type == type }.sortedBy { it.setNumber }
+        val p = list.getOrNull(indexInType) ?: return "—"
+        return if (metric == MetricType.LOAD_REPS) "${formatWeight(p.weightKg)} × ${p.reps}" else "${p.reps}"
+    }
+
+    fun onEvent(event: ExecutionUiEvent) {
+        when (event) {
+            is ExecutionUiEvent.WeightChanged -> editRow(event.key) { it.copy(weight = event.text, invalid = false) }
+            is ExecutionUiEvent.RepsChanged -> editRow(event.key) { it.copy(reps = event.text, invalid = false) }
+            is ExecutionUiEvent.ToggleConfirm -> toggleConfirm(event.key)
+            is ExecutionUiEvent.AddSet -> addSet(event.type)
+            is ExecutionUiEvent.SelectExercise -> _uiState.update {
+                it.copy(currentIndex = event.index.coerceIn(0, (it.exercises.size - 1).coerceAtLeast(0)))
+            }
+            ExecutionUiEvent.RetrySave -> _uiState.value.saveFailedKey?.let { toggleConfirm(it) }
+            ExecutionUiEvent.DismissSaveError -> _uiState.update { it.copy(saveFailedKey = null) }
+            ExecutionUiEvent.Retry -> load()
+        }
+    }
+
+    private fun editRow(key: Long, transform: (SetRowUi) -> SetRowUi) {
+        var updated: SetRowUi? = null
+        var metric = MetricType.LOAD_REPS
+        _uiState.update { state ->
+            state.copy(
+                exercises = state.exercises.map { ex ->
+                    if (ex.rows.none { it.key == key }) {
+                        ex
+                    } else {
+                        metric = ex.metric
+                        ex.copy(rows = ex.rows.map { if (it.key == key) transform(it).also { r -> updated = r } else it })
+                    }
+                },
+            )
+        }
+        // Edição depois de confirmar: grava a alteração na hora, se os valores forem válidos.
+        val row = updated ?: return
+        val setId = row.setId ?: return
+        val parsed = parse(row, metric) ?: return
+        viewModelScope.launch { runCatching { repository.updateSet(setId, parsed.first, parsed.second) } }
+    }
+
+    private fun parse(row: SetRowUi, metric: MetricType): Pair<Double?, Int>? {
+        val reps = row.reps.trim().toIntOrNull()?.takeIf { it >= 1 } ?: return null
+        if (metric == MetricType.REPS_ONLY) return null to reps
+        val weight = row.weight.trim().replace(',', '.').toDoubleOrNull()?.takeIf { it >= 0 } ?: return null
+        return weight to reps
+    }
+
+    private fun toggleConfirm(key: Long) {
+        val state = _uiState.value
+        val exercise = state.exercises.firstOrNull { ex -> ex.rows.any { it.key == key } } ?: return
+        val row = exercise.rows.first { it.key == key }
+        viewModelScope.launch {
+            if (row.confirmed) {
+                val id = row.setId ?: return@launch
+                runCatching { repository.deleteSet(id) }
+                    .onSuccess { mutateRow(key) { it.copy(confirmed = false, setId = null) } }
+                    .onFailure { _uiState.update { s -> s.copy(saveFailedKey = key) } }
+                return@launch
+            }
+            val parsed = parse(row, exercise.metric)
+            if (parsed == null) {
+                mutateRow(key) { it.copy(invalid = true) }
+                return@launch
+            }
+            val setNumber = exercise.rows.indexOfFirst { it.key == key } + 1
+            runCatching {
+                repository.saveSet(exercise.sessionExerciseId, exercise.exerciseId, setNumber, row.type, parsed.first, parsed.second)
+            }.onSuccess { id ->
+                // O feedback só aparece depois que a gravação deu certo.
+                mutateRow(key) { it.copy(confirmed = true, setId = id, invalid = false) }
+                _uiState.update { s -> s.copy(saveFailedKey = null) }
+            }.onFailure {
+                _uiState.update { s -> s.copy(saveFailedKey = key) }
+            }
+        }
+    }
+
+    private fun mutateRow(key: Long, transform: (SetRowUi) -> SetRowUi) {
+        _uiState.update { state ->
+            val exercises = state.exercises.map { ex ->
+                ex.copy(rows = ex.rows.map { if (it.key == key) transform(it) else it })
+            }
+            state.copy(exercises = exercises, setsDone = countDone(exercises))
+        }
+    }
+
+    private fun addSet(type: SetType) {
+        _uiState.update { state ->
+            val ex = state.current ?: return@update state
+            val last = ex.rows.lastOrNull { it.type == type } ?: ex.rows.lastOrNull()
+            val row = SetRowUi(
+                key = nextKey++, setId = null, type = type,
+                weight = last?.weight.orEmpty(), reps = last?.reps ?: ex.repMin.toString(),
+                confirmed = false, previous = "—",
+            )
+            val rows = if (type == SetType.WARMUP) {
+                val firstWork = ex.rows.indexOfFirst { it.type == SetType.WORK }.let { if (it < 0) ex.rows.size else it }
+                ex.rows.toMutableList().apply { add(firstWork, row) }
+            } else {
+                ex.rows + row
+            }
+            state.copy(exercises = state.exercises.map { if (it === ex) ex.copy(rows = rows) else it })
+        }
+    }
+
+    fun addExercise(exercise: Exercise) {
+        viewModelScope.launch {
+            runCatching { repository.addExercise(sessionId, exercise) }.onSuccess {
+                val session: Session? = repository.getSession(sessionId)
+                val last = session?.exercises?.lastOrNull() ?: return@onSuccess
+                val ui = buildExerciseUi(last)
+                _uiState.update { it.copy(exercises = it.exercises + ui, currentIndex = it.exercises.size) }
+            }
+        }
+    }
+
+    fun finish() {
+        viewModelScope.launch {
+            runCatching { repository.finish(sessionId) }
+                .onSuccess { finished.send(sessionId) }
+                .onFailure { _uiState.update { s -> s.copy(error = true) } }
+        }
+    }
+
+    private fun countDone(exercises: List<ExerciseUi>) =
+        exercises.sumOf { ex -> ex.rows.count { it.confirmed && it.type == SetType.WORK } }
+
+    private fun formatWeight(value: Double?): String = when {
+        value == null -> ""
+        value % 1.0 == 0.0 -> value.toInt().toString()
+        else -> String.format(Locale("pt", "BR"), "%.1f", value)
+    }
+}

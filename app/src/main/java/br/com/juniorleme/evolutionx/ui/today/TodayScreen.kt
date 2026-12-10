@@ -1,5 +1,6 @@
 package br.com.juniorleme.evolutionx.ui.today
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -10,8 +11,10 @@ import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -27,16 +30,19 @@ import br.com.juniorleme.evolutionx.ui.components.EmptyState
 import br.com.juniorleme.evolutionx.ui.components.LoadingSkeleton
 import br.com.juniorleme.evolutionx.ui.components.PrimaryActionButton
 import br.com.juniorleme.evolutionx.ui.components.SecondaryActionButton
+import br.com.juniorleme.evolutionx.ui.theme.EvolutionShapes
 import br.com.juniorleme.evolutionx.ui.theme.EvolutionTheme
 
 @Composable
 fun TodayScreen(
     onOpenSettings: () -> Unit,
     onCreateProgram: () -> Unit,
+    onOpenSession: (Long) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: TodayViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) { viewModel.sessionToOpen.collect { onOpenSession(it) } }
     TodayContent(
         uiState = uiState,
         onEvent = { event ->
@@ -93,7 +99,92 @@ internal fun TodayContent(
                     onClick = { onEvent(TodayUiEvent.StartFreeWorkoutClicked) },
                 )
             }
+            is TodayUiState.Ready -> ReadyContent(uiState, onEvent)
+            is TodayUiState.InProgress -> InProgressContent(uiState, onEvent)
         }
+    }
+}
+
+@Composable
+private fun ReadyContent(state: TodayUiState.Ready, onEvent: (TodayUiEvent) -> Unit) {
+    Column(
+        modifier = Modifier.fillMaxSize().padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Surface(shape = EvolutionShapes.Hero, color = MaterialTheme.colorScheme.primaryContainer, modifier = Modifier.fillMaxWidth()) {
+            Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(
+                    stringResource(R.string.today_next_label),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                )
+                Text(
+                    state.routineName,
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                )
+                Text(
+                    stringResource(R.string.today_next_summary, state.exerciseNames.size, state.estimatedMinutes),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                )
+                Text(
+                    state.programName,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                )
+            }
+        }
+        Text(
+            text = state.exerciseNames.joinToString(" • "),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        if (state.queue.size > 1) {
+            Text(
+                text = stringResource(R.string.today_queue, state.queue.joinToString(" → ")),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        PrimaryActionButton(
+            text = stringResource(R.string.today_action_start_workout),
+            onClick = { onEvent(TodayUiEvent.StartWorkoutClicked) },
+            modifier = Modifier.fillMaxWidth(),
+        )
+        SecondaryActionButton(
+            text = stringResource(R.string.today_action_start_free_workout),
+            onClick = { onEvent(TodayUiEvent.StartFreeWorkoutClicked) },
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+}
+
+@Composable
+private fun InProgressContent(state: TodayUiState.InProgress, onEvent: (TodayUiEvent) -> Unit) {
+    Column(
+        modifier = Modifier.fillMaxSize().padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Surface(shape = EvolutionShapes.Hero, color = MaterialTheme.colorScheme.primaryContainer, modifier = Modifier.fillMaxWidth()) {
+            Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(
+                    stringResource(R.string.today_in_progress_label),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                )
+                Text(
+                    state.name.ifBlank { stringResource(R.string.workout_free_title) },
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                )
+            }
+        }
+        PrimaryActionButton(
+            text = stringResource(R.string.today_action_continue),
+            onClick = { onEvent(TodayUiEvent.ContinueWorkoutClicked) },
+            modifier = Modifier.fillMaxWidth(),
+        )
     }
 }
 

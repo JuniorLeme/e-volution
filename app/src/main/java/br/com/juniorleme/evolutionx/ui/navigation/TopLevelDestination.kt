@@ -32,6 +32,13 @@ object Routes {
     const val ROUTINE = "library/routine/{routineId}"
     const val ROUTINE_PICK = "library/routine/{routineId}/pick"
 
+    const val EXECUTION = "workout/{sessionId}"
+    const val SESSION_PICK = "workout/{sessionId}/pick"
+    const val SUMMARY = "workout/{sessionId}/summary"
+
+    fun execution(id: Long) = "workout/$id"
+    fun sessionPick(id: Long) = "workout/$id/pick"
+    fun summary(id: Long) = "workout/$id/summary"
     fun program(id: Long) = "library/program/$id"
     fun routine(id: Long) = "library/routine/$id"
     fun routinePick(id: Long) = "library/routine/$id/pick"

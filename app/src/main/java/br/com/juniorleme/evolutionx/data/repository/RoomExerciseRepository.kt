@@ -3,6 +3,7 @@ package br.com.juniorleme.evolutionx.data.repository
 import br.com.juniorleme.evolutionx.data.catalog.CatalogSeeder
 import br.com.juniorleme.evolutionx.data.local.ExerciseDao
 import br.com.juniorleme.evolutionx.data.local.ProgramDao
+import br.com.juniorleme.evolutionx.data.local.SessionDao
 import br.com.juniorleme.evolutionx.data.local.toDomain
 import br.com.juniorleme.evolutionx.data.local.toEntity
 import br.com.juniorleme.evolutionx.domain.model.Exercise
@@ -15,6 +16,7 @@ class RoomExerciseRepository @Inject constructor(
     private val dao: ExerciseDao,
     private val catalog: CatalogSeeder,
     private val programDao: ProgramDao,
+    private val sessionDao: SessionDao,
 ) : ExerciseRepository {
 
     override fun observeAll(): Flow<List<Exercise>> =
@@ -37,8 +39,7 @@ class RoomExerciseRepository @Inject constructor(
         return true
     }
 
-    // Passa a consultar as séries registradas a partir do ticket 05.
-    override suspend fun hasHistory(id: String): Boolean = false
+    override suspend fun hasHistory(id: String): Boolean = sessionDao.countSetsForExercise(id) > 0
 
     override suspend fun deleteIfUnused(id: String): Boolean {
         if (hasHistory(id) || programDao.countUsages(id) > 0) return false

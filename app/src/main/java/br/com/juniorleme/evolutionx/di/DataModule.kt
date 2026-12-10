@@ -9,6 +9,7 @@ import androidx.room.Room
 import br.com.juniorleme.evolutionx.data.local.EvolutionDatabase
 import br.com.juniorleme.evolutionx.data.local.ExerciseDao
 import br.com.juniorleme.evolutionx.data.local.ProgramDao
+import br.com.juniorleme.evolutionx.data.local.SessionDao
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -31,6 +32,9 @@ object DataModule {
 
     @Provides
     fun provideExerciseDao(db: EvolutionDatabase): ExerciseDao = db.exerciseDao()
+
+    @Provides
+    fun provideSessionDao(db: EvolutionDatabase): SessionDao = db.sessionDao()
 
     @Provides
     fun provideProgramDao(db: EvolutionDatabase): ProgramDao = db.programDao()

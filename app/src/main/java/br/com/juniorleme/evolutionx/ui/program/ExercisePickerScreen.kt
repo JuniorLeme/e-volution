@@ -35,7 +35,7 @@ import br.com.juniorleme.evolutionx.ui.components.EvolutionTopAppBar
 import br.com.juniorleme.evolutionx.ui.library.labelRes
 import br.com.juniorleme.evolutionx.ui.theme.EvolutionShapes
 
-/** Seleção de exercícios pesquisável (UI-11). Exercícios arquivados não aparecem. */
+/** Seleção de exercícios para uma rotina (UI-11). */
 @Composable
 fun ExercisePickerScreen(
     onNavigateBack: () -> Unit,
@@ -43,6 +43,22 @@ fun ExercisePickerScreen(
     viewModel: ExercisePickerViewModel = hiltViewModel(),
 ) {
     val all by viewModel.exercises.collectAsState(initial = emptyList())
+    ExercisePickerContent(
+        all = all,
+        onPick = { viewModel.pick(it, onNavigateBack) },
+        onNavigateBack = onNavigateBack,
+        modifier = modifier,
+    )
+}
+
+/** Seleção de exercícios pesquisável (UI-11). Exercícios arquivados não aparecem. */
+@Composable
+fun ExercisePickerContent(
+    all: List<br.com.juniorleme.evolutionx.domain.model.Exercise>,
+    onPick: (br.com.juniorleme.evolutionx.domain.model.Exercise) -> Unit,
+    onNavigateBack: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     var query by rememberSaveable { mutableStateOf("") }
     val items = ExerciseFilter(query = query).apply(all)
 
@@ -75,7 +91,7 @@ fun ExercisePickerScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .heightIn(min = 56.dp)
-                            .clickable { viewModel.pick(exercise, onNavigateBack) },
+                            .clickable { onPick(exercise) },
                     ) {
                         Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
                             Text(exercise.name, style = MaterialTheme.typography.titleMedium)

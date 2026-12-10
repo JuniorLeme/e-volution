@@ -27,6 +27,9 @@ import br.com.juniorleme.evolutionx.ui.program.RoutineEditorScreen
 import br.com.juniorleme.evolutionx.ui.progress.ProgressScreen
 import br.com.juniorleme.evolutionx.ui.settings.SettingsScreen
 import br.com.juniorleme.evolutionx.ui.today.TodayScreen
+import br.com.juniorleme.evolutionx.ui.workout.ExecutionScreen
+import br.com.juniorleme.evolutionx.ui.workout.SessionExercisePickerScreen
+import br.com.juniorleme.evolutionx.ui.workout.SummaryScreen
 
 /** Raiz da interface: barra inferior com estado por aba e rota de Configurações. */
 @Composable
@@ -72,6 +75,7 @@ fun EvolutionApp() {
                 TodayScreen(
                     onOpenSettings = { navController.navigate(Routes.SETTINGS) },
                     onCreateProgram = { navController.navigate(Routes.PROGRAM_NEW) },
+                    onOpenSession = { navController.navigate(Routes.execution(it)) },
                 )
             }
             composable(TopLevelDestination.PROGRESS.route) { ProgressScreen() }
@@ -87,6 +91,34 @@ fun EvolutionApp() {
                         )
                     },
                 )
+            }
+            composable(
+                route = Routes.EXECUTION,
+                arguments = listOf(navArgument("sessionId") { type = NavType.LongType }),
+            ) { entry ->
+                val sessionId = entry.arguments?.getLong("sessionId") ?: 0L
+                ExecutionScreen(
+                    sessionId = sessionId,
+                    onLeave = { navController.popBackStack() },
+                    onAddExercise = { navController.navigate(Routes.sessionPick(it)) },
+                    onFinished = { id ->
+                        navController.navigate(Routes.summary(id)) {
+                            popUpTo(TopLevelDestination.TODAY.route)
+                        }
+                    },
+                )
+            }
+            composable(
+                route = Routes.SESSION_PICK,
+                arguments = listOf(navArgument("sessionId") { type = NavType.LongType }),
+            ) {
+                SessionExercisePickerScreen(onNavigateBack = { navController.popBackStack() })
+            }
+            composable(
+                route = Routes.SUMMARY,
+                arguments = listOf(navArgument("sessionId") { type = NavType.LongType }),
+            ) {
+                SummaryScreen(onBackToToday = { navController.popBackStack(TopLevelDestination.TODAY.route, inclusive = false) })
             }
             composable(Routes.PROGRAM_NEW) {
                 NewProgramScreen(

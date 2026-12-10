@@ -1,0 +1,54 @@
+package br.com.juniorleme.evolutionx.data.local
+
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.Query
+import androidx.room.Update
+import kotlinx.coroutines.flow.Flow
+
+@Dao
+interface SessionDao {
+    @Insert suspend fun insertSession(entity: SessionEntity): Long
+    @Insert suspend fun insertSessionExercise(entity: SessionExerciseEntity): Long
+    @Insert suspend fun insertSet(entity: SetEntity): Long
+    @Update suspend fun updateSession(entity: SessionEntity)
+    @Update suspend fun updateSet(entity: SetEntity)
+
+    @Query("DELETE FROM session_set WHERE id = :id")
+    suspend fun deleteSet(id: Long)
+
+    @Query("SELECT * FROM session WHERE id = :id")
+    suspend fun getSession(id: Long): SessionEntity?
+
+    @Query("SELECT * FROM session WHERE status = 'IN_PROGRESS' ORDER BY startedAt DESC LIMIT 1")
+    fun observeInProgress(): Flow<SessionEntity?>
+
+    @Query("SELECT * FROM session WHERE status = 'IN_PROGRESS' ORDER BY startedAt DESC LIMIT 1")
+    suspend fun getInProgress(): SessionEntity?
+
+    @Query("SELECT * FROM session_exercise WHERE sessionId = :sessionId ORDER BY position")
+    suspend fun getSessionExercises(sessionId: Long): List<SessionExerciseEntity>
+
+    @Query("SELECT * FROM session_set WHERE sessionId = :sessionId ORDER BY setNumber, id")
+    suspend fun getSets(sessionId: Long): List<SetEntity>
+
+    @Query("SELECT * FROM session_set WHERE id = :id")
+    suspend fun getSet(id: Long): SetEntity?
+
+    @Query(
+        """
+        SELECT s.* FROM session_set s
+        WHERE s.sessionId = (
+            SELECT ss.id FROM session ss
+            JOIN session_set s2 ON s2.sessionId = ss.id
+            WHERE s2.exerciseId = :exerciseId AND ss.id != :excludeSessionId AND ss.status != 'IN_PROGRESS'
+            ORDER BY ss.startedAt DESC LIMIT 1
+        ) AND s.exerciseId = :exerciseId
+        ORDER BY s.setNumber, s.id
+        """,
+    )
+    suspend fun lastPerformance(exerciseId: String, excludeSessionId: Long): List<SetEntity>
+
+    @Query("SELECT COUNT(*) FROM session_set WHERE exerciseId = :exerciseId")
+    suspend fun countSetsForExercise(exerciseId: String): Int
+}

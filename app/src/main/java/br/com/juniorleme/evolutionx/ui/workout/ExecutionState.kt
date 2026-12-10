@@ -1,0 +1,52 @@
+package br.com.juniorleme.evolutionx.ui.workout
+
+import br.com.juniorleme.evolutionx.domain.model.MetricType
+import br.com.juniorleme.evolutionx.domain.model.SetType
+
+/** Linha da tabela de séries. [weight] e [reps] guardam o texto digitado. */
+data class SetRowUi(
+    val key: Long,
+    val setId: Long?,
+    val type: SetType,
+    val weight: String,
+    val reps: String,
+    val confirmed: Boolean,
+    val previous: String,
+    val invalid: Boolean = false,
+)
+
+data class ExerciseUi(
+    val sessionExerciseId: Long,
+    val exerciseId: String,
+    val name: String,
+    val metric: MetricType,
+    val repMin: Int,
+    val repMax: Int,
+    val restSeconds: Int,
+    val rows: List<SetRowUi>,
+)
+
+data class ExecutionUiState(
+    val loading: Boolean = true,
+    val error: Boolean = false,
+    val title: String = "",
+    val isFree: Boolean = false,
+    val exercises: List<ExerciseUi> = emptyList(),
+    val currentIndex: Int = 0,
+    val setsDone: Int = 0,
+    /** Gravação que falhou e pode ser repetida. */
+    val saveFailedKey: Long? = null,
+) {
+    val current: ExerciseUi? get() = exercises.getOrNull(currentIndex)
+}
+
+sealed interface ExecutionUiEvent {
+    data class WeightChanged(val key: Long, val text: String) : ExecutionUiEvent
+    data class RepsChanged(val key: Long, val text: String) : ExecutionUiEvent
+    data class ToggleConfirm(val key: Long) : ExecutionUiEvent
+    data class AddSet(val type: SetType) : ExecutionUiEvent
+    data class SelectExercise(val index: Int) : ExecutionUiEvent
+    data object RetrySave : ExecutionUiEvent
+    data object DismissSaveError : ExecutionUiEvent
+    data object Retry : ExecutionUiEvent
+}
